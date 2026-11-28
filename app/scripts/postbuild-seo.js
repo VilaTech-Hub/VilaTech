@@ -27,25 +27,37 @@ export const routes = [
     path: '/coworking/estacoes-de-trabalho',
     title: 'Estações de Trabalho e Coworking em Itu | Vila Tech Hub',
     description: 'Estações de trabalho, hot desking e mesas fixas em Itu. Internet veloz e redundante, café especial e ambiente climatizado no Itu Novo Centro.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
+    heroPreload: '/images/coworking/estacoes-geral.webp',
+    heroPreloadSrcset: '/images/coworking/estacoes-geral-800.webp 800w, /images/coworking/estacoes-geral.webp 1600w',
+    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw'
   },
   {
     path: '/coworking/salas-de-reuniao',
     title: 'Salas de Reunião em Itu | Vila Tech Hub',
     description: 'Salas de reunião executivas em Itu com Smart TV, acústica profissional, Wi-Fi veloz e café cortesia. Locação por hora, meio período ou diária.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
+    heroPreload: '/images/coworking/reuniao-executiva-1.webp',
+    heroPreloadSrcset: '/images/coworking/reuniao-executiva-1-800.webp 800w, /images/coworking/reuniao-executiva-1.webp 1600w',
+    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw'
   },
   {
     path: '/coworking/auditorio',
     title: 'Auditório para Eventos em Itu | Vila Tech Hub',
     description: 'Auditório moderno em Itu para até 70 pessoas com projetor de alta definição, sonorização, microfones, área de coffee break e climatização.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
+    heroPreload: '/images/coworking/auditorio-plateia.webp',
+    heroPreloadSrcset: '/images/coworking/auditorio-plateia-800.webp 800w, /images/coworking/auditorio-plateia.webp 1600w',
+    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw'
   },
   {
     path: '/coworking/endereco-fiscal',
     title: 'Endereço Fiscal e Comercial em Itu | Vila Tech Hub',
     description: 'Abra ou transfira seu CNPJ para o melhor endereço comercial de Itu. Gestão de correspondências, redução de custos e conformidade contábil no Vila Tech Hub.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
+    heroPreload: '/images/coworking/recepcao-principal.webp',
+    heroPreloadSrcset: '/images/coworking/recepcao-principal-800.webp 800w, /images/coworking/recepcao-principal.webp 1600w',
+    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw'
   },
   {
     path: '/agenda',
@@ -110,9 +122,13 @@ const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&q
 export function renderSeoHtml(baseHtml, route) {
   let html = baseHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
   if (route.heroPreload) {
+    // Responsive preload: the browser fetches the same file the <img srcset> will use.
+    const responsive = route.heroPreloadSrcset
+      ? ` imagesrcset="${escapeHtml(route.heroPreloadSrcset)}" imagesizes="${escapeHtml(route.heroPreloadSizes || '100vw')}"`
+      : '';
     html = html.replace(
       'href="/images/instituto/ecossistema.webp"',
-      `href="${escapeHtml(route.heroPreload)}"`
+      `href="${escapeHtml(encodeURI(route.heroPreload))}"${responsive}`
     );
   }
   const setMeta = (name, value, attribute = 'name') => {
