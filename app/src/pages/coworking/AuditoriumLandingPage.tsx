@@ -4,6 +4,7 @@ import useLenis from '../../hooks/useLenis';
 import TopNavigation from '../../components/TopNavigation';
 import Footer from '../../sections/Footer';
 import SEO from '../../components/SEO';
+import { imageVariant, heroSrcSet, HERO_SIZES } from '../../lib/responsiveImage';
 import CoworkingQuoteForm from '../../sections/coworking-page/CoworkingQuoteForm';
 import CoworkingStickyMobileCta from '../../components/coworking/CoworkingStickyMobileCta';
 import { trackWhatsAppClick } from '../../lib/whatsappAnalytics';
@@ -220,6 +221,8 @@ export default function AuditoriumLandingPage() {
               <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-white/5 aspect-[16/10] group">
                 <img
                   src={galleryImages[selectedPhoto].src}
+                  srcSet={heroSrcSet(galleryImages[selectedPhoto].src)}
+                  sizes={HERO_SIZES}
                   alt={galleryImages[selectedPhoto].label}
                   className="w-full h-full object-cover transition-all duration-500"
                   fetchPriority="high"
@@ -263,7 +266,7 @@ export default function AuditoriumLandingPage() {
                         : 'border-white/10 opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <img src={img.src} alt="" className="w-full h-full object-cover" />
+                    <img src={imageVariant(img.src, '-thumb')} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
