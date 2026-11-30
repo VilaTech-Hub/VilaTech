@@ -28,8 +28,8 @@ const spaceSections = [
     tag: 'SALAS DE REUNIÃO',
     tagColor: '#ef7d00',
     title: 'Salas de Reunião',
-    subtitle: 'Privativas e equipadas para reuniões, brainstorms e videoconferências.',
-    description: 'Salas com TV, projeção, internet dedicada e isolamento acústico. Disponíveis por hora ou pacotes mensais, para até 8 pessoas.',
+    subtitle: 'Estruturadas e equipadas para reuniões, brainstorms e videoconferências.',
+    description: 'Salas com TV, projeção, internet dedicada e ambiente climatizado. Disponíveis por hora ou pacotes mensais, para até 8 pessoas.',
     images: [
       { src: '/images/coworking/reuniao-executiva-1.webp', label: 'Sala de Reunião Executiva com TV' },
       { src: '/images/coworking/reuniao-executiva-2.webp', label: 'Sala para até 4 Pessoas' },

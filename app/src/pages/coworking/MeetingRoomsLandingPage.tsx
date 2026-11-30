@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Tv, Wifi, Coffee, VolumeX, Clock, MessageCircle, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, MapPin, Sparkles, FileText, Users } from 'lucide-react';
+import { Tv, Wifi, Coffee, Building2, Clock, MessageCircle, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, MapPin, Sparkles, FileText, Users } from 'lucide-react';
 import useLenis from '../../hooks/useLenis';
 import TopNavigation from '../../components/TopNavigation';
 import Footer from '../../sections/Footer';
@@ -10,9 +10,9 @@ import { trackWhatsAppClick } from '../../lib/whatsappAnalytics';
 
 const galleryImages = [
   { src: '/images/coworking/reuniao-executiva-1.webp', label: 'Sala de Reunião com TV e Apresentação' },
-  { src: '/images/coworking/reuniao-executiva-2.webp', label: 'Sala Privativa para até 4 Pessoas' },
+  { src: '/images/coworking/reuniao-executiva-2.webp', label: 'Sala para até 4 Pessoas' },
   { src: '/images/coworking/reuniao-mesa-grande.webp', label: 'Mesa de Reunião Executiva Ampla' },
-  { src: '/images/coworking/estacoes-geral.webp', label: 'Ambiente com Isolamento Acústico' },
+  { src: '/images/coworking/estacoes-geral.webp', label: 'Ambiente Climatizado e Estruturado' },
 ];
 
 const features = [
@@ -22,9 +22,9 @@ const features = [
     desc: 'Telas de alta definição prontas para espelhamento sem fio e videoconferências nítidas.',
   },
   {
-    icon: <VolumeX className="w-6 h-6 text-[#ef7d00]" />,
-    title: 'Privacidade & Acústica',
-    desc: 'Salas fechadas com isolamento acústico para tratar de assuntos confidenciais com tranquilidade.',
+    icon: <Building2 className="w-6 h-6 text-[#ef7d00]" />,
+    title: 'Ambiente Corporativo & Climatizado',
+    desc: 'Salas climatizadas e mobiliário executivo para receber seus clientes e parceiros com conforto e profissionalismo.',
   },
   {
     icon: <Wifi className="w-6 h-6 text-[#ef7d00]" />,
@@ -104,7 +104,7 @@ const faqs = [
   },
   {
     q: 'O que está incluso no valor da locação?',
-    a: 'Está incluso o uso exclusivo da sala privativa com climatização, Smart TV para projeção, internet dedicada redundante, água, café especial à disposição e nossa recepção profissional para receber seus convidados.',
+    a: 'Está incluso o uso exclusivo da sala com climatização, Smart TV para projeção, internet dedicada redundante, água, café especial à disposição e nossa recepção profissional para receber seus convidados.',
   },
   {
     q: 'Preciso ser mensalista do coworking para alugar uma sala?',
@@ -138,7 +138,7 @@ export default function MeetingRoomsLandingPage() {
     <div className="bg-void-black text-white min-h-screen pb-16 md:pb-0">
       <SEO
         title="Salas de Reunião em Itu | Locação por Hora e Período | Vila Tech Hub"
-        description="Alugue salas de reunião modernas e privativas no Itu Novo Centro. Smart TV, ar-condicionado, Wi-Fi dedicado e café. Reserve por hora ou período no WhatsApp."
+        description="Alugue salas de reunião modernas e equipadas no Itu Novo Centro. Smart TV, ar-condicionado, Wi-Fi dedicado e café. Reserve por hora ou período no WhatsApp."
         image="https://www.vilatechub.com.br/images/coworking/reuniao-executiva-1.webp"
         url="https://www.vilatechub.com.br/coworking/salas-de-reuniao"
       />
@@ -164,11 +164,11 @@ export default function MeetingRoomsLandingPage() {
               </div>
 
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-syne font-extrabold text-white leading-[1.1] mb-6">
-                Impressione seus clientes com uma sala de reunião <span className="text-[#ef7d00]">moderna e privativa</span>.
+                Impressione seus clientes com uma sala de reunião <span className="text-[#ef7d00]">moderna e equipada</span>.
               </h1>
 
               <p className="text-lg md:text-xl text-gray-300 font-sans font-light leading-relaxed mb-8 max-w-xl">
-                Espaços climatizados com Smart TV, isolamento acústico e café especial no <strong>Itu Novo Centro</strong>. Locação rápida por hora, período de 4h, diária ou franquia de 40h/mês.
+                Espaços climatizados com Smart TV, internet veloz e café especial no <strong>Itu Novo Centro</strong>. Locação rápida por hora, período de 4h, diária ou franquia de 40h/mês.
               </p>
 
               {/* CTAs */}
