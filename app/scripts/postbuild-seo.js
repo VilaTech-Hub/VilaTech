@@ -35,7 +35,7 @@ export const routes = [
   {
     path: '/coworking/salas-de-reuniao',
     title: 'Salas de Reunião em Itu | Vila Tech Hub',
-    description: 'Salas de reunião executivas em Itu com Smart TV, acústica profissional, Wi-Fi veloz e café cortesia. Locação por hora, meio período ou diária.',
+description: 'Salas de reunião executivas em Itu com Smart TV, ambiente climatizado, Wi-Fi veloz e café cortesia. Locação por hora, meio período ou diária.',
     image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
     heroPreload: '/images/coworking/reuniao-executiva-1.webp',
     heroPreloadSrcset: '/images/coworking/reuniao-executiva-1-800.webp 800w, /images/coworking/reuniao-executiva-1.webp 1600w',

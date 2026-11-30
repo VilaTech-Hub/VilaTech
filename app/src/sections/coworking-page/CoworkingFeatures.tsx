@@ -10,7 +10,7 @@ const featuresList = [
   {
     icon: <Monitor size={32} />,
     title: "Salas de Reunião",
-    description: "Ambientes privativos e totalmente equipados com TV e internet dedicada para suas reuniões."
+    description: "Ambientes confortáveis e totalmente equipados com TV e internet dedicada para suas reuniões."
   },
   {
     icon: <Presentation size={32} />,
