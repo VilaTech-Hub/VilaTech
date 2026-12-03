@@ -182,7 +182,7 @@ export default function FiscalAddressLandingPage() {
               </div>
 
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-syne font-extrabold text-white leading-[1.1] mb-6">
-                Seu CNPJ no melhor endereço empresarial de <span className="text-[#378ADD]">Itu</span>.
+                Endereço fiscal e comercial em <span className="text-[#378ADD]">Itu</span> para o seu CNPJ.
               </h1>
 
               <p className="text-lg md:text-xl text-gray-300 font-sans font-light leading-relaxed mb-8 max-w-xl">
@@ -219,6 +219,13 @@ export default function FiscalAddressLandingPage() {
                   Ver Planos ↓
                 </button>
               </div>
+
+              <p className="mt-4 text-sm text-gray-300 font-sans">
+                Prefere ligar?{' '}
+                <a href="tel:+5511993710652" className="font-semibold text-white underline underline-offset-4 hover:text-[#25D366]">
+                  (11) 99371-0652
+                </a>
+              </p>
 
               <div className="flex flex-wrap items-center gap-6 text-xs text-gray-400 font-sans">
                 <span className="flex items-center gap-1.5">

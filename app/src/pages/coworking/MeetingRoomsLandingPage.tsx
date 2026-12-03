@@ -165,7 +165,7 @@ export default function MeetingRoomsLandingPage() {
               </div>
 
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-syne font-extrabold text-white leading-[1.1] mb-6">
-                Impressione seus clientes com uma sala de reunião <span className="text-[#ef7d00]">moderna e equipada</span>.
+                Sala de reunião em Itu, <span className="text-[#ef7d00]">moderna e equipada</span> para seus clientes.
               </h1>
 
               <p className="text-lg md:text-xl text-gray-300 font-sans font-light leading-relaxed mb-8 max-w-xl">
@@ -202,6 +202,13 @@ export default function MeetingRoomsLandingPage() {
                   Ver Formatos ↓
                 </button>
               </div>
+
+              <p className="mt-4 text-sm text-gray-300 font-sans">
+                Prefere ligar?{' '}
+                <a href="tel:+5511993710652" className="font-semibold text-white underline underline-offset-4 hover:text-[#25D366]">
+                  (11) 99371-0652
+                </a>
+              </p>
 
               <div className="flex flex-wrap items-center gap-6 text-xs text-gray-400 font-sans">
                 <span className="flex items-center gap-1.5">
