@@ -100,6 +100,12 @@ export const routes = [
     title: 'Agenda Vila Tech Hub | Outubro e Novembro 2026',
     description: 'Ideias que movem. Encontros que transformam. Cursos e encontros presenciais no Vila Tech Hub para ampliar repertórios, conectar pessoas e impulsionar negócios.',
     image: 'https://www.vilatechub.com.br/images/agenda/evento-1.jpg'
+  },
+  {
+    path: '/pesquisa',
+    title: 'Pesquisa de Experiência | Vila Tech Hub',
+    description: 'Conte pra gente como foi sua experiência no Vila Tech Hub e ajude a construir o futuro do ecossistema de inovação em Itu.',
+    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
   }
 ];
 

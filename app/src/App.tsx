@@ -21,6 +21,7 @@ const FitiPage = React.lazy(() => import('./pages/FitiPage'));
 const DonationPage = React.lazy(() => import('./pages/DonationPage'));
 const DonationSuccessPage = React.lazy(() => import('./pages/DonationSuccessPage'));
 const DonationCancelPage = React.lazy(() => import('./pages/DonationCancelPage'));
+const SurveyPage = React.lazy(() => import('./pages/SurveyPage'));
 const PrivacyPolicyPage = React.lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsOfUsePage = React.lazy(() => import('./pages/TermsOfUsePage'));
 const AdminAuthLayout = React.lazy(() => import('./layouts/AdminAuthLayout'));
@@ -33,6 +34,7 @@ const TasksPage = React.lazy(() => import('./pages/admin/TasksPage'));
 const ReportsPage = React.lazy(() => import('./pages/admin/ReportsPage'));
 const SettingsPage = React.lazy(() => import('./pages/admin/SettingsPage'));
 const BookingsAdminPage = React.lazy(() => import('./pages/admin/BookingsAdminPage'));
+const SurveyAdminPage = React.lazy(() => import('./pages/admin/SurveyAdminPage'));
 const LoginPage = React.lazy(() => import('./pages/admin/LoginPage'));
 
 
@@ -64,6 +66,7 @@ function App() {
           <Route path="/doar" element={<DonationPage />} />
           <Route path="/doacao-sucesso" element={<DonationSuccessPage />} />
           <Route path="/doacao-cancelada" element={<DonationCancelPage />} />
+          <Route path="/pesquisa" element={<SurveyPage />} />
           <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
           <Route path="/termos-de-uso" element={<TermsOfUsePage />} />
 
@@ -80,6 +83,7 @@ function App() {
               <Route path="leads/:id" element={<LeadDetailPage />} />
               <Route path="pipelines" element={<PipelinesPage />} />
               <Route path="bookings" element={<BookingsAdminPage />} />
+              <Route path="pesquisa" element={<SurveyAdminPage />} />
               <Route path="tasks" element={<TasksPage />} />
               <Route path="reports" element={<ReportsPage />} />
               <Route path="settings" element={<SettingsPage />} />

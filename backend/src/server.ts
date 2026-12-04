@@ -11,6 +11,7 @@ import resourceRoutes from './routes/resourceRoutes';
 import bookingRoutes from './routes/bookingRoutes';
 import stripeRoutes from './routes/stripeRoutes';
 import coworkingRoutes from './routes/coworkingRoutes';
+import surveyRoutes from './routes/surveyRoutes';
 
 dotenv.config();
 
@@ -36,6 +37,7 @@ app.use('/api/resources', resourceRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/stripe', stripeRoutes);
 app.use('/api/coworking', coworkingRoutes);
+app.use('/api/survey', surveyRoutes);
 
 if (process.env.NODE_ENV !== 'production') {
   app.listen(port, () => {
