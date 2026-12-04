@@ -106,3 +106,7 @@ export async function fetchSurveyResponses(): Promise<SurveyRecord[]> {
   if (Array.isArray(data?.items)) return data.items;
   return [];
 }
+
+export async function deleteSurveyResponse(id: string): Promise<void> {
+  await api.delete(`/survey/${encodeURIComponent(id)}`);
+}
