@@ -9,7 +9,8 @@ import {
   Settings, 
   LogOut,
   User as UserIcon,
-  Calendar
+  Calendar,
+  MessageSquareHeart
 } from 'lucide-react';
 
 const AdminLayout = () => {
@@ -29,6 +30,7 @@ const AdminLayout = () => {
     { name: 'Leads', path: '/admin/leads', icon: Users },
     { name: 'Funis de Vendas', path: '/admin/pipelines', icon: LayoutDashboard },
     { name: 'Reservas', path: '/admin/bookings', icon: Calendar },
+    { name: 'Pesquisa NPS', path: '/admin/pesquisa', icon: MessageSquareHeart },
     { name: 'Minhas Tarefas', path: '/admin/tasks', icon: CheckSquare },
     { name: 'Relatórios', path: '/admin/reports', icon: BarChart3 },
     { name: 'Configurações', path: '/admin/settings', icon: Settings },
