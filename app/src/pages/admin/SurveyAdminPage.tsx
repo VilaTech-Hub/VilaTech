@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Download, MessageSquare, RefreshCw, Star, Users } from 'lucide-react';
-import { fetchSurveyResponses, type SurveyRecord } from '../../services/surveyService';
+import { Download, MessageSquare, RefreshCw, Star, Trash2, Users } from 'lucide-react';
+import { deleteSurveyResponse, fetchSurveyResponses, type SurveyRecord } from '../../services/surveyService';
 import { SURVEY_SERVICES } from '../../data/surveyConfig';
 
 function calculateNps(items: SurveyRecord[]): {
@@ -31,6 +31,23 @@ export default function SurveyAdminPage() {
   const [records, setRecords] = useState<SurveyRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [endpointUnavailable, setEndpointUnavailable] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const handleDelete = async (record: SurveyRecord) => {
+    const label = record.name || record.email;
+    if (!window.confirm(`Remover a avaliação de "${label}"? Essa ação não pode ser desfeita.`)) {
+      return;
+    }
+    setDeletingId(record.id);
+    try {
+      await deleteSurveyResponse(record.id);
+      setRecords((prev) => prev.filter((item) => item.id !== record.id));
+    } catch {
+      alert('Não foi possível remover esta avaliação.');
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   const load = async () => {
     setLoading(true);
@@ -234,7 +251,18 @@ export default function SurveyAdminPage() {
                       origem: {r.origin}
                     </span>
                   </div>
-                  <span className="font-bold text-[#25D366]">NPS: {r.nps}</span>
+                  <div className="flex items-center gap-3">
+                    <span className="font-bold text-[#25D366]">NPS: {r.nps}</span>
+                    <button
+                      type="button"
+                      disabled={deletingId === r.id}
+                      onClick={() => handleDelete(r)}
+                      title="Remover avaliação"
+                      className="p-1.5 rounded-lg text-neutral-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors disabled:opacity-40"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
                 </div>
 
                 {r.serviceEvaluations?.length > 0 && (

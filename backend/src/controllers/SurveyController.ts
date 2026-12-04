@@ -96,3 +96,26 @@ export const listSurveys = async (_req: Request, res: Response): Promise<void> =
     res.status(500).json({ status: 'error', message: 'Erro ao carregar pesquisas.' });
   }
 };
+
+export const deleteSurvey = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const id = typeof req.params.id === 'string' ? req.params.id.trim() : '';
+    if (!id) {
+      res.status(400).json({ status: 'error', message: 'ID inválido.' });
+      return;
+    }
+
+    const docRef = db.collection(COLLECTION).doc(id);
+    const snap = await docRef.get();
+    if (!snap.exists) {
+      res.status(404).json({ status: 'error', message: 'Resposta não encontrada.' });
+      return;
+    }
+
+    await docRef.delete();
+    res.json({ status: 'ok', id });
+  } catch (error) {
+    console.error('Error deleting survey response:', error);
+    res.status(500).json({ status: 'error', message: 'Erro ao remover resposta.' });
+  }
+};
