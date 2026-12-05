@@ -39,8 +39,8 @@ export const routes = [
       ],
       address: 'Rua Francisco José Ferreira Sampaio, 90 · Itu Novo Centro · Itu/SP',
       phone: true,
-      ctaHref: '#cotacao',
-      ctaLabel: 'Solicitar cotação'
+      ctaHref: 'https://wa.me/5511997321522',
+      ctaLabel: 'Pedir cotação no WhatsApp'
     },
     image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
     heroPreload: '/images/coworking/estacoes-geral.webp',
