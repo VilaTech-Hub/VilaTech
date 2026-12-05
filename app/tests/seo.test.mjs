@@ -38,7 +38,16 @@ test('every public route ships distinct metadata and a matching sitemap without 
       assert.ok(html.includes(`href="https://www.vilatechub.com.br${route.path}"`));
       assert.ok(sitemap.includes(`<loc>https://www.vilatechub.com.br${route.path}</loc>`));
       assert.equal(html.match(/<script>[\s\S]*?<\/script>/)[0], base.match(/<script>[\s\S]*?<\/script>/)[0], 'Tracking remains unchanged');
-      assert.equal(html.slice(html.indexOf('<body>')), base.slice(base.indexOf('<body>')), 'Visible app remains unchanged');
+      const bodyOut = html.slice(html.indexOf('<body>'));
+      const bodyBase = base.slice(base.indexOf('<body>'));
+      if (route.staticBody) {
+        // Static content only fills the empty #root; React replaces it on mount.
+        assert.equal(bodyOut.replace(/<div id="root">[\s\S]*?<\/main><\/div>/, '<div id="root"></div>'), bodyBase, route.path + ': only #root changes');
+        assert.ok(bodyOut.includes('<h1 style="font-size:32px;line-height:1.2;margin:0 0 16px">' + route.staticBody.h1.replaceAll('&', '&amp;') + '</h1>'), route.path + ': static h1');
+        assert.equal((bodyOut.match(/<h1\b/g) || []).length, 1, route.path + ': one static h1');
+      } else {
+        assert.equal(bodyOut, bodyBase, 'Visible app remains unchanged');
+      }
       assert.ok(!html.includes('noindex'));
       const imagePreloads = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"/g)].map((match) => match[1]);
       const expectedPreload = route.heroPreload || '/images/instituto/ecossistema.webp';

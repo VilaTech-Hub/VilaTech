@@ -140,8 +140,8 @@ export default function WorkstationsLandingPage() {
   return (
     <div className="bg-void-black text-white min-h-screen pb-16 md:pb-0">
       <SEO
-        title="Estações de Trabalho e Mesas Compartilhadas em Itu | Vila Tech Hub"
-        description="Alugue estações de trabalho e coworking em Itu. Diárias (Day Pass), planos de mesa fixa e pacotes de horas no Itu Novo Centro. Internet veloz e café incluso."
+        title="Coworking em Itu: Estações de Trabalho a partir de R$ 20/hora | Vila Tech Hub"
+        description="Coworking em Itu com estações de trabalho a partir de R$ 20,00/hora: diária, mesa fixa ou pacote de horas no Itu Novo Centro. Internet veloz, café incluso. Solicite uma cotação."
         url="https://www.vilatechub.com.br/coworking/estacoes-de-trabalho"
       />
 

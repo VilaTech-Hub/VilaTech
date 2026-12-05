@@ -25,8 +25,23 @@ export const routes = [
   },
   {
     path: '/coworking/estacoes-de-trabalho',
-    title: 'Estações de Trabalho e Coworking em Itu | Vila Tech Hub',
-    description: 'Estações de trabalho, hot desking e mesas fixas em Itu. Internet veloz e redundante, café especial e ambiente climatizado no Itu Novo Centro.',
+    title: 'Coworking em Itu: Estações de Trabalho a partir de R$ 20/hora | Vila Tech Hub',
+    description: 'Coworking em Itu com estações de trabalho a partir de R$ 20,00/hora: diária, mesa fixa ou pacote de horas no Itu Novo Centro. Internet veloz, café incluso. Solicite uma cotação.',
+    staticBody: {
+      h1: 'Coworking em Itu: estações de trabalho a partir de R$ 20,00/hora.',
+      intro: 'Mesas compartilhadas e fixas no Itu Novo Centro. Conexão ultrarrápida redundante, café especial à vontade e ambiente climatizado projetado para seu foco diário.',
+      items: [
+        'Hot Desk Avulso: locação flexível por hora, 4 horas, diária (Day Pass) ou semana.',
+        'Mesa Fixa Exclusiva: posição só sua, gaveteiro com chave e planos mensal, semestral ou anual.',
+        'Flex 40h: franquia de 40 horas por mês para quem alterna home office e coworking.',
+        'Incluso: Wi-Fi de alta velocidade, energia em todas as mesas, café especial, copa com micro-ondas e lounge.',
+        'Sem fiador e sem burocracia.'
+      ],
+      address: 'Rua Francisco José Ferreira Sampaio, 90 · Itu Novo Centro · Itu/SP',
+      phone: true,
+      ctaHref: 'https://wa.me/5511997321522',
+      ctaLabel: 'Pedir cotação no WhatsApp'
+    },
     image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
     heroPreload: '/images/coworking/estacoes-geral.webp',
     heroPreloadSrcset: '/images/coworking/estacoes-geral-800.webp 800w, /images/coworking/estacoes-geral.webp 1600w',
@@ -85,8 +100,22 @@ description: 'Salas de reunião executivas em Itu com Smart TV, ambiente climati
   },
   {
     path: '/instituto',
-    title: 'Instituto Vila Tech | Inovação, Tecnologia & Educação em Itu, SP',
-    description: 'O Instituto Cultural e Educacional Vila Tech une inovação tecnológica, arte e desenvolvimento social em Itu, SP. Conheça nossos projetos sociais e de profissionalização.',
+    title: 'Instituto Vila Tech | Inclusão e Letramento Digital em Itu, SP',
+    description: 'Projetos de inclusão e letramento digital do Instituto Cultural e Educacional Vila Tech em Itu, SP: bolsas de formação gratuitas para alunos de escolas públicas e comunidades de baixa renda e trilhas práticas em tecnologia.',
+    staticBody: {
+      h1: 'Instituto Vila Tech: inclusão e letramento digital em Itu.',
+      intro: 'O Instituto Cultural e Educacional Vila Tech promove inclusão digital e inserção no mercado de trabalho por meio de experiências que conectam educação, criatividade, tecnologia, arte e cultura.',
+      items: [
+        'Bolsas de formação gratuitas para alunos de escolas públicas e comunidades de baixa renda.',
+        'Trilhas de aprendizado práticas e acessíveis em tecnologia, inteligência artificial, audiovisual e games.',
+        '+26 trilhas de formação, +150 alunos presenciais por mês e +900 pessoas impactadas.',
+        'Sua doação mantém bolsas de estudo, equipamentos e infraestrutura.'
+      ],
+      address: 'Rua Francisco José Ferreira Sampaio, 90 · Itu Novo Centro · Itu/SP',
+      phone: false,
+      ctaHref: '/doar',
+      ctaLabel: 'Apoie com uma doação'
+    },
     image: 'https://www.vilatechub.com.br/images/instituto/ecossistema.webp'
   },
   {
@@ -124,6 +153,23 @@ description: 'Salas de reunião executivas em Itu com Smart TV, ambiente climati
 const SITE_ORIGIN = 'https://www.vilatechub.com.br';
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
+// Conteúdo principal da página em HTML puro, para quem lê a página sem rodar JavaScript
+// (robô de anúncios do Google, buscadores, conexões lentas). O React substitui este
+// conteúdo ao montar a aplicação, então a página que a pessoa vê continua a mesma.
+export function renderStaticBody(body) {
+  const items = body.items.map((item) => `<li style="margin:0 0 8px">${escapeHtml(item)}</li>`).join('');
+  const phone = body.phone
+    ? `<p style="margin:16px 0 0">Telefone: <a href="tel:+5511993710652" style="color:#fff">(11) 99371-0652</a></p>`
+    : '';
+  return `<main data-static-fallback style="background:#0a0a0a;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;padding:128px 24px 64px"><div style="max-width:720px;margin:0 auto">` +
+    `<h1 style="font-size:32px;line-height:1.2;margin:0 0 16px">${escapeHtml(body.h1)}</h1>` +
+    `<p style="font-size:18px;line-height:1.5;color:#d1d5db;margin:0 0 24px">${escapeHtml(body.intro)}</p>` +
+    `<ul style="padding-left:20px;line-height:1.5;color:#e5e7eb;margin:0">${items}</ul>` +
+    `<p style="margin:24px 0 0;color:#d1d5db">${escapeHtml(body.address)}</p>${phone}` +
+    `<p style="margin:24px 0 0"><a href="${escapeHtml(body.ctaHref)}" style="display:inline-block;background:#378ADD;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700">${escapeHtml(body.ctaLabel)}</a></p>` +
+    `</div></main>`;
+}
+
 // Match tag attributes, never the previous marketing copy. That copy changes often.
 export function renderSeoHtml(baseHtml, route) {
   let html = baseHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
@@ -150,6 +196,7 @@ export function renderSeoHtml(baseHtml, route) {
   setMeta('twitter:title', route.title);
   setMeta('twitter:description', route.description);
   setMeta('twitter:image', route.image);
+  if (route.staticBody) html = html.replace('<div id="root"></div>', `<div id="root">${renderStaticBody(route.staticBody)}</div>`);
   html = html.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, '');
   return html.replace('</head>', `  <link rel="canonical" href="${SITE_ORIGIN}${route.path}" />\n</head>`);
 }
