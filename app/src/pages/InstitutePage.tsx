@@ -330,8 +330,8 @@ export default function InstitutePage() {
   return (
     <div className="min-h-screen bg-white text-[#1d1d1b] font-sans selection:bg-brand-teal selection:text-white overflow-hidden">
       <SEO
-        title="Instituto Vila Tech | Inovação, Tecnologia & Educação em Itu, SP"
-        description="O Instituto Cultural e Educacional Vila Tech une inovação tecnológica, arte e desenvolvimento social em Itu, SP. Conheça nossos projetos sociais e de profissionalização."
+        title="Instituto Vila Tech | Inclusão e Letramento Digital em Itu, SP"
+        description="Projetos de inclusão e letramento digital do Instituto Cultural e Educacional Vila Tech em Itu, SP: bolsas de formação gratuitas para alunos de escolas públicas e comunidades de baixa renda e trilhas práticas em tecnologia."
         image="https://www.vilatechub.com.br/images/instituto/ecossistema.webp"
       />
       <style>{`
@@ -401,6 +401,49 @@ export default function InstitutePage() {
           </div>
         </div>
       </section>
+      {/* Inclusão e letramento digital (página de destino dos anúncios do Instituto) */}
+      <section id="inclusao-digital" className="py-16 md:py-20 px-6 bg-[#1d1d1b] text-white">
+        <div className="container mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span className="font-inter font-bold tracking-widest uppercase text-sm text-brand-teal">Inclusão digital</span>
+            <h2
+              className="mt-3 mb-5"
+              style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 'clamp(28px, 3.5vw, 44px)', lineHeight: 1.12, letterSpacing: '-.02em' }}
+            >
+              Inclusão e letramento digital em Itu
+            </h2>
+            <p className="text-lg text-white/85 font-inter font-light leading-relaxed mb-6">
+              O Instituto Vila Tech promove inclusão digital e inserção no mercado de trabalho com trilhas de aprendizado práticas e acessíveis em tecnologia, inteligência artificial, audiovisual e games.
+            </p>
+            <p className="text-base text-white/85 font-inter font-light leading-relaxed mb-8">
+              Oferecemos bolsas de formação gratuitas para alunos de escolas públicas e comunidades de baixa renda. Sua doação mantém bolsas de estudo, equipamentos e infraestrutura.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href="/doar" className="inline-flex items-center justify-center px-7 py-4 rounded-full bg-brand-teal text-white font-bold hover:opacity-90 transition-opacity">
+                Apoie com uma doação
+              </a>
+              <a href="/cursos" className="inline-flex items-center justify-center px-7 py-4 rounded-full border border-white/30 text-white font-bold hover:bg-white/10 transition-colors">
+                Conheça as trilhas de formação
+              </a>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="border border-white/15 bg-white/5 p-6 rounded-2xl text-center">
+              <p className="text-3xl font-outfit font-bold mb-2">+26</p>
+              <p className="text-xs text-white/75 font-inter uppercase tracking-wider font-bold">Trilhas de formação</p>
+            </div>
+            <div className="border border-white/15 bg-white/5 p-6 rounded-2xl text-center">
+              <p className="text-3xl font-outfit font-bold mb-2">+150</p>
+              <p className="text-xs text-white/75 font-inter uppercase tracking-wider font-bold">Alunos presenciais por mês</p>
+            </div>
+            <div className="border border-white/15 bg-white/5 p-6 rounded-2xl text-center">
+              <p className="text-3xl font-outfit font-bold mb-2">+900</p>
+              <p className="text-xs text-white/75 font-inter uppercase tracking-wider font-bold">Pessoas impactadas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Back to Top Button */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
