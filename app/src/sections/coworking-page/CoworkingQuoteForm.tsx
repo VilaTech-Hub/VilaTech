@@ -79,8 +79,12 @@ const CoworkingQuoteForm = ({ spaceType, onSpaceTypeChange }: CoworkingQuoteForm
 
   return (
     <section id="cotacao" className="py-24 bg-[#0a0a0a] relative z-10 overflow-hidden">
-      {/* Decorative gradient */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#378ADD]/20 rounded-full blur-[120px] pointer-events-none" />
+      {/* Decorative gradient (radial-gradient sem blur pesado para evitar flash preto no mobile) */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(55,138,221,0.18) 0%, transparent 70%)' }}
+      />
 
       <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
         

@@ -180,9 +180,9 @@ export default function FitiPage() {
         {/* 05 / Cidade */}
         <section id="cidade" className="bg-[#11110f] text-[#f3f0e8] pt-[clamp(6rem,10vw,10rem)] pb-12">
           <div className="max-w-[1440px] mx-auto px-6 lg:px-[4vw] grid lg:grid-cols-[1.65fr_0.7fr] gap-8 lg:gap-[8vw] items-end mb-[clamp(3rem,7vw,6rem)]">
-            <div>
+            <div className="min-w-0">
               <p className="uppercase tracking-[0.18em] text-[0.73rem] font-extrabold mb-6">05 / Itu como cidade-campus</p>
-              <h2 className="font-black uppercase tracking-tighter leading-[0.84] text-[clamp(3rem,14vw,5.5rem)] max-w-[16ch]">Uma cidade em movimento: Vários endereços, uma programação integrada</h2>
+              <h2 className="font-black uppercase tracking-tighter leading-[0.88] text-[clamp(1.85rem,8.5vw,5.5rem)] max-w-[16ch] break-words">Uma cidade em movimento: Vários endereços, uma programação integrada</h2>
             </div>
             <p className="text-[1.1rem] max-w-[34rem] leading-relaxed">Cada espaço uma vocação.
               O público cruza a cidade, formata sua agenda,
@@ -296,9 +296,9 @@ export default function FitiPage() {
         <section id="parcerias" className="bg-[#11110f] text-[#f3f0e8] py-[clamp(6rem,10vw,10rem)]">
           <div className="max-w-[1440px] mx-auto px-6 lg:px-[4vw]">
             <div className="grid lg:grid-cols-[1.65fr_0.7fr] gap-8 lg:gap-[8vw] items-end mb-[clamp(3rem,7vw,6rem)]">
-              <div>
+              <div className="min-w-0">
                 <p className="uppercase tracking-[0.18em] text-[0.73rem] font-extrabold mb-6">08 / Proposta para marcas</p>
-                <h2 className="font-black uppercase tracking-tighter leading-[0.84] text-[clamp(3rem,14vw,6.8rem)]">Muito além de exposição de marca:<br />Engajamento real.</h2>
+                <h2 className="font-black uppercase tracking-tighter leading-[0.88] text-[clamp(1.85rem,8.5vw,6.8rem)] break-words">Muito além de exposição de marca:<br />Engajamento real.</h2>
               </div>
               <p className="text-[1.1rem] max-w-[34rem] leading-relaxed">O FITI abre territórios para reputação, relacionamento, conteúdo, dados de impacto e experiências que as pessoas escolhem viver.</p>
             </div>
@@ -333,10 +333,10 @@ export default function FitiPage() {
                   { num: '04', title: 'Conteúdo', desc: 'Licenciamento, mídia, propriedades digitais e pós-evento.' },
                   { num: '05', title: 'Cidade', desc: 'Gastronomia, varejo criativo, turismo e serviços parceiros.' }
                 ].map((item, i) => (
-                  <li key={i} className="grid grid-cols-[0.18fr_0.6fr_1fr] gap-4 py-5 border-b border-white/25 items-baseline">
+                  <li key={i} className="grid grid-cols-1 sm:grid-cols-[0.18fr_0.6fr_1fr] gap-2 sm:gap-4 py-5 border-b border-white/25 items-baseline">
                     <span className="text-[#c8d400] text-[0.68rem] tracking-[0.13em] font-extrabold">{item.num}</span>
-                    <strong className="text-[1.15rem] font-bold">{item.title}</strong>
-                    <small className="text-white/70 text-[1rem]">{item.desc}</small>
+                    <strong className="text-[1.15rem] font-bold break-words">{item.title}</strong>
+                    <small className="text-white/70 text-[1rem] break-words">{item.desc}</small>
                   </li>
                 ))}
               </ul>
