@@ -992,7 +992,7 @@ export default function InstitutePage() {
                 </div>
               </div>
               <div className="lg:w-1/2 w-full order-1 lg:order-2 flex flex-col justify-center">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-orange/10 border border-brand-orange/20 text-brand-orange text-xs font-bold uppercase tracking-widest mb-6 w-max">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-orange/10 border border-brand-orange/20 text-brand-orange text-xs font-bold uppercase tracking-widest mb-6 w-fit max-w-full whitespace-normal leading-relaxed">
                   Festival de Inovação, Criatividade e Arte de Itu
                 </div>
                 <h3
@@ -1023,7 +1023,7 @@ export default function InstitutePage() {
                 </div>
               </div>
               <div className="lg:w-1/2 w-full flex flex-col justify-center">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-purple/10 border border-brand-purple/20 text-brand-purple text-xs font-bold uppercase tracking-widest mb-6 w-max">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-purple/10 border border-brand-purple/20 text-brand-purple text-xs font-bold uppercase tracking-widest mb-6 w-fit max-w-full whitespace-normal leading-relaxed">
                   Formação em Audiovisual
                 </div>
                 <h3
