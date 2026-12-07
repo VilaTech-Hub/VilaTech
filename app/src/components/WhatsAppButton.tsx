@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siteConfig } from '../config';
@@ -7,6 +8,7 @@ import { trackWhatsAppClick } from '../lib/whatsappAnalytics';
 gsap.registerPlugin(ScrollTrigger);
 
 const WhatsAppButton = () => {
+  const { pathname } = useLocation();
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -80,6 +82,10 @@ const WhatsAppButton = () => {
       float.kill();
     };
   }, [isVisible]);
+
+  if (pathname === '/pesquisa' || pathname.startsWith('/coworking/')) {
+    return null;
+  }
 
   return (
     <a

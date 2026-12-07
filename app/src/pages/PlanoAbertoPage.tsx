@@ -278,23 +278,23 @@ export default function PlanoAbertoPage() {
             </div>
 
             {/* Orbit graphic */}
-            <div className="relative h-[300px] sm:h-[400px] lg:h-[500px] w-full flex items-center justify-center fade-up opacity-90 overflow-visible">
+            <div className="relative h-[320px] sm:h-[400px] lg:h-[500px] w-full flex items-center justify-center fade-up opacity-90 overflow-visible">
 
-              <div className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] mx-auto">
+              <div className="relative w-[300px] max-w-full h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] mx-auto">
                 {/* Outer Orbit */}
                 <div className="orbit-circle w-full h-full border-white/5" />
-                <div className="orbit-label" style={{ top: '15%', left: '20%' }}>CRIADOR DE CONTEÚDO</div>
-                <div className="orbit-label" style={{ top: '85%', left: '80%' }}>VIDEOMAKER E PRODUÇÃO</div>
+                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[120px] sm:max-w-none" style={{ top: '12%', left: '30%' }}>CRIADOR DE CONTEÚDO</div>
+                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[120px] sm:max-w-none" style={{ top: '88%', left: '72%' }}>VIDEOMAKER E PRODUÇÃO</div>
 
                 {/* Middle Orbit */}
                 <div className="orbit-circle w-[75%] h-[75%] border-white/10" />
-                <div className="orbit-label text-right" style={{ top: '25%', left: '90%' }}>VENDAS E<br />E-COMMERCE</div>
-                <div className="orbit-label" style={{ top: '85%', left: '25%' }}>EDIÇÃO E FINALIZAÇÃO</div>
+                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[110px] sm:max-w-none" style={{ top: '20%', left: '76%' }}>VENDAS E<br />E-COMMERCE</div>
+                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[115px] sm:max-w-none" style={{ top: '86%', left: '26%' }}>EDIÇÃO E FINALIZAÇÃO</div>
 
                 {/* Inner Orbit */}
                 <div className="orbit-circle w-[50%] h-[50%] border-white/20" />
-                <div className="orbit-label text-right" style={{ top: '50%', left: '0%' }}>CAMERAMAN E FOTÓGRAFO</div>
-                <div className="orbit-label text-left" style={{ top: '45%', left: '100%' }}>MÍDIAS SOCIAIS E<br />STREAMING</div>
+                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[110px] sm:max-w-none" style={{ top: '50%', left: '16%' }}>CAMERAMAN E FOTÓGRAFO</div>
+                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[110px] sm:max-w-none" style={{ top: '48%', left: '84%' }}>MÍDIAS SOCIAIS E<br />STREAMING</div>
 
                 {/* Core */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 bg-[#E83A79] rounded-full flex items-center justify-center text-center shadow-[0_0_60px_rgba(232,58,121,0.4)] z-10">
