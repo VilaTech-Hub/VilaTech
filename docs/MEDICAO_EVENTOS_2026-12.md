@@ -32,14 +32,14 @@ Os eventos que já geram conversão no Google Ads continuam exatamente como esta
 | `doacao_pix_copiado` | /doar, clique em "Copiar Chave Pix" | `projeto`, `page_path` |
 | `begin_checkout` | /doar, quando o Stripe devolve o link de pagamento (logo antes do redirecionamento) | `value` (R$), `currency: BRL`, `projeto`, `recorrente` (true/false), `items` (`item_id: doacao-<projeto>`), `page_path` |
 | `doacao_concluida` | /doacao-sucesso (retorno do Stripe), **uma vez por sessão**. Só dispara se houver um `session_id` válido do Stripe (`cs_live_...`/`cs_test_...`) **e** uma doação iniciada no /doar no mesmo navegador; visita direta à página não conta | `projeto` (da URL de retorno), `currency: BRL`, `value`, `recorrente`, `transaction_id` (id da sessão do Stripe), `page_path` |
-| `fiti_cta` | /fiti: "Construir o FITI" (menu), "Seja marca parceira do FITI" (seção de marcas e fechamento), "Faça sua contribuição", "Fale com a gente" | `cta_id` (`construir_o_fiti_menu`, `marca_parceira_propostas`, `marca_parceira_fechamento`, `contribuicao`, `fale_com_a_gente`), `destino`, `page_path` |
+| `fiti_cta` | /fiti: "Construir o FITI" (menu), "Seja marca parceira do FITI" (seção de marcas e fechamento), "Faça sua contribuição", "Fale com a gente" | `cta_id` (`construir_o_fiti_menu`, `apoiar_doacao`, `apoiar_empresa` (seção "Como apoiar o FITI"), `marca_parceira_propostas`, `marca_parceira_fechamento`, `contribuicao`, `fale_com_a_gente`), `destino`, `page_path` |
 | `plano_sequencia_cta` | /plano-sequencia: "Quero fazer parte" (menu), "Quero patrocinar", "Quero doar", botões depois do envio do formulário | `cta_id` (`quero_fazer_parte_menu`, `quero_patrocinar`, `quero_doar`, `doar_pos_formulario`, `empresa_pos_formulario`), `destino`, `page_path` |
 
 Observação sobre a newsletter: o /leads exige nome; quando a pessoa deixa o nome em branco, o cadastro é gravado com o nome "Assinante da newsletter" e `extra_fields.nome_informado: false`.
 
 ### Novos valores de `button_location` em `whatsapp_click`
 
-`plano_sequencia_form_error`, `doar_empresas`, `doar_empresas_erro`, `courses_in_company`, `courses_in_company_error`.
+`plano_sequencia_form_error`, `plano_sequencia_apoiar`, `fiti_apoiar`, `doar_empresas`, `doar_empresas_erro`, `courses_in_company`, `courses_in_company_error`.
 
 ## Sugestão para importar no Google Ads (decisão do responsável)
 

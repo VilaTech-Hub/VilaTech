@@ -213,7 +213,7 @@ export const routes = [
         'Pix (CNPJ): 58.473.428/0001-31 · Instituto Cultural e Educacional Vila Tech.',
         'Cartão: doação única ou mensal, com pagamento seguro.',
         'Destino: Instituto (onde for mais necessário), FITI ou Plano Sequência.',
-        'Empresas: patrocínio e investimento social, com contato direto com a equipe do Instituto.'
+        'Empresas: patrocínio e investimento social; contrapartidas e visibilidade são apresentadas em conversa com a equipe do Instituto.'
       ],
       links: [
         { label: 'FITI', href: '/fiti' },
@@ -301,10 +301,12 @@ export const routes = [
       h1: 'Plano Sequência: quando o território entra em cena.',
       intro: 'Academia de cinema popular comunitário do Instituto Vila Tech. Um projeto de educação ágil para formação e capacitação em audiovisual e cinema.',
       items: [
-        'Trilha prática: olhar, pesquisa, roteiro, câmera, som e luz, produção, edição e circulação.',
-        'Para jovens e adultos em situação de vulnerabilidade econômica.',
-        'Da pesquisa e do roteiro à exibição pública dos trabalhos.',
-        'Empresas e apoiadores podem patrocinar ou doar para o projeto.'
+        'Trilha prática de 120 h: 96 h em sete módulos (olhar, pesquisa, roteiro, câmera, som e luz, produção, edição e circulação) + 24 h de produção final orientada.',
+        'Piloto de 12 meses (preparar, formar, produzir, circular) com 3 turmas de 20 jovens e encontros presenciais.',
+        'Formação gratuita, sem exigência de experiência; pelo menos 75% das vagas para jovens de baixa renda ou inscritos no CadÚnico. Ninguém fica de fora por falta de equipamento.',
+        'Metas do piloto: obras de 3 a 8 minutos, 6 encontros de carreira e banco de talentos.',
+        'Como apoiar: doação direta ou, para empresas, patrocinador âncora, empresas apoiadoras e encontros de carreira, com contrapartidas combinadas em conversa com a equipe.',
+        'Em captação por apoio direto; será inscrito em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).'
       ],
       links: [
         { label: 'Quero doar', href: '/doar?projeto=plano-sequencia' },
@@ -337,10 +339,11 @@ export const routes = [
       h1: 'FITI · Festival de Inovação, Criatividade e Tecnologia de Itu',
       intro: 'Um festival distribuído por fábricas históricas, museus, hubs, praças, parques e mesas da cidade, com uma agenda única. Realização: Instituto Vila Tech.',
       items: [
-        'FITI Conversa: keynotes, painéis, masterclasses e encontros editoriais.',
-        'FITI Negócios: rodadas, pitch sessions, mentorias e conexões entre empresas, startups e capital.',
-        'FITI Viva: arte, música, cinema, gastronomia e experiências gratuitas ou acessíveis.',
-        'Marcas parceiras: reputação, relacionamento, conteúdo e dados de impacto.'
+        'Metas: 4 dias (quinta a domingo: Abrir, Conectar, Ocupar, Celebrar), 8 espaços, 70 atividades, 6 mil pessoas, 10 obras comissionadas e 40 rodadas de negócios.',
+        'Três circuitos: FITI Conversa, FITI Viva e FITI Negócios.',
+        'Acesso e formação (metas): pelo menos 80% da oferta cultural gratuita, 500 vagas para estudantes e educadores, 12 oficinas e masterclasses com 240 vagas, atividades com Libras, legenda e audiodescrição.',
+        'Como apoiar: doação direta ou, para empresas, patrocínio, expositores, ativações e experiências de marca, apoio em bens ou serviços e rodadas de negócios. Contrapartidas e visibilidade são definidas em conversa com a equipe.',
+        'Em captação por apoio direto; será inscrito em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).'
       ],
       links: [
         { label: 'Seja marca parceira do FITI', href: '/doar?projeto=fiti#empresas' },

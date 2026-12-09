@@ -95,6 +95,14 @@ test('main landing pages ship readable HTML without JavaScript', () => {
     assert.ok(route?.staticBody, p + ': staticBody');
     assert.ok(route.staticBody.h1 && route.staticBody.intro && route.staticBody.items.length >= 3 && route.staticBody.ctaHref, p + ': conteúdo completo');
   }
+  // FITI e Plano Sequência: nenhum valor em R$; captação descrita como futura inscrição, nunca como aprovada.
+  for (const p of ['/fiti', '/plano-sequencia']) {
+    const text = JSON.stringify(routes.find(r => r.path === p).staticBody);
+    assert.ok(!text.includes('R$'), p + ': sem valores em R$');
+    assert.ok(text.includes('será inscrito em mecanismos públicos de incentivo à cultura'), p + ': linha de captação');
+    assert.ok(!/aprovad/i.test(text), p + ': não dizer aprovado');
+  }
+  assert.ok(JSON.stringify(routes.find(r => r.path === '/plano-sequencia').staticBody).includes('120 h: 96 h em sete módulos'));
   // O endereço antigo do Plano Sequência aponta a canônica para o novo.
   assert.equal(routes.find(r => r.path === '/plano-aberto').canonicalPath, '/plano-sequencia');
   // A home não pré-carrega imagem (abre com vídeo); o coworking declara o LocalBusiness.
