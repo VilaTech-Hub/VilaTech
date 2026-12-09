@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Instagram, Twitter, Youtube, Music2, Linkedin, Facebook, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { footerConfig, siteConfig } from '../config';
+import NewsletterSignup from './NewsletterSignup';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,12 +24,6 @@ const Footer = () => {
 
   const sectionRef = useRef<HTMLDivElement>(null);
   
-  const handleContactClick = () => {
-    if (footerConfig.subscribeAlertMessage) {
-      alert(footerConfig.subscribeAlertMessage);
-    }
-  };
-
   return (
     <section
       id="contact"
@@ -133,19 +128,7 @@ const Footer = () => {
               <p className="text-sm text-white/50 mb-4">
                 {footerConfig.newsletterDescription}
               </p>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="seu@email.com"
-                  className="flex-grow px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-teal/50"
-                />
-                <button
-                  onClick={handleContactClick}
-                  className="px-4 py-3 bg-brand-teal/20 text-brand-teal rounded-lg text-sm font-medium hover:bg-brand-teal/30 transition-colors"
-                >
-                  {footerConfig.newsletterButtonText}
-                </button>
-              </div>
+              <NewsletterSignup />
             </div>
           </div>
 
