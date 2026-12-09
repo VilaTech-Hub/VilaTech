@@ -1087,7 +1087,7 @@ export default function InstitutePage() {
                 </p>
                 <p className="text-lg text-gray-600 font-inter font-light leading-relaxed mb-8">
 
-                  Uma trilha de conhecimento prática de 120 horas onde o aluno se torna autor e protagonista de suas próprias narrativas em vídeo, criando obras desde a pesquisa, roteiro, produção, edição até a exibição pública dos seus trabalhos.
+                  Uma trilha de conhecimento prática de 120 horas (96 h em sete módulos e 24 h de produção final orientada) onde o aluno se torna autor e protagonista de suas próprias narrativas em vídeo, criando obras desde a pesquisa, roteiro, produção, edição até a exibição pública dos seus trabalhos.
                 </p>
 
 

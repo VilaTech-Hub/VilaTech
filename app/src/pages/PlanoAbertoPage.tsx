@@ -10,6 +10,8 @@ import { siteConfig } from '../config';
 import { trackCta, trackLead } from '../lib/leadAnalytics';
 import { trackWhatsAppClick } from '../lib/whatsappAnalytics';
 
+const planoWhatsappLink = `${siteConfig.whatsappLink}?text=${encodeURIComponent('Olá! Quero conversar sobre apoio ao Plano Sequência.')}`;
+
 gsap.registerPlugin(ScrollTrigger);
 
 export default function PlanoAbertoPage() {
@@ -267,7 +269,7 @@ export default function PlanoAbertoPage() {
                 possibilidades.
               </h2>
               <p className="text-lg text-white/70 font-inter font-light leading-relaxed max-w-md mt-10">
-                Um conhecimento que abre portas e várias frentes de trabalho, em um mercado amadurecido que busca profissionais conectados às suas raízes.
+                Um conhecimento que pode abrir várias frentes de atuação no audiovisual. A formação não garante emprego ou renda: desenvolve repertório, técnica, portfólio e conexões.
               </p>
             </div>
 
@@ -334,6 +336,12 @@ export default function PlanoAbertoPage() {
                 <ul className="list-disc pl-5 text-gray-600 font-inter font-light space-y-2">
                   <li>Estudantes de ensino médio e Universitários</li>
                   <li>Aprovação e indicação por entidades locais</li>
+                </ul>
+                <h4 className="font-bold text-[#1A1A1A] uppercase tracking-widest text-sm mt-8 mb-4">No piloto:</h4>
+                <ul className="list-disc pl-5 text-gray-600 font-inter font-light space-y-2">
+                  <li>3 turmas de 20 jovens, com encontros presenciais</li>
+                  <li>Formação gratuita, sem exigência de experiência</li>
+                  <li>Pelo menos 75% das vagas para jovens de baixa renda ou inscritos no CadÚnico</li>
                 </ul>
               </div>
             </div>
@@ -428,12 +436,12 @@ export default function PlanoAbertoPage() {
           <div className="flex flex-col md:flex-row gap-16 lg:gap-32 fade-up items-end">
             <div>
               <p className="text-[90px] md:text-[130px] font-black editorial-title text-[#823B88] leading-[0.75] mb-4">120</p>
-              <p className="font-black text-[10px] uppercase tracking-[0.2em] text-white/70">HORAS PARA TRANSFORMAÇÃO</p>
+              <p className="font-black text-[10px] uppercase tracking-[0.2em] text-white/70">HORAS NO TOTAL</p>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-end gap-12 lg:gap-20">
               <div>
                 <p className="text-[50px] md:text-[80px] font-black editorial-title text-[#F39200] leading-[0.75] mb-4">96h</p>
-                <p className="font-black text-[9px] uppercase tracking-[0.2em] text-white/50">NÚCLEO FORMATIVO COMUM</p>
+                <p className="font-black text-[9px] uppercase tracking-[0.2em] text-white/50">NOS SETE MÓDULOS</p>
               </div>
               <div>
                 <p className="text-[50px] md:text-[80px] font-black editorial-title text-[#E83A79] leading-[0.75] mb-4">+24h</p>
@@ -441,6 +449,7 @@ export default function PlanoAbertoPage() {
               </div>
             </div>
           </div>
+          <p className="mt-12 text-white/60 font-inter text-sm fade-up">120 h = 96 h nos sete módulos + 24 h de produção final orientada.</p>
         </div>
       </section>
 
@@ -495,6 +504,10 @@ export default function PlanoAbertoPage() {
                 </div>
               </div>
             ))}
+            <div className="flex flex-col md:flex-row md:items-center justify-between py-5 px-4 md:px-8">
+              <span className="font-black text-[#1A1A1A] text-base md:text-xl tracking-tight">Sete módulos: 96h + produção final orientada: 24h</span>
+              <span className="text-[#E83A79] font-mono text-[11px] tracking-widest font-bold mt-2 md:mt-0">TOTAL 120H</span>
+            </div>
           </div>
         </div>
       </section>
@@ -577,7 +590,7 @@ export default function PlanoAbertoPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-0 fade-up border-y border-black/10">
             {[
-              { num: '12', label: 'obras audiovisuais', color: 'text-[#5dbeb5]' },
+              { num: '12', label: 'obras audiovisuais de 3 a 8 minutos', color: 'text-[#5dbeb5]' },
               { num: '60', label: 'portfólios individuais', color: 'text-[#F39200]' },
               { num: '3', label: 'sessões comunitárias', color: 'text-[#823B88]' },
               { num: '1', label: 'mostra municipal', color: 'text-[#E83A79]' },
@@ -593,6 +606,7 @@ export default function PlanoAbertoPage() {
             <p className="text-gray-400 font-inter text-xs font-light">
               + 6 encontros de carreira • guia metodológico • memória de processo • banco de talentos
             </p>
+            <p className="text-gray-400 font-inter text-xs font-light mt-2">Metas do piloto de 12 meses.</p>
           </div>
         </div>
       </section>
@@ -723,7 +737,7 @@ export default function PlanoAbertoPage() {
       </section>
 
       {/* ==================== 10 / APOIE NOSSO PROJETO ==================== */}
-      <section className="bg-[#E83A79] py-32 px-6 relative flex flex-col justify-center min-h-[90vh]">
+      <section id="apoiar" className="bg-[#E83A79] py-32 px-6 relative flex flex-col justify-center min-h-[90vh]">
         {/* Fio condutor */}
         <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-[#1A1A1A]/10 hidden md:block">
           <div className="absolute top-1/2 -left-[4px] w-[9px] h-[9px] bg-white rounded-full" />
@@ -748,6 +762,19 @@ export default function PlanoAbertoPage() {
             O Plano Sequência só é possível com o seu apoio.
           </p>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#1A1A1A]/20 border border-[#1A1A1A]/20 mb-12 fade-up">
+            <div className="bg-[#E83A79] p-8">
+              <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#1A1A1A] mb-4">Pessoa física</p>
+              <p className="text-2xl font-black editorial-title text-[#1A1A1A] mb-3">Doação direta</p>
+              <p className="font-inter text-[#1A1A1A]/80">Doe para o projeto por Pix ou cartão.</p>
+            </div>
+            <div className="bg-[#E83A79] p-8">
+              <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#1A1A1A] mb-4">Empresas</p>
+              <p className="text-2xl font-black editorial-title text-[#1A1A1A] mb-3">Patrocinador âncora, empresas apoiadoras e encontros de carreira</p>
+              <p className="font-inter text-[#1A1A1A]/80">Contrapartidas e visibilidade são combinadas em conversa com a equipe.</p>
+            </div>
+          </div>
+
           <div className="fade-up flex flex-wrap gap-6">
             <a href="/doar?projeto=plano-sequencia#empresas" onClick={() => trackCta('plano_sequencia_cta', 'quero_patrocinar', '/doar#empresas')} className="inline-flex items-center gap-4 border border-[#1A1A1A] bg-transparent py-4 px-8 text-[10px] font-black uppercase tracking-widest text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors">
               QUERO PATROCINAR
@@ -755,7 +782,14 @@ export default function PlanoAbertoPage() {
             <a href="/doar?projeto=plano-sequencia" onClick={() => trackCta('plano_sequencia_cta', 'quero_doar', '/doar')} className="inline-flex items-center gap-4 border border-[#1A1A1A] bg-[#1A1A1A] text-white py-4 px-8 text-[10px] font-black uppercase tracking-widest hover:bg-transparent hover:text-[#1A1A1A] transition-colors">
               QUERO DOAR <Heart className="w-4 h-4" />
             </a>
+            <a href={planoWhatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ location: 'plano_sequencia_apoiar', destinationUrl: siteConfig.whatsappLink })} className="inline-flex items-center gap-4 border border-[#1A1A1A] bg-transparent py-4 px-8 text-[10px] font-black uppercase tracking-widest text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors">
+              FALAR NO WHATSAPP <MessageCircle className="w-4 h-4" />
+            </a>
           </div>
+
+          <p className="mt-12 max-w-3xl font-inter text-[#1A1A1A] fade-up">
+            O Plano Sequência está em captação de recursos por apoio direto e será inscrito em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).
+          </p>
         </div>
       </section>
 
