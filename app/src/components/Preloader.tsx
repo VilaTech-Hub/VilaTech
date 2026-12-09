@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
+const seenKey = 'vth.preloader.visto';
+
 const Preloader = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const [isVisible, setIsVisible] = useState(true);
+  // Só na primeira visita da sessão; depois disso a página abre direto.
+  const [isVisible, setIsVisible] = useState(() => {
+    try {
+      if (sessionStorage.getItem(seenKey)) return false;
+    } catch { /* Sem armazenamento: mostra rapidamente e segue. */ }
+    return true;
+  });
 
   useEffect(() => {
+    if (!isVisible) return;
+    try { sessionStorage.setItem(seenKey, '1'); } catch { /* Opcional. */ }
     // Animation Logic - Cloning the provided reference
     // We use standard bounce as a fallback for CustomBounce
     const tl = gsap.timeline({ repeat: -1 }).timeScale(1.42);
@@ -58,34 +68,26 @@ const Preloader = () => {
       ease: "elastic.out(1, 0.75)"
     }, 1);
 
-    // Hide preloader logic
-    const handleLoad = () => {
-      if (containerRef.current) {
-        gsap.to(containerRef.current, {
-          opacity: 0,
-          duration: 0.8,
-          delay: 0.8,
-          ease: "power2.inOut",
-          onComplete: () => {
-            setIsVisible(false);
-            document.body.style.overflow = '';
-          }
-        });
-      }
+    // Esconde em menos de 1 s (0,5 s de espera + 0,3 s de transição), sem esperar o carregamento completo.
+    const hide = () => {
+      tl.kill();
+      if (!containerRef.current) { setIsVisible(false); return; }
+      gsap.to(containerRef.current, {
+        opacity: 0,
+        duration: 0.3,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          setIsVisible(false);
+          document.body.style.overflow = '';
+        }
+      });
     };
-
-    if (document.readyState === 'complete') {
-      const timeout = setTimeout(handleLoad, 1000);
-      return () => clearTimeout(timeout);
-    } else {
-      window.addEventListener('load', handleLoad);
-      const timeout = setTimeout(handleLoad, 4000);
-      return () => {
-        window.removeEventListener('load', handleLoad);
-        clearTimeout(timeout);
-      };
-    }
-  }, []);
+    const timeout = setTimeout(hide, 500);
+    return () => {
+      clearTimeout(timeout);
+      tl.kill();
+    };
+  }, [isVisible]);
 
   if (!isVisible) return null;
 

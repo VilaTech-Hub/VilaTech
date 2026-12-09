@@ -96,7 +96,7 @@ const WhatsAppButton = () => {
       data-track="cta-whatsapp-floating"
       onClick={() => trackWhatsAppClick({ location: 'floating', destinationUrl: siteConfig.whatsappLink })}
       className="fixed bottom-8 right-8 z-[9999] flex items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-[0_8px_30px_rgba(37,211,102,0.4)] hover:bg-[#20ba5a] hover:scale-110 transition-all duration-300 group"
-      aria-label="Contact us on WhatsApp"
+      aria-label="Fale conosco no WhatsApp"
     >
       {/* Glow Effect */}
       <div className="absolute inset-0 rounded-full bg-[#25D366] opacity-40 blur-md group-hover:opacity-60 transition-opacity duration-300" />

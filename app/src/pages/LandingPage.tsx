@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import useLenis from '../hooks/useLenis';
 import TopNavigation from '../components/TopNavigation';
 import Hero from '../sections/Hero';
@@ -13,7 +12,6 @@ import Startups from '../sections/Startups';
 import Location from '../sections/Location';
 import ContactForm from '../sections/ContactForm';
 import Footer from '../sections/Footer';
-import WhatsAppButton from '../components/WhatsAppButton';
 import Preloader from '../components/Preloader';
 
 import SEO from '../components/SEO';
@@ -23,13 +21,6 @@ const LandingPage = () => {
   // Initialize Lenis smooth scrolling
   useLenis();
 
-  useEffect(() => {
-    // Add viewport meta for better mobile experience
-    const metaViewport = document.querySelector('meta[name="viewport"]');
-    if (metaViewport) {
-      metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
-    }
-  }, []);
 
   return (
     <main className="relative w-full min-h-screen bg-void-black">
@@ -87,8 +78,6 @@ const LandingPage = () => {
         <Footer />
       </div>
 
-      {/* Floating Action Buttons */}
-      <WhatsAppButton />
     </main>
 
   );

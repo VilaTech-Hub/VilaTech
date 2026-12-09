@@ -136,7 +136,7 @@ const Footer = () => {
               <div className="flex gap-2">
                 <input
                   type="email"
-                  placeholder="your@email.com"
+                  placeholder="seu@email.com"
                   className="flex-grow px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-teal/50"
                 />
                 <button
