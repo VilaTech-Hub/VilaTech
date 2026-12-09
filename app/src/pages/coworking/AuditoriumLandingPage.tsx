@@ -4,6 +4,8 @@ import useLenis from '../../hooks/useLenis';
 import TopNavigation from '../../components/TopNavigation';
 import Footer from '../../sections/Footer';
 import SEO from '../../components/SEO';
+import JsonLd from '../../components/JsonLd';
+import { faqJsonLd } from '../../lib/structuredData';
 import { imageVariant, heroSrcSet, HERO_SIZES } from '../../lib/responsiveImage';
 import CoworkingQuoteForm from '../../sections/coworking-page/CoworkingQuoteForm';
 import CoworkingStickyMobileCta from '../../components/coworking/CoworkingStickyMobileCta';
@@ -143,6 +145,7 @@ export default function AuditoriumLandingPage() {
         image="https://www.vilatechub.com.br/images/coworking/auditorio-plateia.webp"
         url="https://www.vilatechub.com.br/coworking/auditorio"
       />
+      <JsonLd data={faqJsonLd(faqs)} />
 
       <TopNavigation variant="coworking" />
 
