@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Send, Check, User, Mail, Phone, MessageSquare } from 'lucide-react';
 import { contactFormConfig } from '../config';
 import api from '../services/api';
+import { trackLead } from '../lib/leadAnalytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -86,12 +87,7 @@ const ContactForm = ({ zIndex }: ContactFormProps = {}) => {
       await api.post('/leads', payload);
 
       setIsSubmitted(true);
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'generate_lead', {
-          'event_category': 'Leads',
-          'event_label': 'Formulário de Contato - Vila Tech Hub'
-        });
-      }
+      trackLead({ formId: 'contact_form_main', interesse: formData.interests[0] || 'geral' });
     } catch (error) {
       console.error('Error submitting form:', error);
       alert('Houve um erro ao enviar sua mensagem. Tente novamente.');
