@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SEO from '../components/SEO';
+import TopNavigation from '../components/TopNavigation';
 import Footer from '../sections/Footer';
+import { trackCta } from '../lib/leadAnalytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function FitiPage() {
   const [activeTab, setActiveTab] = useState('human');
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -34,20 +35,15 @@ export default function FitiPage() {
         image="https://www.vilatechub.com.br/images/fiti/bom-jesus-mapping.webp"
       />
 
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-[66px] lg:h-[82px] px-6 lg:px-[4vw] flex items-center justify-between bg-[#11110f]/90 backdrop-blur-md border-b border-white/10 transition-all">
-        <a href="/" className="flex items-center text-white no-underline w-[175px] lg:w-auto">
-          <img src="/images/logo-vila-tech.svg" alt="Instituto Vila Tech" className="max-h-[40px] lg:max-h-[42px] object-contain object-left" />
-        </a>
-        <button className="lg:hidden text-white uppercase text-[0.78rem] tracking-[0.12em] font-extrabold" onClick={() => setIsMenuOpen(!isMenuOpen)}>Menu</button>
-        <nav className={`lg:flex items-center gap-6 ${isMenuOpen ? 'flex flex-col absolute top-[66px] left-0 right-0 bg-[#11110f] p-6 pb-8 border-b border-white/10' : 'hidden'}`}>
-          <a href="#visao" onClick={() => setIsMenuOpen(false)} className="text-[0.78rem] uppercase tracking-[0.12em] font-bold hover:text-[#c8d400] py-2 lg:py-0 transition-colors">Visão</a>
-          <a href="#formato" onClick={() => setIsMenuOpen(false)} className="text-[0.78rem] uppercase tracking-[0.12em] font-bold hover:text-[#c8d400] py-2 lg:py-0 transition-colors">Formato</a>
-          <a href="#cidade" onClick={() => setIsMenuOpen(false)} className="text-[0.78rem] uppercase tracking-[0.12em] font-bold hover:text-[#c8d400] py-2 lg:py-0 transition-colors">Cidade</a>
-          <a href="#curadoria" onClick={() => setIsMenuOpen(false)} className="text-[0.78rem] uppercase tracking-[0.12em] font-bold hover:text-[#c8d400] py-2 lg:py-0 transition-colors">Curadoria</a>
-          <a href="#parcerias" onClick={() => setIsMenuOpen(false)} className="border border-current px-4 py-3 text-[0.78rem] text-center uppercase tracking-[0.12em] font-bold hover:bg-[#c8d400] hover:text-[#11110f] hover:border-[#c8d400] mt-2 lg:mt-0 transition-colors">Construir o FITI</a>
-        </nav>
-      </header>
+      {/* Menu do site + atalhos internos da página (só em telas grandes) */}
+      <TopNavigation variant="institute" />
+      <nav aria-label="Seções do FITI" className="hidden lg:flex absolute top-28 right-[4vw] z-40 items-center gap-6 text-[#f3f0e8]">
+        <a href="#visao" className="text-[0.78rem] uppercase tracking-[0.12em] font-bold hover:text-[#c8d400] transition-colors">Visão</a>
+        <a href="#formato" className="text-[0.78rem] uppercase tracking-[0.12em] font-bold hover:text-[#c8d400] transition-colors">Formato</a>
+        <a href="#cidade" className="text-[0.78rem] uppercase tracking-[0.12em] font-bold hover:text-[#c8d400] transition-colors">Cidade</a>
+        <a href="#curadoria" className="text-[0.78rem] uppercase tracking-[0.12em] font-bold hover:text-[#c8d400] transition-colors">Curadoria</a>
+        <a href="#parcerias" onClick={() => trackCta('fiti_cta', 'construir_o_fiti_menu', '#parcerias')} className="border border-current px-4 py-3 text-[0.78rem] text-center uppercase tracking-[0.12em] font-bold hover:bg-[#c8d400] hover:text-[#11110f] hover:border-[#c8d400] transition-colors">Construir o FITI</a>
+      </nav>
 
       <main id="conteudo">
         {/* 01 / Hero */}
@@ -58,8 +54,7 @@ export default function FitiPage() {
           <div className="absolute bottom-0 left-0 right-0 h-[10px] bg-gradient-to-r from-[#3fbdd8] via-[#c8d400] via-40% to-[#e83a79] via-60% to-[#f59d22]"></div>
 
           <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-[4vw] pb-[118px] flex flex-col items-center text-center">
-            {/* SEO H1 Hidden visually but available for screen readers and search engines */}
-            <h1 className="sr-only">FITI — Festival de Inovação e Tecnologia em Itu, SP</h1>
+            <h1 className="uppercase tracking-[0.18em] text-[0.73rem] md:text-[0.85rem] font-extrabold mb-6 fade-up">FITI · Festival de Inovação, Criatividade e Tecnologia de Itu</h1>
 
             <img src="/images/fiti/Fiti_Vazado_branco.png" alt="FITI" className="w-[800px] max-w-full fade-up object-contain opacity-90 hover:opacity-100 transition-opacity" />
             <img src="/images/fiti/texto_O-futuro.png" alt="O futuro encontra lugar em Itu" className="w-[800px] max-w-full fade-up object-contain opacity-90 hover:opacity-100 transition-opacity mt-4 mb-8" />
@@ -318,7 +313,11 @@ export default function FitiPage() {
               ))}
             </div>
 
-
+            <div className="mt-12 flex flex-wrap gap-4 fade-up">
+              <a href="/doar?projeto=fiti#empresas" onClick={() => trackCta('fiti_cta', 'marca_parceira_propostas', '/doar#empresas')} className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black border border-transparent transition-all hover:-translate-y-0.5 bg-[#c8d400] text-[#11110f] hover:bg-white">
+                Seja marca parceira do FITI ↗
+              </a>
+            </div>
 
             <div className="mt-28 grid lg:grid-cols-[0.9fr_1.6fr] gap-[6vw] pt-8 border-t-2 border-[#c8d400] fade-up">
               <div>
@@ -375,10 +374,13 @@ export default function FitiPage() {
             <h2 className="font-black uppercase tracking-tighter leading-[0.84] text-[clamp(3.8rem,8vw,8.8rem)] max-w-[15ch]">O futuro não chega.<br /><em className="text-[#c8d400] not-italic">Ele encontra a gente.</em></h2>
             <p className="max-w-[690px] text-[1.25rem] my-8">Venha fazer parte das marcas e empresas que fazem parte do ecossistema da inovação. Entre em contato com a gente</p>
             <div className="flex flex-wrap gap-4 mt-4">
-              <a href="/#contact" className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black border border-transparent transition-all hover:-translate-y-0.5 bg-[#c8d400] text-[#11110f] hover:bg-white">
+              <a href="/#contact" onClick={() => trackCta('fiti_cta', 'fale_com_a_gente', '/#contact')} className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black border border-transparent transition-all hover:-translate-y-0.5 bg-[#c8d400] text-[#11110f] hover:bg-white">
                 Fale com a gente ↗
               </a>
-              <a href="/doar" className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black border border-transparent transition-all hover:-translate-y-0.5 bg-[#e83a79] text-white hover:bg-white hover:text-[#e83a79]">
+              <a href="/doar?projeto=fiti#empresas" onClick={() => trackCta('fiti_cta', 'marca_parceira_fechamento', '/doar#empresas')} className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black border border-[#f3f0e8] transition-all hover:-translate-y-0.5 bg-transparent text-[#f3f0e8] hover:bg-white hover:text-[#11110f]">
+                Seja marca parceira do FITI ↗
+              </a>
+              <a href="/doar?projeto=fiti" onClick={() => trackCta('fiti_cta', 'contribuicao', '/doar')} className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black border border-transparent transition-all hover:-translate-y-0.5 bg-[#e83a79] text-white hover:bg-white hover:text-[#e83a79]">
                 Faça sua contribuição para o projeto ↗
               </a>
             </div>
