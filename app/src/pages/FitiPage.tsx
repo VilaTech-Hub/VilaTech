@@ -5,6 +5,35 @@ import SEO from '../components/SEO';
 import TopNavigation from '../components/TopNavigation';
 import Footer from '../sections/Footer';
 import { trackCta } from '../lib/leadAnalytics';
+import { trackWhatsAppClick } from '../lib/whatsappAnalytics';
+import { siteConfig } from '../config';
+
+const fitiWhatsappLink = `${siteConfig.whatsappLink}?text=${encodeURIComponent('Olá! Quero conversar sobre apoio ao FITI.')}`;
+
+// Metas do projeto (documento oficial do FITI). São metas, não resultados.
+const metasFestival = [
+  { num: '4', label: 'dias' },
+  { num: '8', label: 'espaços' },
+  { num: '70', label: 'atividades' },
+  { num: '6 mil', label: 'pessoas' },
+  { num: '10', label: 'obras comissionadas' },
+  { num: '40', label: 'rodadas de negócios' },
+];
+
+const metasAcesso = [
+  { num: '80%', desc: 'da oferta cultural gratuita, no mínimo' },
+  { num: '500', desc: 'vagas para estudantes e educadores' },
+  { num: '12', desc: 'oficinas e masterclasses, com 240 vagas' },
+  { num: 'Libras', desc: 'legenda e audiodescrição nas atividades' },
+];
+
+const formasApoioEmpresas = [
+  'Patrocínio',
+  'Expositores',
+  'Ativações e experiências de marca',
+  'Apoio em bens ou serviços',
+  'Rodadas de negócios',
+];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,6 +104,7 @@ export default function FitiPage() {
               <div className="mt-16 py-5 border-y-2 border-[#11110f] flex gap-4 flex-wrap items-baseline uppercase font-bold text-[clamp(0.85rem,1.5vw,1.15rem)] fade-up">
                 <span>Memória</span><b className="text-[#e83a79]">×</b><span>Imaginação</span><b className="text-[#e83a79]">×</b><span>Capital</span><b className="text-[#e83a79]">=</b><strong className="text-[#6b4494] font-bold">futuro praticável</strong>
               </div>
+              <p className="mt-8 uppercase font-black tracking-tight text-[clamp(1.1rem,2vw,1.6rem)] fade-up">Cultura pública. Conexões que movem a cidade.</p>
             </div>
           </div>
         </section>
@@ -92,14 +122,14 @@ export default function FitiPage() {
                 <span className="max-w-[28rem]">Keynotes, painéis, masterclasses e encontros editoriais para líderes e criadores.</span>
               </article>
               <article className="min-h-[360px] lg:min-h-[520px] p-8 flex flex-col border-b-2 lg:border-b-0 lg:border-r-2 border-[#11110f] bg-[#11110f] text-[#f3f0e8] fade-up">
-                <p className="uppercase tracking-[0.16em] text-[0.7rem] font-extrabold">02 / Mercado</p>
-                <h3 className="my-auto font-black uppercase tracking-tighter leading-[0.82] text-[clamp(3rem,5vw,5.4rem)]">FITI<br />Negócios</h3>
-                <span className="max-w-[28rem]">Rodadas, pitch sessions, mentorias e conexões entre empresas, startups e capital.</span>
-              </article>
-              <article className="min-h-[360px] lg:min-h-[520px] p-8 flex flex-col bg-[#f59d22] fade-up">
-                <p className="uppercase tracking-[0.16em] text-[0.7rem] font-extrabold">03 / Cidade</p>
+                <p className="uppercase tracking-[0.16em] text-[0.7rem] font-extrabold">02 / Cidade</p>
                 <h3 className="my-auto font-black uppercase tracking-tighter leading-[0.82] text-[clamp(3rem,5vw,5.4rem)]">FITI<br />Viva</h3>
                 <span className="max-w-[28rem]">Arte, música, cinema, gastronomia e experiências gratuitas ou acessíveis.</span>
+              </article>
+              <article className="min-h-[360px] lg:min-h-[520px] p-8 flex flex-col bg-[#f59d22] fade-up">
+                <p className="uppercase tracking-[0.16em] text-[0.7rem] font-extrabold">03 / Mercado</p>
+                <h3 className="my-auto font-black uppercase tracking-tighter leading-[0.82] text-[clamp(3rem,5vw,5.4rem)]">FITI<br />Negócios</h3>
+                <span className="max-w-[28rem]">Rodadas, pitch sessions, mentorias e conexões entre empresas, startups e capital.</span>
               </article>
             </div>
           </div>
@@ -209,18 +239,50 @@ export default function FitiPage() {
         {/* 06 / MVP */}
         <section className="bg-[#c8d400] text-[#11110f] py-[clamp(5rem,8vw,8rem)]">
           <div className="max-w-[1440px] mx-auto px-6 lg:px-[4vw]">
-            <p className="uppercase tracking-[0.18em] text-[0.73rem] font-extrabold mb-6">06 / Ritmo do MVP</p>
+            <p className="uppercase tracking-[0.18em] text-[0.73rem] font-extrabold mb-6">06 / Ritmo do festival · quinta a domingo</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t-2 border-[#11110f]">
               {[
-                { day: 'QUI', title: 'Horizontes', desc: 'Abertura, líderes, futuro humano e a cidade como plataforma.' },
-                { day: 'SEX', title: 'Capital & código', desc: 'IA, negócios, startups, investidores e inteligência aplicada.' },
-                { day: 'SÁB', title: 'Imaginação', desc: 'Economia criativa, cinema, design, música, arte e gastronomia.' },
-                { day: 'DOM', title: 'Cidade viva', desc: 'Programação popular, famílias, experiências públicas e grande encerramento.' },
+                { day: 'QUI', title: 'Abrir', desc: 'Abertura, líderes, futuro humano e a cidade como plataforma.' },
+                { day: 'SEX', title: 'Conectar', desc: 'IA, negócios, startups, investidores e inteligência aplicada.' },
+                { day: 'SÁB', title: 'Ocupar', desc: 'Economia criativa, cinema, design, música, arte e gastronomia.' },
+                { day: 'DOM', title: 'Celebrar', desc: 'Programação popular, famílias, experiências públicas e grande encerramento.' },
               ].map((item, i) => (
                 <article key={i} className={`p-8 lg:px-6 lg:py-8 border-b md:border-b border-[#11110f]/35 fade-up ${i % 2 === 0 ? 'md:border-r' : ''} ${i !== 3 ? 'lg:border-r' : ''}`}>
                   <span className="block font-black tracking-tighter text-[clamp(2.8rem,5vw,5rem)] leading-none">{item.day}</span>
                   <h3 className="mt-10 mb-2 text-[1.2rem] font-bold">{item.title}</h3>
                   <p className="text-[1rem] leading-relaxed opacity-80">{item.desc}</p>
+                </article>
+              ))}
+            </div>
+
+            <p className="uppercase tracking-[0.18em] text-[0.73rem] font-extrabold mt-16 mb-6">Metas do festival</p>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t-2 border-[#11110f]">
+              {metasFestival.map((meta) => (
+                <div key={meta.label} className="py-6 pr-4 border-b border-[#11110f]/35 fade-up">
+                  <span className="block font-black tracking-tighter text-[clamp(2.2rem,4vw,3.6rem)] leading-none">{meta.num}</span>
+                  <span className="block mt-2 text-[0.95rem] font-bold">{meta.label}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-[0.8rem] opacity-70">Metas de planejamento do projeto.</p>
+          </div>
+        </section>
+
+        {/* Acesso e formação */}
+        <section id="acesso" className="bg-[#11110f] text-[#f3f0e8] py-[clamp(6rem,10vw,10rem)]">
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-[4vw]">
+            <div className="grid lg:grid-cols-[1.65fr_0.7fr] gap-8 lg:gap-[8vw] items-end mb-[clamp(3rem,7vw,6rem)]">
+              <div className="min-w-0">
+                <p className="uppercase tracking-[0.18em] text-[0.73rem] font-extrabold mb-6">Acesso e formação · metas</p>
+                <h2 className="font-black uppercase tracking-tighter leading-[0.88] text-[clamp(1.85rem,8.5vw,5.5rem)] break-words">Acesso não é contrapartida lateral. <span className="text-[#c8d400]">É desenho central.</span></h2>
+              </div>
+              <p className="text-[1.1rem] max-w-[34rem] leading-relaxed">O festival deixa capacidade, não apenas lembrança.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-white/35">
+              {metasAcesso.map((meta) => (
+                <article key={meta.num} className="py-8 pr-6 border-b border-white/25 fade-up">
+                  <span className="block font-black tracking-tighter text-[clamp(2.4rem,4.5vw,4.2rem)] leading-none text-[#c8d400]">{meta.num}</span>
+                  <p className="mt-4 text-[1rem] leading-relaxed">{meta.desc}</p>
                 </article>
               ))}
             </div>
@@ -344,6 +406,44 @@ export default function FitiPage() {
         </section>
 
 
+
+        {/* Como apoiar o FITI */}
+        <section id="apoiar" className="bg-[#e83a79] text-[#11110f] py-[clamp(6rem,10vw,10rem)]">
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-[4vw]">
+            <p className="uppercase tracking-[0.18em] text-[0.73rem] font-extrabold mb-6">Como apoiar o FITI</p>
+            <h2 className="font-black uppercase tracking-tighter leading-[0.84] text-[clamp(2.6rem,9vw,6.8rem)] max-w-[14ch]">A marca integra.<br /><span className="text-[#f3f0e8]">A contabilidade separa.</span></h2>
+
+            <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 border-2 border-[#11110f]">
+              <article className="p-8 flex flex-col border-b-2 lg:border-b-0 lg:border-r-2 border-[#11110f] fade-up">
+                <p className="uppercase tracking-[0.16em] text-[0.7rem] font-extrabold">Pessoa física</p>
+                <h3 className="mt-6 mb-4 font-black uppercase tracking-tighter text-[clamp(1.8rem,3vw,3rem)] leading-none">Doação direta</h3>
+                <p className="mb-8 max-w-[30rem]">Qualquer pessoa pode doar diretamente para o FITI, por Pix ou cartão.</p>
+                <a href="/doar?projeto=fiti" onClick={() => trackCta('fiti_cta', 'apoiar_doacao', '/doar')} className="mt-auto self-start inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black bg-[#11110f] text-[#f3f0e8] hover:bg-white hover:text-[#11110f] transition-colors">
+                  Doar para o FITI ↗
+                </a>
+              </article>
+              <article className="p-8 flex flex-col bg-[#11110f] text-[#f3f0e8] fade-up">
+                <p className="uppercase tracking-[0.16em] text-[0.7rem] font-extrabold">Empresas</p>
+                <h3 className="mt-6 mb-4 font-black uppercase tracking-tighter text-[clamp(1.8rem,3vw,3rem)] leading-none">Formas de apoio</h3>
+                <ul className="mb-6 space-y-2">
+                  {formasApoioEmpresas.map((forma) => (
+                    <li key={forma} className="flex gap-3"><span className="text-[#c8d400] font-black">·</span>{forma}</li>
+                  ))}
+                </ul>
+                <p className="mb-8 text-white/70">Contrapartidas e visibilidade são definidas em conversa com a equipe.</p>
+                <div className="mt-auto flex flex-wrap gap-4">
+                  <a href="/doar?projeto=fiti#empresas" onClick={() => trackCta('fiti_cta', 'apoiar_empresa', '/doar#empresas')} className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black bg-[#c8d400] text-[#11110f] hover:bg-white transition-colors">
+                    Seja marca parceira do FITI ↗
+                  </a>
+                  <a href={fitiWhatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ location: 'fiti_apoiar', destinationUrl: siteConfig.whatsappLink })} className="inline-flex min-h-[52px] items-center justify-center px-6 py-3 uppercase tracking-[0.1em] text-[0.75rem] font-black border border-[#f3f0e8] text-[#f3f0e8] hover:bg-white hover:text-[#11110f] transition-colors">
+                    Falar no WhatsApp
+                  </a>
+                </div>
+              </article>
+            </div>
+            <p className="mt-8 max-w-[900px] text-[1rem]">O FITI está em captação de recursos por apoio direto e será inscrito em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).</p>
+          </div>
+        </section>
 
         {/* 09 / Parceiros */}
         <section className="bg-[#f3f0e8] text-[#11110f] py-[clamp(6rem,10vw,10rem)]">
