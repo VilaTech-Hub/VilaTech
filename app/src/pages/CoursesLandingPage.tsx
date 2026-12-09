@@ -4,10 +4,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import TopNavigation from '../components/TopNavigation';
 import Footer from '../sections/Footer';
-import WhatsAppButton from '../components/WhatsAppButton';
 import useLenis from '../hooks/useLenis';
 import SEO from '../components/SEO';
 import { trackWhatsAppClick } from '../lib/whatsappAnalytics';
+import InCompanySection from '../sections/courses/InCompanySection';
 import { ArrowRight, Calendar, Building2, Laptop, Users, ChevronRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,8 +16,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const PILARES = [
   { id: 'academia-ia', label: 'AcademIA', accent: '#e83a79', iconSrc: '/images/plataforma_educacional/Icone_AcademIA.png', desc: 'IA aplicada a negócios' },
-  { id: 'escola-gestao', label: 'Escola de Gestão', accent: '#378ADD', iconSrc: '/images/plataforma_educacional/Icone_escola-de-gestao.png', desc: 'Formação executiva' },
-  { id: 'criatividade-games', label: 'Criatividade + Games', accent: '#ef7d00', iconSrc: '/images/plataforma_educacional/icone-criatividade-games-branco-transparente.png', desc: 'Produção criativa' },
+  { id: 'escola-de-gestao', label: 'Escola de Gestão', accent: '#378ADD', iconSrc: '/images/plataforma_educacional/Icone_escola-de-gestao.png', desc: 'Formação executiva' },
+  { id: 'criatividade-games', label: 'Criatividade + Games', accent: '#ef7d00', iconSrc: '/images/plataforma_educacional/icone-criatividade-games-branco-transparente-160.webp', desc: 'Produção criativa' },
 ];
 
 const ACADEMIA_MODULOS = [
@@ -73,7 +73,10 @@ const CoursesLandingPage = () => {
   const pilaresRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // Âncoras estáveis (#academia-ia, #escola-de-gestao, #criatividade-games, #empresas) abrem direto na seção.
+    const alvo = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    const timer = alvo ? setTimeout(() => alvo.scrollIntoView({ behavior: 'smooth' }), 400) : undefined;
+    if (!alvo) window.scrollTo(0, 0);
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -103,7 +106,10 @@ const CoursesLandingPage = () => {
       });
     });
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   const jsonLd = {
@@ -120,7 +126,7 @@ const CoursesLandingPage = () => {
       <SEO
         title="Cursos de IA, Gestão e Criatividade em Itu | Vila Tech Educação"
         description="Formação prática em Inteligência Artificial, Gestão Executiva e Criatividade + Games. Presencial, online e In Company. Vila Tech Hub, Itu/SP."
-        image="https://www.vilatechub.com.br/images/plataforma_educacional/teclado-neon.png"
+        image="https://www.vilatechub.com.br/images/plataforma_educacional/teclado-neon-og.jpg"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <TopNavigation variant="home" />
@@ -130,7 +136,8 @@ const CoursesLandingPage = () => {
         {/* Background image: teclado */}
         <div className="absolute inset-0">
           <img
-            src="/images/plataforma_educacional/teclado-neon.png"
+            src="/images/plataforma_educacional/teclado-neon-1600.webp"
+            fetchPriority="high"
             alt="Teclado tecnológico com iluminação neon"
             className="w-full h-full object-cover object-center"
           />
@@ -298,7 +305,7 @@ const CoursesLandingPage = () => {
             {/* Gestão de IA card */}
             <div className="reveal-section mt-6 relative overflow-hidden border border-[#e83a79]/30 rounded-lg p-8 md:p-10 hover:border-[#e83a79] transition-colors group">
               <div className="absolute inset-0">
-                <img src="/images/plataforma_educacional/man-is-working-laptop-cafe.jpg" alt="Gestão de IA Corporativa" className="w-full h-full object-cover object-[center_57%] group-hover:scale-105 transition-transform duration-700 opacity-60" />
+                <img src="/images/plataforma_educacional/man-is-working-laptop-cafe-1600.webp" alt="Gestão de IA Corporativa" className="w-full h-full object-cover object-[center_57%] group-hover:scale-105 transition-transform duration-700 opacity-60" />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0f0f0f] via-[#0f0f0f]/90 to-transparent" />
               </div>
               <div className="relative z-10">
@@ -315,7 +322,9 @@ const CoursesLandingPage = () => {
       </section>
 
       {/* ── ESCOLA DE GESTÃO ────────────────────────────────────────────── */}
-      <section id="escola-gestao" className="border-t border-white/5 scroll-mt-24 overflow-hidden">
+      <section id="escola-de-gestao" className="border-t border-white/5 scroll-mt-24 overflow-hidden">
+        {/* Âncora antiga mantida para links já publicados */}
+        <span id="escola-gestao" className="block scroll-mt-24" aria-hidden="true" />
         {/* Split layout: image right, text left */}
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[480px]">
           {/* Left: text */}
@@ -401,7 +410,7 @@ const CoursesLandingPage = () => {
           {/* Right: text */}
           <div className="bg-[#0a0a0a] py-20 px-6 md:px-12 lg:px-16 flex flex-col justify-center reveal-section">
             <div className="flex items-center gap-3 mb-4">
-              <img src="/images/plataforma_educacional/icone-criatividade-games-branco-transparente.png" alt="Ícone Criatividade" className="h-8 w-auto object-contain" />
+              <img src="/images/plataforma_educacional/icone-criatividade-games-branco-transparente-160.webp" alt="Ícone Criatividade" className="h-8 w-auto object-contain" />
               <p className="text-xs text-[#ef7d00] font-bold uppercase tracking-[0.3em] font-syne">Pilar 03 — Formação Criativa</p>
             </div>
             <h2 className="text-5xl md:text-6xl font-syne leading-none mb-6">
@@ -466,6 +475,9 @@ const CoursesLandingPage = () => {
         </div>
       </section>
 
+      {/* ── PARA EMPRESAS: TURMAS IN COMPANY ─────────────────────────────── */}
+      <InCompanySection />
+
       {/* ── CTA FINAL ────────────────────────────────────────────────────── */}
       <section className="py-24 px-6 md:px-12 border-t border-white/5 bg-gradient-to-b from-[#0a0a0a] via-[#140c10] to-[#0a0a0a]">
         <div className="max-w-4xl mx-auto text-center reveal-section">
@@ -487,10 +499,10 @@ const CoursesLandingPage = () => {
               Ver Agenda de Eventos
             </Link>
             <a
-              href="https://wa.link/2wbzbb"
+              href="https://wa.me/5511993710652"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick({ location: 'courses_page', destinationUrl: 'https://wa.link/2wbzbb' })}
+              onClick={() => trackWhatsAppClick({ location: 'courses_page', destinationUrl: 'https://wa.me/5511993710652' })}
               className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-[#e83a79] text-white hover:text-[#e83a79] font-bold text-sm uppercase tracking-widest px-10 py-5 font-syne transition-all duration-300"
             >
               Falar com a equipe
@@ -504,7 +516,6 @@ const CoursesLandingPage = () => {
       </section>
 
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 };

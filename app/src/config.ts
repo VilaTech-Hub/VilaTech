@@ -315,9 +315,12 @@ export const footerConfig: FooterConfig = {
   quickLinksTitle: "Links Rápidos",
   quickLinks: [
     { label: "Home", href: "/" },
+    { label: "Coworking", href: "/coworking" },
     { label: "Instituto", href: "/instituto" },
     { label: "Plataforma Educacional", href: "/cursos" },
     { label: "Agenda", href: "/agenda" },
+    { label: "FITI", href: "/fiti" },
+    { label: "Plano Sequência", href: "/plano-sequencia" },
     { label: "Doe Agora", href: "/doar" },
   ],
   contactTitle: "Contato",
@@ -338,7 +341,7 @@ export const footerConfig: FooterConfig = {
   ],
   socialLinks: [
     { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/instituto_cevt?igsi=OG1ocjl0MDBwbWZw" },
-    { icon: "facebook", label: "Facebook", href: "https://www.instagram.com/instituto_cevt?igsi=OG1ocjl0MDBwbWZw" },
+    { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/vilatechub" },
     { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@vilatechitu597" },
   ],
 };
@@ -730,7 +733,7 @@ export const instituteTeaserConfig: InstituteTeaserConfig = {
   sectionTitle: "Inovação com Propósito",
   description: "Promovemos a transformação por meio da educação, tecnologia e cultura, democratizando o acesso e impulsionando o protagonismo de jovens e comunidades.",
   ctaText: "Conheça o Instituto",
-  ctaPath: "/",
+  ctaPath: "/instituto",
   backgroundImage: "/images/hero-bg.jpg",
   backgroundVideo: "/images/institute-bg.mp4", // Coloque seu vídeo MP4 escuro nesta pasta
 };

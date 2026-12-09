@@ -126,6 +126,13 @@ const CoworkingHero = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-[#378ADD]" />
               Endereço Fiscal & Comercial
             </Link>
+            <a
+              href="#salas-privativas"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#378ADD] hover:text-white border border-white/15 text-white text-xs font-syne font-medium transition-all backdrop-blur-sm"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+              Mesa fixa e equipes
+            </a>
           </div>
         </div>
       </div>

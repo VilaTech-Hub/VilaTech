@@ -1,29 +1,79 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Copy, Check, Heart, Shield, GraduationCap, Users, Lightbulb, CreditCard, QrCode } from 'lucide-react';
+import { Copy, Check, Heart, Shield, GraduationCap, Users, Lightbulb, CreditCard, QrCode, Building2, MessageCircle, Send } from 'lucide-react';
 import SEO from '../components/SEO';
 import TopNavigation from '../components/TopNavigation';
 import Footer from '../sections/Footer';
 import api from '../services/api';
+import { siteConfig } from '../config';
+import { parseProjeto, savePendingDonation, sendEvent, trackLead, type Projeto } from '../lib/leadAnalytics';
+import { trackWhatsAppClick } from '../lib/whatsappAnalytics';
+
+// Destinos possíveis da doação. "instituto" = onde for mais necessário.
+const destinos: { id: Projeto; label: string }[] = [
+  { id: 'instituto', label: 'Instituto (onde for mais necessário)' },
+  { id: 'fiti', label: 'FITI' },
+  { id: 'plano-sequencia', label: 'Plano Sequência' },
+];
+
+const nomeDoDestino = (id: Projeto) => destinos.find((d) => d.id === id)?.label ?? 'Instituto';
+
+const empresasWhatsappLink = `${siteConfig.whatsappLink}?text=${encodeURIComponent('Olá! Quero falar sobre patrocínio e investimento social da minha empresa com o Instituto Vila Tech.')}`;
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function DonationPage() {
+  const [searchParams] = useSearchParams();
+  const { hash } = useLocation();
+  const projetoInicial = parseProjeto(searchParams.get('projeto')) ?? 'instituto';
+  const [projeto, setProjeto] = useState<Projeto>(projetoInicial);
   const [copied, setCopied] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<'pix' | 'card'>('pix');
   const [amount, setAmount] = useState<number>(50);
-  const [isRecurring, setIsRecurring] = useState<boolean>(true);
+  // Doação avulsa é o padrão; a mensal continua disponível.
+  const [isRecurring, setIsRecurring] = useState<boolean>(false);
   const [donorName, setDonorName] = useState('');
   const [donorEmail, setDonorEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Formulário de empresas (patrocínio e investimento social)
+  const [empresa, setEmpresa] = useState({ nome: '', empresa: '', email: '', telefone: '', projeto: projetoInicial as Projeto, mensagem: '' });
+  const [empresaStatus, setEmpresaStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  const handleEmpresaSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setEmpresaStatus('sending');
+    try {
+      await api.post('/leads', {
+        form_id: 'patrocinio_empresa',
+        name: empresa.nome,
+        email: empresa.email,
+        phone: empresa.telefone,
+        type: 'patrocinio',
+        subtype: empresa.projeto,
+        extra_fields: {
+          empresa: empresa.empresa,
+          projeto: empresa.projeto,
+          mensagem: empresa.mensagem,
+        },
+        source_url: window.location.href,
+      });
+      setEmpresaStatus('sent');
+      trackLead({ formId: 'patrocinio_empresa', projeto: empresa.projeto });
+      sendEvent('patrocinio_lead', { form_id: 'patrocinio_empresa', projeto: empresa.projeto });
+    } catch (error) {
+      console.error('Erro ao enviar o formulário de empresas:', error);
+      setEmpresaStatus('error');
+    }
+  };
 
   const handleStripeCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      const payload = { amount, isRecurring, donorName, donorEmail };
+      const payload = { amount, isRecurring, donorName, donorEmail, projeto };
       let data: any;
 
       if (import.meta.env.DEV) {
@@ -41,7 +91,18 @@ export default function DonationPage() {
       }
 
       if (data.url) {
-        window.location.href = data.url;
+        // Início do checkout: registra valor e destino e guarda a doação para a página de sucesso.
+        savePendingDonation({ value: amount, projeto, recorrente: isRecurring });
+        sendEvent('begin_checkout', {
+          value: amount,
+          currency: 'BRL',
+          projeto,
+          recorrente: isRecurring,
+          items: [{ item_id: `doacao-${projeto}`, item_name: `Doação - ${nomeDoDestino(projeto)}`, price: amount, quantity: 1 }],
+        });
+        const destino = data.url as string;
+        setTimeout(() => { window.location.href = destino; }, 150);
+        return;
       } else {
         alert('Erro ao iniciar pagamento: ' + (data.error || 'Desconhecido'));
       }
@@ -55,14 +116,26 @@ export default function DonationPage() {
 
   const pixKey = "58.473.428/0001-31";
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(pixKey);
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(pixKey);
+    } catch {
+      // Sem acesso à área de transferência: a chave continua visível e selecionável na tela.
+    }
     setCopied(true);
+    sendEvent('doacao_pix_copiado', { projeto });
     setTimeout(() => setCopied(false), 3000);
   };
 
+  // Links como /doar?projeto=fiti#empresas levam direto à seção pedida.
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!hash) return;
+    const timer = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 300);
+    return () => clearTimeout(timer);
+  }, [hash]);
+
+  useEffect(() => {
+    if (!window.location.hash) window.scrollTo(0, 0);
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.fade-up').forEach((el) => {
         gsap.fromTo(
@@ -173,6 +246,31 @@ export default function DonationPage() {
                   Escolha como apoiar
                 </h3>
 
+                {/* Destino da doação */}
+                <fieldset className="mb-6">
+                  <legend className="text-sm font-bold text-[#1d1d1b] uppercase tracking-wider mb-3">Destino da doação</legend>
+                  <div className="grid gap-2">
+                    {destinos.map((d) => (
+                      <label
+                        key={d.id}
+                        className={`flex items-center gap-3 px-4 py-3 rounded-xl border-2 cursor-pointer text-sm font-bold transition-all ${
+                          projeto === d.id ? 'border-brand-teal bg-brand-teal/5 text-brand-teal' : 'border-gray-200 text-gray-500 hover:border-brand-teal/50'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="destino"
+                          value={d.id}
+                          checked={projeto === d.id}
+                          onChange={() => setProjeto(d.id)}
+                          className="accent-[#5dbeb5]"
+                        />
+                        {d.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
                 {/* Tabs */}
                 <div className="flex p-1 bg-gray-100 rounded-xl mb-8">
                   <button
@@ -198,6 +296,7 @@ export default function DonationPage() {
                   <div className="animate-fade-in">
                     <p className="text-center text-gray-600 mb-6 font-light">
                       Faça sua doação de qualquer valor utilizando a chave PIX (CNPJ) abaixo. O valor cai diretamente na conta do Instituto.
+                      {projeto !== 'instituto' && <> Para destinar ao {nomeDoDestino(projeto)}, escreva o nome do projeto na mensagem do Pix.</>}
                     </p>
                     
                     <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 mb-6 text-center relative overflow-hidden group">
@@ -207,8 +306,7 @@ export default function DonationPage() {
                         {pixKey}
                       </p>
                       <p className="text-xs text-gray-400 mt-4 relative z-10">
-                        Razão Social: Instituto Cultural e Educacional Vila Tech<br />
-                        Banco: (A inserir se necessário)
+                        Razão Social: Instituto Cultural e Educacional Vila Tech
                       </p>
                     </div>
 
@@ -236,21 +334,23 @@ export default function DonationPage() {
                     <div className="flex bg-gray-100 p-1 rounded-xl">
                       <button
                         type="button"
-                        onClick={() => setIsRecurring(true)}
-                        className={`flex-1 py-2 text-sm font-bold uppercase rounded-lg transition-all ${
-                          isRecurring ? 'bg-white text-brand-teal shadow' : 'text-gray-500 hover:text-[#1d1d1b]'
-                        }`}
-                      >
-                        Mensal
-                      </button>
-                      <button
-                        type="button"
+                        aria-pressed={!isRecurring}
                         onClick={() => setIsRecurring(false)}
                         className={`flex-1 py-2 text-sm font-bold uppercase rounded-lg transition-all ${
                           !isRecurring ? 'bg-white text-brand-teal shadow' : 'text-gray-500 hover:text-[#1d1d1b]'
                         }`}
                       >
                         Única
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={isRecurring}
+                        onClick={() => setIsRecurring(true)}
+                        className={`flex-1 py-2 text-sm font-bold uppercase rounded-lg transition-all ${
+                          isRecurring ? 'bg-white text-brand-teal shadow' : 'text-gray-500 hover:text-[#1d1d1b]'
+                        }`}
+                      >
+                        Mensal
                       </button>
                     </div>
 
@@ -279,6 +379,7 @@ export default function DonationPage() {
                           type="number"
                           min="5"
                           value={amount || ''}
+                          aria-label="Outro valor da doação em reais"
                           onChange={(e) => setAmount(Number(e.target.value))}
                           className="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-teal focus:ring-0 transition-colors font-bold text-gray-700 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           placeholder="Outro valor..."
@@ -331,11 +432,114 @@ export default function DonationPage() {
 
               </div>
               
-              <p className="text-center text-xs text-gray-400 mt-6 max-w-sm mx-auto">
+              <p className="text-center text-sm text-gray-600 mt-6 max-w-sm mx-auto">
+                É uma empresa? Veja <a href="#empresas" className="underline font-bold hover:text-brand-teal">patrocínio e investimento social</a>.
+              </p>
+              <p className="text-center text-xs text-gray-400 mt-3 max-w-sm mx-auto">
                 Dúvidas sobre como apoiar? Entre em <Link to="/instituto#contato" className="underline hover:text-brand-teal">contato</Link> com nossa equipe.
               </p>
             </div>
 
+          </div>
+        </section>
+
+        {/* Para empresas: patrocínio e investimento social */}
+        <section id="empresas" className="scroll-mt-28 py-16 md:py-24 px-6 bg-[#023B33] text-white">
+          <div className="container mx-auto max-w-6xl grid lg:grid-cols-2 gap-12 lg:gap-20">
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-brand-orange text-xs font-bold uppercase tracking-widest mb-8">
+                <Building2 className="w-4 h-4" /> Para empresas
+              </div>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none mb-6" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                Patrocínio e investimento social
+              </h2>
+              <p className="text-white/80 font-light leading-relaxed mb-8">
+                Empresas podem apoiar o Instituto Cultural e Educacional Vila Tech e os projetos em fase de captação. Conte o que sua empresa procura e a equipe do Instituto retorna para conversar sobre as possibilidades.
+              </p>
+              <p className="text-white/80 font-light leading-relaxed mb-8">
+                Contrapartidas e visibilidade para empresas são apresentadas em conversa com a equipe. O FITI e o Plano Sequência captam por apoio direto e serão inscritos em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).
+              </p>
+              <ul className="space-y-6 mb-10">
+                <li>
+                  <h3 className="font-bold uppercase tracking-tight mb-1">Instituto Vila Tech</h3>
+                  <p className="text-white/70 font-light text-sm leading-relaxed">Bolsas de formação em tecnologia, equipamentos e infraestrutura para inclusão digital de jovens em Itu.</p>
+                </li>
+                <li>
+                  <h3 className="font-bold uppercase tracking-tight mb-1"><Link to="/fiti" className="underline decoration-brand-orange underline-offset-4 hover:text-brand-orange">FITI</Link></h3>
+                  <p className="text-white/70 font-light text-sm leading-relaxed">Festival de Inovação, Criatividade e Tecnologia de Itu: conteúdo, negócios e programação cultural distribuídos pela cidade.</p>
+                </li>
+                <li>
+                  <h3 className="font-bold uppercase tracking-tight mb-1"><Link to="/plano-sequencia" className="underline decoration-brand-orange underline-offset-4 hover:text-brand-orange">Plano Sequência</Link></h3>
+                  <p className="text-white/70 font-light text-sm leading-relaxed">Academia de cinema popular comunitário: trilha prática de formação audiovisual para jovens e adultos em situação de vulnerabilidade econômica.</p>
+                </li>
+              </ul>
+              <a
+                href={empresasWhatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick({ location: 'doar_empresas', destinationUrl: siteConfig.whatsappLink })}
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-[#25D366] text-white font-bold uppercase tracking-wider text-sm hover:bg-[#20ba5a] transition-colors"
+              >
+                <MessageCircle className="w-5 h-5" /> Falar no WhatsApp
+              </a>
+            </div>
+
+            <div className="bg-white text-[#1d1d1b] rounded-3xl p-8 shadow-2xl">
+              {empresaStatus === 'sent' ? (
+                <div className="text-center py-12" role="status">
+                  <div className="w-16 h-16 bg-brand-teal/10 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-teal">
+                    <Check className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-2xl font-black uppercase mb-2" style={{ fontFamily: 'Montserrat, sans-serif' }}>Mensagem enviada!</h3>
+                  <p className="text-gray-600 font-light">A equipe do Instituto vai entrar em contato com você.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleEmpresaSubmit} className="space-y-4">
+                  <h3 className="text-xl font-black uppercase mb-2" style={{ fontFamily: 'Montserrat, sans-serif' }}>Quero conversar com o Instituto</h3>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="emp-nome" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nome</label>
+                      <input id="emp-nome" type="text" required value={empresa.nome} onChange={(e) => setEmpresa({ ...empresa, nome: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-0 transition-colors" />
+                    </div>
+                    <div>
+                      <label htmlFor="emp-empresa" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Empresa</label>
+                      <input id="emp-empresa" type="text" required value={empresa.empresa} onChange={(e) => setEmpresa({ ...empresa, empresa: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-0 transition-colors" />
+                    </div>
+                    <div>
+                      <label htmlFor="emp-email" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">E-mail</label>
+                      <input id="emp-email" type="email" required value={empresa.email} onChange={(e) => setEmpresa({ ...empresa, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-0 transition-colors" />
+                    </div>
+                    <div>
+                      <label htmlFor="emp-telefone" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Telefone</label>
+                      <input id="emp-telefone" type="tel" required value={empresa.telefone} onChange={(e) => setEmpresa({ ...empresa, telefone: e.target.value })} placeholder="(11) 00000-0000" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-0 transition-colors" />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="emp-projeto" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Projeto de interesse</label>
+                    <select id="emp-projeto" value={empresa.projeto} onChange={(e) => setEmpresa({ ...empresa, projeto: parseProjeto(e.target.value) ?? 'instituto' })} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-brand-teal focus:ring-0 transition-colors">
+                      {destinos.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="emp-mensagem" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Mensagem</label>
+                    <textarea id="emp-mensagem" rows={4} value={empresa.mensagem} onChange={(e) => setEmpresa({ ...empresa, mensagem: e.target.value })} placeholder="Conte o que sua empresa procura" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-0 transition-colors resize-none" />
+                  </div>
+                  {empresaStatus === 'error' && (
+                    <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl p-4">
+                      Não conseguimos enviar agora. Tente de novo em instantes ou fale com a equipe pelo{' '}
+                      <a href={empresasWhatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ location: 'doar_empresas_erro', destinationUrl: siteConfig.whatsappLink })} className="underline font-bold">WhatsApp</a>.
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={empresaStatus === 'sending'}
+                    className="w-full py-4 rounded-xl bg-brand-orange text-white font-bold uppercase tracking-wider text-sm hover:bg-[#d88000] transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
+                  >
+                    {empresaStatus === 'sending' ? <span className="animate-pulse">Enviando...</span> : <>Enviar <Send className="w-4 h-4" /></>}
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </section>
       </main>

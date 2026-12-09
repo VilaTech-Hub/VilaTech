@@ -4,7 +4,7 @@
   "description": "Ecossistema de inovação, coworking, salas de reunião e eventos em Itu, SP.",
   "url": "https://www.vilatechub.com.br",
   "contact": {
-    "whatsapp": "https://wa.me/5511997321522",
+    "whatsapp": "https://wa.me/5511993710652",
     "website": "https://www.vilatechub.com.br"
   },
   "catalog": [
@@ -15,22 +15,28 @@
       "url": "https://www.vilatechub.com.br/coworking"
     },
     {
+      "id": "workstations",
+      "name": "Estações de Trabalho",
+      "description": "Hot desk por hora, período ou diária, Mesa Fixa Exclusiva e pacote Flex 40h.",
+      "url": "https://www.vilatechub.com.br/coworking/estacoes-de-trabalho"
+    },
+    {
       "id": "meeting-rooms",
       "name": "Salas de Reunião",
       "description": "Salas privativas equipadas com TV, internet dedicada e isolamento acústico para até 8 pessoas.",
-      "url": "https://www.vilatechub.com.br/coworking#espacos"
+      "url": "https://www.vilatechub.com.br/coworking/salas-de-reuniao"
     },
     {
       "id": "auditorium",
       "name": "Auditório",
       "description": "Auditório modular para palestras e eventos corporativos de até 70 pessoas com som e projeção.",
-      "url": "https://www.vilatechub.com.br/coworking#espacos"
+      "url": "https://www.vilatechub.com.br/coworking/auditorio"
     },
     {
       "id": "fiscal-address",
       "name": "Endereço Fiscal e Comercial",
       "description": "Registro de CNPJ e domicílio comercial no Itu Novo Centro.",
-      "url": "https://www.vilatechub.com.br/coworking#espacos"
+      "url": "https://www.vilatechub.com.br/coworking/endereco-fiscal"
     },
     {
       "id": "courses",
@@ -43,7 +49,24 @@
       "name": "Agenda de Eventos",
       "description": "Workshops, palestras e encontros comunitários no Vila Tech Hub.",
       "url": "https://www.vilatechub.com.br/agenda"
+    },
+    {
+      "id": "fiti",
+      "name": "FITI",
+      "description": "Festival de Inovação, Criatividade e Tecnologia de Itu, realizado pelo Instituto Vila Tech.",
+      "url": "https://www.vilatechub.com.br/fiti"
+    },
+    {
+      "id": "plano-sequencia",
+      "name": "Plano Sequência",
+      "description": "Academia de cinema popular comunitário: formação audiovisual para jovens.",
+      "url": "https://www.vilatechub.com.br/plano-sequencia"
+    },
+    {
+      "id": "donations",
+      "name": "Doações e patrocínio",
+      "description": "Doação avulsa ou mensal e contato de patrocínio para empresas.",
+      "url": "https://www.vilatechub.com.br/doar"
     }
   ]
 }
-

@@ -4,6 +4,8 @@ import useLenis from '../../hooks/useLenis';
 import TopNavigation from '../../components/TopNavigation';
 import Footer from '../../sections/Footer';
 import SEO from '../../components/SEO';
+import JsonLd from '../../components/JsonLd';
+import { faqJsonLd } from '../../lib/structuredData';
 import { imageVariant, heroSrcSet, HERO_SIZES } from '../../lib/responsiveImage';
 import CoworkingQuoteForm from '../../sections/coworking-page/CoworkingQuoteForm';
 import CoworkingStickyMobileCta from '../../components/coworking/CoworkingStickyMobileCta';
@@ -131,7 +133,7 @@ export default function WorkstationsLandingPage() {
   const whatsappMsg = encodeURIComponent(
     'Olá! Vi o anúncio no Google e gostaria de saber mais sobre as Estações de Trabalho e diárias no Vila Tech Hub em Itu.'
   );
-  const whatsappUrl = `https://wa.me/5511997321522?text=${whatsappMsg}`;
+  const whatsappUrl = `https://wa.me/5511993710652?text=${whatsappMsg}`;
 
   const scrollToQuote = () => {
     document.getElementById('cotacao')?.scrollIntoView({ behavior: 'smooth' });
@@ -144,6 +146,7 @@ export default function WorkstationsLandingPage() {
         description="Coworking em Itu com estações de trabalho a partir de R$ 20,00/hora: diária, mesa fixa ou pacote de horas no Itu Novo Centro. Internet veloz, café incluso. Solicite uma cotação."
         url="https://www.vilatechub.com.br/coworking/estacoes-de-trabalho"
       />
+      <JsonLd data={faqJsonLd(faqs)} />
 
       <TopNavigation variant="coworking" />
 

@@ -8,20 +8,97 @@ const __dirname = path.dirname(__filename);
 // Caminho para o diretório dist (onde ficam os arquivos gerados pelo build)
 const DIST_DIR = path.resolve(__dirname, '../dist');
 
-// Configuração das rotas e suas respectivas imagens e títulos para SEO
+const SITE_ORIGIN = 'https://www.vilatechub.com.br';
+const ENDERECO = 'Rua Francisco José Ferreira Sampaio, 90 · Itu Novo Centro · Itu/SP';
+// Número único de telefone e WhatsApp do site: (11) 99371-0652.
+const WHATSAPP_SITE = 'https://wa.me/5511993710652';
+const OG_PADRAO = `${SITE_ORIGIN}/images/imgs_coworking/recepcao-og.jpg`;
+
+const linksCoworking = [
+  { label: 'Estações de trabalho', href: '/coworking/estacoes-de-trabalho' },
+  { label: 'Salas de reunião', href: '/coworking/salas-de-reuniao' },
+  { label: 'Auditório', href: '/coworking/auditorio' },
+  { label: 'Endereço fiscal', href: '/coworking/endereco-fiscal' },
+];
+
+// Página do coworking como LocalBusiness (dados que já estão no site: endereço, telefone, mapa).
+const coworkingJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE_ORIGIN}/coworking#coworking`,
+  name: 'Vila Tech Hub - Coworking em Itu',
+  description: 'Coworking com estações de trabalho, salas de reunião, auditório para até 70 pessoas e endereço fiscal no Itu Novo Centro.',
+  url: `${SITE_ORIGIN}/coworking`,
+  image: OG_PADRAO,
+  telephone: '+55-11-99371-0652',
+  email: 'atendimento@vilatechub.com.br',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Rua Francisco José Ferreira Sampaio, 90 - Itu Novo Centro',
+    addressLocality: 'Itu',
+    addressRegion: 'SP',
+    postalCode: '13303-536',
+    addressCountry: 'BR',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: -23.2753375, longitude: -47.2889813 },
+  parentOrganization: { '@id': `${SITE_ORIGIN}/#organizacao` },
+};
+
+// Configuração das rotas: título, descrição, imagem, pré-carregamento do herói,
+// conteúdo estático (sem JavaScript), noindex e canônica.
 export const routes = [
   {
     path: '/',
     title: 'Vila Tech Hub | Ecossistema de Inovação, Coworking & Cursos em Itu',
     description: 'O coworking que conecta a comunidade da inovação, tecnologia e educação, com formações práticas em Inteligência Artificial, Gestão de Negócios, Audiovisual e Games.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: OG_PADRAO,
+    staticBody: {
+      h1: 'Coworking, cursos de tecnologia e inovação em Itu',
+      intro: 'O Vila Tech Hub conecta a comunidade da inovação, tecnologia e educação em Itu: coworking, salas de reunião, auditório e formações práticas em Inteligência Artificial, Gestão de Negócios, Audiovisual e Games.',
+      items: [
+        'Coworking: estações de trabalho por hora, diária, mesa fixa ou pacote de horas.',
+        'Salas de reunião equipadas e auditório para até 70 pessoas.',
+        'Endereço fiscal e comercial no Itu Novo Centro.',
+        'Cursos de IA, Gestão Executiva e Criatividade + Games: presencial, online e In Company.',
+        'Instituto Vila Tech: projetos de inclusão e letramento digital, FITI e Plano Sequência.'
+      ],
+      links: [
+        { label: 'Coworking', href: '/coworking' },
+        { label: 'Cursos', href: '/cursos' },
+        { label: 'Instituto', href: '/instituto' },
+        { label: 'Agenda', href: '/agenda' },
+        { label: 'Doe agora', href: '/doar' }
+      ],
+      address: ENDERECO,
+      phone: true,
+      ctaHref: WHATSAPP_SITE,
+      ctaLabel: 'Falar no WhatsApp'
+    }
   },
   {
     path: '/coworking',
     title: 'Coworking em Itu | Vila Tech Hub',
     description: 'Coworking, salas de reunião e auditório em Itu. Opções por hora, período, diária, pacote de horas, mês, semestre ou ano. Solicite uma cotação.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
-    heroPreload: '/images/imgs_coworking/hero-poster.webp'
+    image: OG_PADRAO,
+    heroPreload: '/images/imgs_coworking/hero-poster.webp',
+    jsonLd: [coworkingJsonLd],
+    staticBody: {
+      h1: 'Coworking em Itu para você e sua equipe',
+      intro: 'Estações de trabalho, salas de reunião e auditório no Itu Novo Centro. Escolha o espaço e solicite uma cotação para o período que precisa.',
+      items: [
+        'Estações de trabalho flexíveis e fixas, com internet de alta velocidade, armários individuais e acesso às áreas comuns.',
+        'Salas de reunião com TV, projeção, internet dedicada e ambiente climatizado, para até 8 pessoas.',
+        'Auditório para até 70 pessoas, com projetor profissional, sistema de som e área para coffee break.',
+        'Endereço fiscal e comercial: registro de CNPJ, endereço comercial e recebimento de correspondências.',
+        'Mesa fixa e equipes: posição exclusiva com gaveteiro privativo e cotação conforme número de pessoas e período.',
+        'Opções por hora, período, diária, pacote de horas, mês, semestre ou ano.'
+      ],
+      links: linksCoworking,
+      address: ENDERECO,
+      phone: true,
+      ctaHref: WHATSAPP_SITE,
+      ctaLabel: 'Pedir cotação no WhatsApp'
+    }
   },
   {
     path: '/coworking/estacoes-de-trabalho',
@@ -37,42 +114,86 @@ export const routes = [
         'Incluso: Wi-Fi de alta velocidade, energia em todas as mesas, café especial, copa com micro-ondas e lounge.',
         'Sem fiador e sem burocracia.'
       ],
-      address: 'Rua Francisco José Ferreira Sampaio, 90 · Itu Novo Centro · Itu/SP',
+      address: ENDERECO,
       phone: true,
-      ctaHref: 'https://wa.me/5511997321522',
+      ctaHref: WHATSAPP_SITE,
       ctaLabel: 'Pedir cotação no WhatsApp'
     },
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
+    image: OG_PADRAO,
     heroPreload: '/images/coworking/estacoes-geral.webp',
     heroPreloadSrcset: '/images/coworking/estacoes-geral-800.webp 800w, /images/coworking/estacoes-geral.webp 1600w',
     heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw'
   },
   {
     path: '/coworking/salas-de-reuniao',
-    title: 'Salas de Reunião em Itu | Vila Tech Hub',
-description: 'Salas de reunião executivas em Itu com Smart TV, ambiente climatizado, Wi-Fi veloz e café cortesia. Locação por hora, meio período ou diária.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
+    // Mesmo título do componente SEO da página (o mais descritivo).
+    title: 'Salas de Reunião em Itu | Locação por Hora e Período | Vila Tech Hub',
+    description: 'Alugue salas de reunião modernas e equipadas no Itu Novo Centro. Smart TV, ar-condicionado, Wi-Fi dedicado e café. Reserve por hora ou período no WhatsApp.',
+    image: OG_PADRAO,
     heroPreload: '/images/coworking/reuniao-executiva-1.webp',
     heroPreloadSrcset: '/images/coworking/reuniao-executiva-1-800.webp 800w, /images/coworking/reuniao-executiva-1.webp 1600w',
-    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw'
+    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw',
+    staticBody: {
+      h1: 'Sala de reunião em Itu, moderna e equipada para seus clientes.',
+      intro: 'Espaços climatizados com Smart TV, internet veloz e café especial no Itu Novo Centro. Locação rápida por hora, período de 4h, diária ou franquia de 40h/mês.',
+      items: [
+        'Salas para 2, 4, 6 e até 8 pessoas.',
+        'Smart TV para apresentação e videoconferência, internet dedicada e Wi-Fi redundante.',
+        'Ambiente climatizado, recepção para seus convidados e café especial.',
+        'Locação por hora, meio período (4h), diária (8h) ou franquia mensal de 40 horas.'
+      ],
+      address: ENDERECO,
+      phone: true,
+      ctaHref: WHATSAPP_SITE,
+      ctaLabel: 'Consultar disponibilidade no WhatsApp'
+    }
   },
   {
     path: '/coworking/auditorio',
-    title: 'Auditório para Eventos em Itu | Vila Tech Hub',
-    description: 'Auditório moderno em Itu para até 70 pessoas com projetor de alta definição, sonorização, microfones, área de coffee break e climatização.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
+    title: 'Auditório para Eventos e Workshops em Itu | Até 70 Pessoas | Vila Tech Hub',
+    description: 'Alugue auditório moderno para palestras, workshops e eventos corporativos em Itu. Capacidade para 70 pessoas, projetor, som e área para coffee break. Consulte datas!',
+    image: OG_PADRAO,
     heroPreload: '/images/coworking/auditorio-plateia.webp',
     heroPreloadSrcset: '/images/coworking/auditorio-plateia-800.webp 800w, /images/coworking/auditorio-plateia.webp 1600w',
-    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw'
+    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw',
+    staticBody: {
+      h1: 'Auditório em Itu para eventos corporativos e workshops.',
+      intro: 'Capacidade modular para até 70 pessoas no Itu Novo Centro. Telão, projetor de alta definição, sonorização profissional e área integrada para coffee break.',
+      items: [
+        'Formato plateia para até 70 pessoas: palestras, painéis, conferências e lançamentos.',
+        'Formato com mesas para até 56 pessoas: workshops e cursos com notebooks.',
+        'Projetor e telão de alta definição, microfones sem fio e sonorização.',
+        'Climatização, iluminação ajustável e espaço anexo para coffee break.'
+      ],
+      address: ENDERECO,
+      phone: true,
+      ctaHref: WHATSAPP_SITE,
+      ctaLabel: 'Consultar datas no WhatsApp'
+    }
   },
   {
     path: '/coworking/endereco-fiscal',
     title: 'Endereço Fiscal e Comercial em Itu | Vila Tech Hub',
     description: 'Abra ou transfira seu CNPJ para o melhor endereço comercial de Itu. Gestão de correspondências, redução de custos e conformidade contábil no Vila Tech Hub.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg',
+    image: OG_PADRAO,
     heroPreload: '/images/coworking/recepcao-principal.webp',
     heroPreloadSrcset: '/images/coworking/recepcao-principal-800.webp 800w, /images/coworking/recepcao-principal.webp 1600w',
-    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw'
+    heroPreloadSizes: '(min-width: 1024px) 50vw, 100vw',
+    staticBody: {
+      h1: 'Endereço fiscal e comercial em Itu para o seu CNPJ.',
+      intro: 'Abra sua empresa ou transfira sua sede com endereço fiscal no Itu Novo Centro, com gestão de correspondências.',
+      items: [
+        'Endereço fiscal aceito na Receita Federal, JUCESP e Prefeitura para emissão de CNPJ, alvará e notas fiscais.',
+        'Endereço comercial para divulgar no site, redes sociais, cartões e propostas.',
+        'Recebimento de correspondências com aviso por WhatsApp ou e-mail.',
+        'Sem IPTU, condomínio, fiador ou contas de consumo.',
+        'Desconto na locação de salas de reunião.'
+      ],
+      address: ENDERECO,
+      phone: true,
+      ctaHref: WHATSAPP_SITE,
+      ctaLabel: 'Falar no WhatsApp'
+    }
   },
   {
     path: '/agenda',
@@ -84,19 +205,38 @@ description: 'Salas de reunião executivas em Itu com Smart TV, ambiente climati
     path: '/doar',
     title: 'Faça sua Doação | Instituto Vila Tech',
     description: 'Apoie o Instituto Vila Tech e transforme o futuro de jovens em vulnerabilidade social através de educação e tecnologia.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: OG_PADRAO,
+    staticBody: {
+      h1: 'Doe para o Instituto Vila Tech',
+      intro: 'O Instituto Cultural e Educacional Vila Tech é uma associação sem fins lucrativos. Sua doação viabiliza bolsas de estudo, infraestrutura e inclusão digital de jovens em Itu, SP.',
+      items: [
+        'Pix (CNPJ): 58.473.428/0001-31 · Instituto Cultural e Educacional Vila Tech.',
+        'Cartão: doação única ou mensal, com pagamento seguro.',
+        'Destino: Instituto (onde for mais necessário), FITI ou Plano Sequência.',
+        'Empresas: patrocínio e investimento social; contrapartidas e visibilidade são apresentadas em conversa com a equipe do Instituto.'
+      ],
+      links: [
+        { label: 'FITI', href: '/fiti' },
+        { label: 'Plano Sequência', href: '/plano-sequencia' },
+        { label: 'Instituto', href: '/instituto' }
+      ],
+      address: ENDERECO,
+      phone: true,
+      ctaHref: WHATSAPP_SITE,
+      ctaLabel: 'Falar com o Instituto no WhatsApp'
+    }
   },
   {
     path: '/politica-de-privacidade',
     title: 'Política de Privacidade | Instituto Cultural e Educacional Vila Tech',
     description: 'Esta política de privacidade descreve como o Instituto Cultural e Educacional Vila Tech coleta, usa e protege suas informações.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: OG_PADRAO
   },
   {
     path: '/termos-de-uso',
     title: 'Termos de Uso | Instituto Cultural e Educacional Vila Tech',
     description: 'Termos de uso do site do Instituto Cultural e Educacional Vila Tech.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: OG_PADRAO
   },
   {
     path: '/instituto',
@@ -111,46 +251,149 @@ description: 'Salas de reunião executivas em Itu com Smart TV, ambiente climati
         '+26 trilhas de formação, +150 alunos presenciais por mês e +900 pessoas impactadas.',
         'Sua doação mantém bolsas de estudo, equipamentos e infraestrutura.'
       ],
-      address: 'Rua Francisco José Ferreira Sampaio, 90 · Itu Novo Centro · Itu/SP',
+      links: [
+        { label: 'FITI', href: '/fiti' },
+        { label: 'Plano Sequência', href: '/plano-sequencia' }
+      ],
+      address: ENDERECO,
       phone: false,
       ctaHref: '/doar',
       ctaLabel: 'Apoie com uma doação'
     },
-    image: 'https://www.vilatechub.com.br/images/instituto/ecossistema.webp'
+    image: 'https://www.vilatechub.com.br/images/instituto/ecossistema.webp',
+    heroPreload: '/images/instituto/ecossistema.webp'
   },
   {
     path: '/cursos',
     title: 'Cursos de IA, Gestão e Criatividade em Itu | Vila Tech Educação',
     description: 'Formação prática em Inteligência Artificial, Gestão Executiva e Criatividade + Games. Presencial, online e In Company. Vila Tech Hub, Itu/SP.',
-    image: 'https://www.vilatechub.com.br/images/plataforma_educacional/teclado-neon-og.jpg'
+    image: 'https://www.vilatechub.com.br/images/plataforma_educacional/teclado-neon-og.jpg',
+    heroPreload: '/images/plataforma_educacional/teclado-neon-1600.webp',
+    staticBody: {
+      h1: 'Cursos de aplicação prática de Inteligência Artificial conduzidos com inteligência humana',
+      intro: 'Plataforma de cursos ágeis do Vila Tech Hub com formação prática em três pilares. Presencial, online e In Company.',
+      items: [
+        'AcademIA: ferramentas de IA para negócios, do nível iniciante à IA avançada agêntica.',
+        'Escola de Gestão: formação executiva.',
+        'Criatividade + Games: edição de vídeo com IA, animação, games e projetos audiovisuais.',
+        'Para empresas: turmas In Company, com treinamento customizado na sua empresa.'
+      ],
+      links: [
+        { label: 'AcademIA', href: '/cursos#academia-ia' },
+        { label: 'Escola de Gestão', href: '/cursos#escola-de-gestao' },
+        { label: 'Criatividade + Games', href: '/cursos#criatividade-games' },
+        { label: 'Turmas in company', href: '/cursos#empresas' },
+        { label: 'Agenda de cursos', href: '/agenda' }
+      ],
+      address: ENDERECO,
+      phone: false,
+      ctaHref: WHATSAPP_SITE,
+      ctaLabel: 'Falar com a equipe no WhatsApp'
+    }
   },
   {
-    path: '/plano-aberto',
+    path: '/plano-sequencia',
     title: 'Plano Sequência | Academia de Cinema Popular Comunitário',
     description: 'Quando a cidade se conta, ela se enxerga. Formação audiovisual para jovens: aprendizado, criação, produção e exibição.',
-    image: 'https://www.vilatechub.com.br/images/projeto_captacao/cinema.webp'
+    image: 'https://www.vilatechub.com.br/images/projeto_captacao/cinema.webp',
+    heroPreload: '/images/projeto_captacao/cinema.webp',
+    staticBody: {
+      h1: 'Plano Sequência: quando o território entra em cena.',
+      intro: 'Academia de cinema popular comunitário do Instituto Vila Tech. Um projeto de educação ágil para formação e capacitação em audiovisual e cinema.',
+      items: [
+        'Trilha prática de 120 h: 96 h em sete módulos (olhar, pesquisa, roteiro, câmera, som e luz, produção, edição e circulação) + 24 h de produção final orientada.',
+        'Piloto de 12 meses (preparar, formar, produzir, circular) com 3 turmas de 20 jovens e encontros presenciais.',
+        'Formação gratuita, sem exigência de experiência; pelo menos 75% das vagas para jovens de baixa renda ou inscritos no CadÚnico. Ninguém fica de fora por falta de equipamento.',
+        'Metas do piloto: obras de 3 a 8 minutos, 6 encontros de carreira e banco de talentos.',
+        'Como apoiar: doação direta ou, para empresas, patrocinador âncora, empresas apoiadoras e encontros de carreira, com contrapartidas combinadas em conversa com a equipe.',
+        'Em captação por apoio direto; será inscrito em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).'
+      ],
+      links: [
+        { label: 'Quero doar', href: '/doar?projeto=plano-sequencia' },
+        { label: 'Quero patrocinar', href: '/doar?projeto=plano-sequencia#empresas' },
+        { label: 'Instituto Vila Tech', href: '/instituto' }
+      ],
+      address: ENDERECO,
+      phone: false,
+      ctaHref: '/doar?projeto=plano-sequencia',
+      ctaLabel: 'Apoie o Plano Sequência'
+    }
+  },
+  {
+    // Endereço antigo do mesmo projeto: continua funcionando, com canônica para /plano-sequencia.
+    path: '/plano-aberto',
+    canonicalPath: '/plano-sequencia',
+    title: 'Plano Sequência | Academia de Cinema Popular Comunitário',
+    description: 'Quando a cidade se conta, ela se enxerga. Formação audiovisual para jovens: aprendizado, criação, produção e exibição.',
+    image: 'https://www.vilatechub.com.br/images/projeto_captacao/cinema.webp',
+    heroPreload: '/images/projeto_captacao/cinema.webp',
+    staticBodyFrom: '/plano-sequencia'
   },
   {
     path: '/fiti',
     title: 'FITI — O futuro encontra lugar em Itu',
     description: 'FITI — Festival de Inovação, Criatividade e Tecnologia de Itu. Uma cidade-campus para ideias, negócios e cultura.',
-    image: 'https://www.vilatechub.com.br/images/fiti/bom-jesus-mapping.webp'
+    image: 'https://www.vilatechub.com.br/images/fiti/bom-jesus-mapping.webp',
+    heroPreload: '/images/fiti/bom-jesus-mapping.webp',
+    staticBody: {
+      h1: 'FITI · Festival de Inovação, Criatividade e Tecnologia de Itu',
+      intro: 'Um festival distribuído por fábricas históricas, museus, hubs, praças, parques e mesas da cidade, com uma agenda única. Realização: Instituto Vila Tech.',
+      items: [
+        'Metas: 4 dias (quinta a domingo: Abrir, Conectar, Ocupar, Celebrar), 8 espaços, 70 atividades, 6 mil pessoas, 10 obras comissionadas e 40 rodadas de negócios.',
+        'Três circuitos: FITI Conversa, FITI Viva e FITI Negócios.',
+        'Acesso e formação (metas): pelo menos 80% da oferta cultural gratuita, 500 vagas para estudantes e educadores, 12 oficinas e masterclasses com 240 vagas, atividades com Libras, legenda e audiodescrição.',
+        'Como apoiar: doação direta ou, para empresas, patrocínio, expositores, ativações e experiências de marca, apoio em bens ou serviços e rodadas de negócios. Contrapartidas e visibilidade são definidas em conversa com a equipe.',
+        'Em captação por apoio direto; será inscrito em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).'
+      ],
+      links: [
+        { label: 'Seja marca parceira do FITI', href: '/doar?projeto=fiti#empresas' },
+        { label: 'Faça sua contribuição', href: '/doar?projeto=fiti' },
+        { label: 'Instituto Vila Tech', href: '/instituto' }
+      ],
+      address: ENDERECO,
+      phone: false,
+      ctaHref: '/doar?projeto=fiti#empresas',
+      ctaLabel: 'Seja marca parceira do FITI'
+    }
   },
   {
+    // Programação de outubro e novembro de 2026 já encerrada: fora do Google e do sitemap.
     path: '/calendario',
+    noindex: true,
     title: 'Agenda Vila Tech Hub | Outubro e Novembro 2026',
     description: 'Ideias que movem. Encontros que transformam. Cursos e encontros presenciais no Vila Tech Hub para ampliar repertórios, conectar pessoas e impulsionar negócios.',
     image: 'https://www.vilatechub.com.br/images/agenda/evento-1.jpg'
   },
   {
     path: '/pesquisa',
+    noindex: true,
     title: 'Pesquisa de Experiência | Vila Tech Hub',
     description: 'Conte pra gente como foi sua experiência no Vila Tech Hub e ajude a construir o futuro do ecossistema de inovação em Itu.',
-    image: 'https://www.vilatechub.com.br/images/imgs_coworking/recepcao-og.jpg'
+    image: OG_PADRAO
+  },
+  {
+    path: '/doacao-sucesso',
+    noindex: true,
+    title: 'Doação Confirmada | Instituto Vila Tech',
+    description: 'Obrigado por sua contribuição ao Instituto Vila Tech.',
+    image: OG_PADRAO
+  },
+  {
+    path: '/doacao-cancelada',
+    noindex: true,
+    title: 'Doação Cancelada | Instituto Vila Tech',
+    description: 'Sua doação não foi concluída.',
+    image: OG_PADRAO
   }
 ];
 
-const SITE_ORIGIN = 'https://www.vilatechub.com.br';
+for (const route of routes) {
+  if (route.staticBodyFrom) route.staticBody = routes.find((r) => r.path === route.staticBodyFrom).staticBody;
+}
+
+/** Rotas que entram no sitemap (todas as públicas, menos as marcadas com noindex e as que apontam a canônica para outra URL). */
+export const sitemapRoutes = routes.filter((route) => !route.noindex && !route.canonicalPath);
+
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 // Conteúdo principal da página em HTML puro, para quem lê a página sem rodar JavaScript
@@ -158,17 +401,22 @@ const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&q
 // conteúdo ao montar a aplicação, então a página que a pessoa vê continua a mesma.
 export function renderStaticBody(body) {
   const items = body.items.map((item) => `<li style="margin:0 0 8px">${escapeHtml(item)}</li>`).join('');
+  const links = body.links && body.links.length
+    ? `<p style="margin:24px 0 0;line-height:1.8">${body.links.map((link) => `<a href="${escapeHtml(link.href)}" style="color:#fff;margin-right:16px">${escapeHtml(link.label)}</a>`).join('')}</p>`
+    : '';
   const phone = body.phone
     ? `<p style="margin:16px 0 0">Telefone: <a href="tel:+5511993710652" style="color:#fff">(11) 99371-0652</a></p>`
     : '';
   return `<main data-static-fallback style="background:#0a0a0a;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;padding:128px 24px 64px"><div style="max-width:720px;margin:0 auto">` +
     `<h1 style="font-size:32px;line-height:1.2;margin:0 0 16px">${escapeHtml(body.h1)}</h1>` +
     `<p style="font-size:18px;line-height:1.5;color:#d1d5db;margin:0 0 24px">${escapeHtml(body.intro)}</p>` +
-    `<ul style="padding-left:20px;line-height:1.5;color:#e5e7eb;margin:0">${items}</ul>` +
+    `<ul style="padding-left:20px;line-height:1.5;color:#e5e7eb;margin:0">${items}</ul>${links}` +
     `<p style="margin:24px 0 0;color:#d1d5db">${escapeHtml(body.address)}</p>${phone}` +
     `<p style="margin:24px 0 0"><a href="${escapeHtml(body.ctaHref)}" style="display:inline-block;background:#378ADD;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700">${escapeHtml(body.ctaLabel)}</a></p>` +
     `</div></main>`;
 }
+
+const DEFAULT_PRELOAD = /\s*<link\b[^>]*rel="preload"[^>]*href="\/images\/instituto\/ecossistema\.webp"[^>]*>/;
 
 // Match tag attributes, never the previous marketing copy. That copy changes often.
 export function renderSeoHtml(baseHtml, route) {
@@ -182,23 +430,39 @@ export function renderSeoHtml(baseHtml, route) {
       'href="/images/instituto/ecossistema.webp"',
       `href="${escapeHtml(encodeURI(route.heroPreload))}"${responsive}`
     );
+  } else {
+    // Sem imagem de destaque definida, nada é pré-carregado (inclusive na página inicial, que abre com vídeo).
+    html = html.replace(DEFAULT_PRELOAD, '');
   }
   const setMeta = (name, value, attribute = 'name') => {
     const pattern = new RegExp(`<meta\\b[^>]*\\b${attribute}=["']${name}["'][^>]*>`, 'gi');
     html = html.replace(pattern, '');
     html = html.replace('</head>', `  <meta ${attribute}="${name}" content="${escapeHtml(value)}" />\n</head>`);
   };
+  const canonical = SITE_ORIGIN + (route.canonicalPath || route.path);
   setMeta('description', route.description);
   setMeta('og:title', route.title, 'property');
   setMeta('og:description', route.description, 'property');
-  setMeta('og:url', SITE_ORIGIN + route.path, 'property');
+  setMeta('og:url', canonical, 'property');
   setMeta('og:image', route.image, 'property');
   setMeta('twitter:title', route.title);
   setMeta('twitter:description', route.description);
   setMeta('twitter:image', route.image);
+  if (route.noindex) setMeta('robots', 'noindex, follow');
+  for (const data of route.jsonLd || []) {
+    const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+    html = html.replace('</head>', `  <script type="application/ld+json">${json}</script>\n</head>`);
+  }
   if (route.staticBody) html = html.replace('<div id="root"></div>', `<div id="root">${renderStaticBody(route.staticBody)}</div>`);
   html = html.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, '');
-  return html.replace('</head>', `  <link rel="canonical" href="${SITE_ORIGIN}${route.path}" />\n</head>`);
+  return html.replace('</head>', `  <link rel="canonical" href="${canonical}" />\n</head>`);
+}
+
+export function renderSitemap() {
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    sitemapRoutes.map(route => `  <url><loc>${SITE_ORIGIN}${route.path}</loc></url>`).join('\n') +
+    '\n</urlset>\n';
 }
 
 export function generateStaticSEO(distDir = DIST_DIR) {
@@ -211,13 +475,9 @@ export function generateStaticSEO(distDir = DIST_DIR) {
     fs.writeFileSync(path.join(routeDir, 'index.html'), renderSeoHtml(baseHtml, route));
     console.log(`SEO estático gerado para: ${route.path}`);
   }
-  // The sitemap uses exactly the same public routes as the generated metadata.
-  // Admin and donation confirmation URLs are intentionally not listed.
-  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    routes.map(route => `  <url><loc>${SITE_ORIGIN}${route.path}</loc></url>`).join('\n') +
-    '\n</urlset>\n';
-  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap);
+  // Fonte única do sitemap: as mesmas rotas públicas dos metadados acima.
+  // Admin, confirmações de doação, pesquisa e agenda vencida ficam de fora.
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), renderSitemap());
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) generateStaticSEO();

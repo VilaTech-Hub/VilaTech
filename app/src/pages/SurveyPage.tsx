@@ -336,6 +336,7 @@ export default function SurveyPage() {
         title="Pesquisa de Experiência | Vila Tech Hub"
         description="Conte pra gente como foi sua experiência no Vila Tech Hub e ajude a construir o futuro do ecossistema de inovação em Itu."
         url="https://www.vilatechub.com.br/pesquisa"
+        noindex
       />
 
       {/* Ambient Instituto-inspired color blobs */}

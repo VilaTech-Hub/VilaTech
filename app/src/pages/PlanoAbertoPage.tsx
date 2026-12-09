@@ -1,19 +1,24 @@
 import { useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Link } from 'react-router-dom';
-import { Camera, Users, Target, Clapperboard, Send, Menu, X, ArrowUpRight, Heart } from 'lucide-react';
+import { Camera, Users, Target, Clapperboard, Send, ArrowUpRight, Heart, MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
+import TopNavigation from '../components/TopNavigation';
 import api from '../services/api';
 import Footer from '../sections/Footer';
+import { siteConfig } from '../config';
+import { trackCta, trackLead } from '../lib/leadAnalytics';
+import { trackWhatsAppClick } from '../lib/whatsappAnalytics';
+
+const planoWhatsappLink = `${siteConfig.whatsappLink}?text=${encodeURIComponent('Olá! Quero conversar sobre apoio ao Plano Sequência.')}`;
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function PlanoAbertoPage() {
-  const [formData, setFormData] = useState({ perfil: '', nome: '', email: '', mensagem: '' });
+  const [formData, setFormData] = useState({ perfil: '', interesse: '', nome: '', email: '', telefone: '' });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -34,16 +39,28 @@ export default function PlanoAbertoPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setSubmitError(false);
     try {
       await api.post('/leads', {
+        form_id: 'plano_sequencia',
         name: formData.nome,
         email: formData.email,
-        message: `[Plano Sequência] Perfil: ${formData.perfil}\n${formData.mensagem}`,
-        interests: ['plano-sequencia'],
+        phone: formData.telefone || undefined,
+        type: 'plano-sequencia',
+        subtype: formData.interesse || undefined,
+        extra_fields: {
+          projeto: 'plano-sequencia',
+          perfil: formData.perfil,
+          interesse: formData.interesse,
+        },
+        source_url: window.location.href,
       });
       setSubmitted(true);
-    } catch {
-      setSubmitted(true);
+      trackLead({ formId: 'plano_sequencia', projeto: 'plano-sequencia', interesse: formData.interesse || undefined });
+    } catch (error) {
+      // O interesse não foi gravado: avisar a pessoa e oferecer o WhatsApp, nunca mostrar sucesso.
+      console.error('Erro ao enviar o formulário do Plano Sequência:', error);
+      setSubmitError(true);
     } finally {
       setSubmitting(false);
     }
@@ -62,6 +79,7 @@ export default function PlanoAbertoPage() {
         title="Plano Sequência | Academia de Cinema Popular Comunitário"
         description="Quando a cidade se conta, ela se enxerga. Formação audiovisual para jovens: aprendizado, criação, produção e exibição."
         image="https://www.vilatechub.com.br/images/projeto_captacao/cinema.webp"
+        url="https://www.vilatechub.com.br/plano-sequencia"
       />
 
       <style>{`
@@ -91,48 +109,25 @@ export default function PlanoAbertoPage() {
         }
       `}</style>
 
-      {/* --- CUSTOM NAVBAR --- */}
-      <header className="absolute top-0 left-0 right-0 z-50 px-6 py-6 flex items-center justify-between">
-        <Link to="/" className="flex items-center group mix-blend-difference z-50">
-          <img src="/images/logo-vila-tech.svg" alt="Vila Tech" className="h-8 md:h-10 w-auto object-contain transition-transform" />
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-8 mix-blend-difference z-50">
-          {navLinks.map((link, i) => (
-            <a key={i} href={link.href} className="text-white/60 hover:text-white flex gap-1.5 items-baseline text-[11px] uppercase tracking-widest font-bold transition-colors">
-              <span className="text-[#E83A79] font-mono text-[9px]">{link.num}</span> {link.text}
-            </a>
-          ))}
-          <a href="#formulario" className="text-white text-[11px] font-bold uppercase tracking-widest border-b border-white pb-0.5 hover:text-[#E83A79] hover:border-[#E83A79] transition-colors ml-4">
-            QUERO FAZER PARTE
-          </a>
-        </nav>
-
-        {/* Mobile Nav Toggle */}
-        <button className="lg:hidden text-white z-50 mix-blend-difference" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
-        </button>
-      </header>
-
-      {/* Mobile Menu */}
-      <div className={`fixed inset-0 bg-[#1A1A1A] z-40 flex flex-col justify-center items-center transition-opacity duration-300 ${isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+      {/* Menu do site + atalhos internos da página (só em telas grandes) */}
+      <TopNavigation variant="institute" />
+      <nav aria-label="Seções do Plano Sequência" className="hidden lg:flex absolute top-28 right-12 z-40 items-center gap-8">
         {navLinks.map((link, i) => (
-          <a key={i} href={link.href} onClick={() => setIsMenuOpen(false)} className="text-white text-3xl font-black uppercase tracking-tighter mb-8 editorial-title flex items-center gap-4">
-            <span className="text-[#E83A79] text-xl font-mono">{link.num}</span> {link.text}
+          <a key={i} href={link.href} className="text-white/60 hover:text-white flex gap-1.5 items-baseline text-[11px] uppercase tracking-widest font-bold transition-colors">
+            <span className="text-[#E83A79] font-mono text-[9px]">{link.num}</span> {link.text}
           </a>
         ))}
-        <a href="#formulario" onClick={() => setIsMenuOpen(false)} className="text-[#E83A79] text-3xl font-black uppercase tracking-tighter editorial-title mt-8 border-b-2 border-[#E83A79] pb-2">
+        <a href="#formulario" onClick={() => trackCta('plano_sequencia_cta', 'quero_fazer_parte_menu', '#formulario')} className="text-white text-[11px] font-bold uppercase tracking-widest border-b border-white pb-0.5 hover:text-[#E83A79] hover:border-[#E83A79] transition-colors ml-4">
           QUERO FAZER PARTE
         </a>
-      </div>
+      </nav>
 
       {/* ==================== HERO SECTION (Print 22) ==================== */}
       <section className="relative min-h-[100svh] flex items-center bg-[#1D1D1B] overflow-hidden">
         {/* Full background image */}
         <div className="absolute inset-0">
           <img
-            src="./images/projeto_captacao/cinema.webp"
+            src="/images/projeto_captacao/cinema.webp"
             alt="Jovens com câmera"
             className="w-full h-full object-cover object-[center_30%]"
           />
@@ -152,11 +147,12 @@ export default function PlanoAbertoPage() {
 
             </div>
 
-            <div className="mb-12">
-              <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-black editorial-title text-white mb-2 leading-[0.9]">Quando</h2>
-              <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-black editorial-title text-[#E83A79] mb-2 leading-[0.9]">o território</h2>
-              <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-black editorial-title text-white mb-2 leading-[0.9]">entra em cena.</h2>
-            </div>
+            <h1 className="mb-12 text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-black editorial-title leading-[0.9]">
+              <span className="sr-only">Plano Sequência, academia de cinema popular comunitário do Instituto Vila Tech: </span>
+              <span className="block text-white mb-2">Quando</span>{' '}
+              <span className="block text-[#E83A79] mb-2">o território</span>{' '}
+              <span className="block text-white mb-2">entra em cena.</span>
+            </h1>
 
             <div className="mt-0">
               <p className="text-white/60 font-inter text-base md:text-lg font-light max-w-md leading-relaxed">
@@ -273,7 +269,7 @@ export default function PlanoAbertoPage() {
                 possibilidades.
               </h2>
               <p className="text-lg text-white/70 font-inter font-light leading-relaxed max-w-md mt-10">
-                Um conhecimento que abre portas e várias frentes de trabalho, em um mercado amadurecido que busca profissionais conectados às suas raízes.
+                Um conhecimento que pode abrir várias frentes de atuação no audiovisual. A formação não garante emprego ou renda: desenvolve repertório, técnica, portfólio e conexões.
               </p>
             </div>
 
@@ -340,6 +336,12 @@ export default function PlanoAbertoPage() {
                 <ul className="list-disc pl-5 text-gray-600 font-inter font-light space-y-2">
                   <li>Estudantes de ensino médio e Universitários</li>
                   <li>Aprovação e indicação por entidades locais</li>
+                </ul>
+                <h4 className="font-bold text-[#1A1A1A] uppercase tracking-widest text-sm mt-8 mb-4">No piloto:</h4>
+                <ul className="list-disc pl-5 text-gray-600 font-inter font-light space-y-2">
+                  <li>3 turmas de 20 jovens, com encontros presenciais</li>
+                  <li>Formação gratuita, sem exigência de experiência</li>
+                  <li>Pelo menos 75% das vagas para jovens de baixa renda ou inscritos no CadÚnico</li>
                 </ul>
               </div>
             </div>
@@ -434,12 +436,12 @@ export default function PlanoAbertoPage() {
           <div className="flex flex-col md:flex-row gap-16 lg:gap-32 fade-up items-end">
             <div>
               <p className="text-[90px] md:text-[130px] font-black editorial-title text-[#823B88] leading-[0.75] mb-4">120</p>
-              <p className="font-black text-[10px] uppercase tracking-[0.2em] text-white/70">HORAS PARA TRANSFORMAÇÃO</p>
+              <p className="font-black text-[10px] uppercase tracking-[0.2em] text-white/70">HORAS NO TOTAL</p>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-end gap-12 lg:gap-20">
               <div>
                 <p className="text-[50px] md:text-[80px] font-black editorial-title text-[#F39200] leading-[0.75] mb-4">96h</p>
-                <p className="font-black text-[9px] uppercase tracking-[0.2em] text-white/50">NÚCLEO FORMATIVO COMUM</p>
+                <p className="font-black text-[9px] uppercase tracking-[0.2em] text-white/50">NOS SETE MÓDULOS</p>
               </div>
               <div>
                 <p className="text-[50px] md:text-[80px] font-black editorial-title text-[#E83A79] leading-[0.75] mb-4">+24h</p>
@@ -447,6 +449,7 @@ export default function PlanoAbertoPage() {
               </div>
             </div>
           </div>
+          <p className="mt-12 text-white/60 font-inter text-sm fade-up">120 h = 96 h nos sete módulos + 24 h de produção final orientada.</p>
         </div>
       </section>
 
@@ -501,6 +504,10 @@ export default function PlanoAbertoPage() {
                 </div>
               </div>
             ))}
+            <div className="flex flex-col md:flex-row md:items-center justify-between py-5 px-4 md:px-8">
+              <span className="font-black text-[#1A1A1A] text-base md:text-xl tracking-tight">Sete módulos: 96h + produção final orientada: 24h</span>
+              <span className="text-[#E83A79] font-mono text-[11px] tracking-widest font-bold mt-2 md:mt-0">TOTAL 120H</span>
+            </div>
           </div>
         </div>
       </section>
@@ -583,7 +590,7 @@ export default function PlanoAbertoPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-0 fade-up border-y border-black/10">
             {[
-              { num: '12', label: 'obras audiovisuais', color: 'text-[#5dbeb5]' },
+              { num: '12', label: 'obras audiovisuais de 3 a 8 minutos', color: 'text-[#5dbeb5]' },
               { num: '60', label: 'portfólios individuais', color: 'text-[#F39200]' },
               { num: '3', label: 'sessões comunitárias', color: 'text-[#823B88]' },
               { num: '1', label: 'mostra municipal', color: 'text-[#E83A79]' },
@@ -599,6 +606,7 @@ export default function PlanoAbertoPage() {
             <p className="text-gray-400 font-inter text-xs font-light">
               + 6 encontros de carreira • guia metodológico • memória de processo • banco de talentos
             </p>
+            <p className="text-gray-400 font-inter text-xs font-light mt-2">Metas do piloto de 12 meses.</p>
           </div>
         </div>
       </section>
@@ -729,7 +737,7 @@ export default function PlanoAbertoPage() {
       </section>
 
       {/* ==================== 10 / APOIE NOSSO PROJETO ==================== */}
-      <section className="bg-[#E83A79] py-32 px-6 relative flex flex-col justify-center min-h-[90vh]">
+      <section id="apoiar" className="bg-[#E83A79] py-32 px-6 relative flex flex-col justify-center min-h-[90vh]">
         {/* Fio condutor */}
         <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-[#1A1A1A]/10 hidden md:block">
           <div className="absolute top-1/2 -left-[4px] w-[9px] h-[9px] bg-white rounded-full" />
@@ -754,14 +762,34 @@ export default function PlanoAbertoPage() {
             O Plano Sequência só é possível com o seu apoio.
           </p>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#1A1A1A]/20 border border-[#1A1A1A]/20 mb-12 fade-up">
+            <div className="bg-[#E83A79] p-8">
+              <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#1A1A1A] mb-4">Pessoa física</p>
+              <p className="text-2xl font-black editorial-title text-[#1A1A1A] mb-3">Doação direta</p>
+              <p className="font-inter text-[#1A1A1A]/80">Doe para o projeto por Pix ou cartão.</p>
+            </div>
+            <div className="bg-[#E83A79] p-8">
+              <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#1A1A1A] mb-4">Empresas</p>
+              <p className="text-2xl font-black editorial-title text-[#1A1A1A] mb-3">Patrocinador âncora, empresas apoiadoras e encontros de carreira</p>
+              <p className="font-inter text-[#1A1A1A]/80">Contrapartidas e visibilidade são combinadas em conversa com a equipe.</p>
+            </div>
+          </div>
+
           <div className="fade-up flex flex-wrap gap-6">
-            <a href="#formulario" className="inline-flex items-center gap-4 border border-[#1A1A1A] bg-transparent py-4 px-8 text-[10px] font-black uppercase tracking-widest text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors">
+            <a href="/doar?projeto=plano-sequencia#empresas" onClick={() => trackCta('plano_sequencia_cta', 'quero_patrocinar', '/doar#empresas')} className="inline-flex items-center gap-4 border border-[#1A1A1A] bg-transparent py-4 px-8 text-[10px] font-black uppercase tracking-widest text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors">
               QUERO PATROCINAR
             </a>
-            <a href="/doar" className="inline-flex items-center gap-4 border border-[#1A1A1A] bg-[#1A1A1A] text-white py-4 px-8 text-[10px] font-black uppercase tracking-widest hover:bg-transparent hover:text-[#1A1A1A] transition-colors">
+            <a href="/doar?projeto=plano-sequencia" onClick={() => trackCta('plano_sequencia_cta', 'quero_doar', '/doar')} className="inline-flex items-center gap-4 border border-[#1A1A1A] bg-[#1A1A1A] text-white py-4 px-8 text-[10px] font-black uppercase tracking-widest hover:bg-transparent hover:text-[#1A1A1A] transition-colors">
               QUERO DOAR <Heart className="w-4 h-4" />
             </a>
+            <a href={planoWhatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ location: 'plano_sequencia_apoiar', destinationUrl: siteConfig.whatsappLink })} className="inline-flex items-center gap-4 border border-[#1A1A1A] bg-transparent py-4 px-8 text-[10px] font-black uppercase tracking-widest text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors">
+              FALAR NO WHATSAPP <MessageCircle className="w-4 h-4" />
+            </a>
           </div>
+
+          <p className="mt-12 max-w-3xl font-inter text-[#1A1A1A] fade-up">
+            O Plano Sequência está em captação de recursos por apoio direto e será inscrito em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).
+          </p>
         </div>
       </section>
 
@@ -787,6 +815,16 @@ export default function PlanoAbertoPage() {
                   </div>
                   <h3 className="text-3xl font-black editorial-title uppercase text-white mb-4">Interesse Registrado!</h3>
                   <p className="text-white/50 font-inter font-light text-base">Em breve a equipe do Instituto entrará em contato.</p>
+                  {formData.interesse === 'Doar' && (
+                    <a href="/doar?projeto=plano-sequencia" onClick={() => trackCta('plano_sequencia_cta', 'doar_pos_formulario', '/doar')} className="inline-flex mt-8 items-center gap-3 px-8 py-4 bg-[#E83A79] text-white font-black uppercase tracking-[0.2em] text-[11px] hover:bg-white hover:text-[#1A1A1A] transition-colors">
+                      Fazer a doação agora <Heart className="w-4 h-4" />
+                    </a>
+                  )}
+                  {formData.interesse === 'Apoiar como empresa' && (
+                    <a href="/doar?projeto=plano-sequencia#empresas" onClick={() => trackCta('plano_sequencia_cta', 'empresa_pos_formulario', '/doar#empresas')} className="inline-flex mt-8 items-center gap-3 px-8 py-4 bg-[#E83A79] text-white font-black uppercase tracking-[0.2em] text-[11px] hover:bg-white hover:text-[#1A1A1A] transition-colors">
+                      Ver apoio para empresas <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-8">
@@ -797,6 +835,7 @@ export default function PlanoAbertoPage() {
                         <button
                           key={p}
                           type="button"
+                          aria-pressed={formData.perfil === p}
                           onClick={() => setFormData({ ...formData, perfil: p })}
                           className={`px-4 py-4 rounded-lg text-[10px] font-black uppercase tracking-widest border transition-all ${formData.perfil === p
                             ? 'bg-white text-[#1A1A1A] border-white'
@@ -809,8 +848,28 @@ export default function PlanoAbertoPage() {
                     </div>
                   </div>
                   <div>
+                    <label className="block text-white/40 text-[10px] uppercase font-mono tracking-widest mb-4">Quero</label>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {['Participar', 'Apoiar como empresa', 'Doar'].map((opcao) => (
+                        <button
+                          key={opcao}
+                          type="button"
+                          aria-pressed={formData.interesse === opcao}
+                          onClick={() => setFormData({ ...formData, interesse: opcao })}
+                          className={`px-4 py-4 rounded-lg text-[10px] font-black uppercase tracking-widest border transition-all ${formData.interesse === opcao
+                            ? 'bg-white text-[#1A1A1A] border-white'
+                            : 'border-white/10 text-white/50 hover:border-white/30 hover:text-white/80 bg-black/20'
+                            }`}
+                        >
+                          {opcao}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
                     <input
                       type="text"
+                      aria-label="Nome completo ou instituição"
                       placeholder="Nome completo ou instituição"
                       required
                       value={formData.nome}
@@ -821,6 +880,7 @@ export default function PlanoAbertoPage() {
                   <div>
                     <input
                       type="email"
+                      aria-label="E-mail principal"
                       placeholder="E-mail principal"
                       required
                       value={formData.email}
@@ -828,9 +888,33 @@ export default function PlanoAbertoPage() {
                       className="w-full bg-transparent border-b border-white/20 px-0 py-5 text-white placeholder-white/30 font-inter text-base focus:outline-none focus:border-[#E83A79] transition-colors"
                     />
                   </div>
+                  <div>
+                    <input
+                      type="tel"
+                      aria-label="Telefone ou WhatsApp (opcional)"
+                      placeholder="Telefone ou WhatsApp (opcional)"
+                      value={formData.telefone}
+                      onChange={(e) => setFormData({ ...formData, telefone: e.target.value })}
+                      className="w-full bg-transparent border-b border-white/20 px-0 py-5 text-white placeholder-white/30 font-inter text-base focus:outline-none focus:border-[#E83A79] transition-colors"
+                    />
+                  </div>
+                  {submitError && (
+                    <div role="alert" className="rounded-lg border border-[#E83A79]/60 bg-[#E83A79]/10 p-5 text-white/80 font-inter text-sm leading-relaxed">
+                      Não conseguimos registrar seu interesse agora. Tente de novo em instantes ou fale com a equipe pelo WhatsApp.
+                      <a
+                        href={siteConfig.whatsappLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackWhatsAppClick({ location: 'plano_sequencia_form_error', destinationUrl: siteConfig.whatsappLink })}
+                        className="mt-4 flex items-center gap-2 font-black uppercase tracking-widest text-[10px] text-white underline"
+                      >
+                        <MessageCircle className="w-4 h-4" /> Falar no WhatsApp
+                      </a>
+                    </div>
+                  )}
                   <button
                     type="submit"
-                    disabled={submitting || !formData.perfil}
+                    disabled={submitting || !formData.perfil || !formData.interesse}
                     className="w-full mt-8 flex items-center justify-center gap-3 px-8 py-6 bg-[#E83A79] text-white font-black uppercase tracking-[0.2em] text-[11px] hover:bg-white hover:text-[#1A1A1A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {submitting ? 'Enviando...' : 'Enviar interesse'}

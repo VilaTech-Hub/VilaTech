@@ -4,6 +4,8 @@ import useLenis from '../../hooks/useLenis';
 import TopNavigation from '../../components/TopNavigation';
 import Footer from '../../sections/Footer';
 import SEO from '../../components/SEO';
+import JsonLd from '../../components/JsonLd';
+import { faqJsonLd } from '../../lib/structuredData';
 import { imageVariant, heroSrcSet, HERO_SIZES } from '../../lib/responsiveImage';
 import CoworkingQuoteForm from '../../sections/coworking-page/CoworkingQuoteForm';
 import CoworkingStickyMobileCta from '../../components/coworking/CoworkingStickyMobileCta';
@@ -147,7 +149,7 @@ export default function FiscalAddressLandingPage() {
   const whatsappMsg = encodeURIComponent(
     'Olá! Vi o anúncio no Google e gostaria de informações para contratar o Endereço Fiscal no Vila Tech Hub em Itu.'
   );
-  const whatsappUrl = `https://wa.me/5511997321522?text=${whatsappMsg}`;
+  const whatsappUrl = `https://wa.me/5511993710652?text=${whatsappMsg}`;
 
   const scrollToQuote = () => {
     document.getElementById('cotacao')?.scrollIntoView({ behavior: 'smooth' });
@@ -160,6 +162,7 @@ export default function FiscalAddressLandingPage() {
         description="Abra ou transfira seu CNPJ para o melhor endereço comercial de Itu. Gestão de correspondências, redução de custos e conformidade contábil no Vila Tech Hub."
         url="https://www.vilatechub.com.br/coworking/endereco-fiscal"
       />
+      <JsonLd data={faqJsonLd(faqs)} />
 
       <TopNavigation variant="coworking" />
 

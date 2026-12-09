@@ -1,12 +1,34 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Heart, ArrowRight } from 'lucide-react';
 import { gsap } from 'gsap';
 import SEO from '../components/SEO';
 import TopNavigation from '../components/TopNavigation';
 import Footer from '../sections/Footer';
+import { clearPendingDonation, parseProjeto, readPendingDonation, sendEventOnce } from '../lib/leadAnalytics';
 
 export default function DonationSuccessPage() {
+  const [searchParams] = useSearchParams();
+
+  // Doação concluída: só conta quando a pessoa veio do checkout iniciado neste navegador
+  // (doação pendente guardada no /doar) e o Stripe devolveu um id de sessão válido.
+  // Visita direta à página, sem esses dois sinais, não gera evento. Dispara uma vez por sessão.
+  useEffect(() => {
+    const pendente = readPendingDonation();
+    const sessionId = searchParams.get('session_id') || '';
+    if (!pendente || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) return;
+    const projeto = parseProjeto(searchParams.get('projeto')) ?? pendente.projeto;
+    sendEventOnce(`doacao_concluida:${sessionId}`, 'doacao_concluida', {
+      projeto,
+      currency: 'BRL',
+      value: pendente.value,
+      recorrente: pendente.recorrente,
+      transaction_id: sessionId,
+    });
+    clearPendingDonation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     gsap.fromTo(
@@ -18,7 +40,7 @@ export default function DonationSuccessPage() {
 
   return (
     <div className="bg-[#f4f4f4] min-h-screen font-sans selection:bg-brand-teal selection:text-white flex flex-col">
-      <SEO title="Doação Confirmada | Instituto Vila Tech" description="Obrigado por sua contribuição ao Instituto Vila Tech." />
+      <SEO title="Doação Confirmada | Instituto Vila Tech" description="Obrigado por sua contribuição ao Instituto Vila Tech." noindex />
       <TopNavigation />
 
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 relative overflow-hidden">
@@ -43,7 +65,7 @@ export default function DonationSuccessPage() {
             <Link to="/" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-teal text-white font-bold rounded-xl uppercase tracking-wider text-sm hover:bg-[#023B33] transition-colors">
               Voltar para Home
             </Link>
-            <Link to="/projetos" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent border-2 border-brand-teal text-brand-teal font-bold rounded-xl uppercase tracking-wider text-sm hover:bg-brand-teal/5 transition-colors">
+            <Link to="/instituto#projetos-captacao" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent border-2 border-brand-teal text-brand-teal font-bold rounded-xl uppercase tracking-wider text-sm hover:bg-brand-teal/5 transition-colors">
               Conheça nossos Projetos <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

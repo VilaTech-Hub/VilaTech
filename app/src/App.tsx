@@ -53,6 +53,7 @@ function App() {
           {/* Public Website */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/instituto" element={<InstitutePage />} />
+          <Route path="/plano-sequencia" element={<PlanoAbertoPage />} />
           <Route path="/plano-aberto" element={<PlanoAbertoPage />} />
           <Route path="/cursos" element={<CoursesLandingPage />} />
           <Route path="/coworking" element={<CoworkingPage />} />

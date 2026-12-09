@@ -6,6 +6,7 @@ import CoworkingHero from '../sections/coworking-page/CoworkingHero';
 import CoworkingFeatures from '../sections/coworking-page/CoworkingFeatures';
 import CoworkingSpaces from '../sections/coworking-page/CoworkingSpaces';
 import CoworkingQuoteForm from '../sections/coworking-page/CoworkingQuoteForm';
+import CoworkingTeams from '../sections/coworking-page/CoworkingTeams';
 import Footer from '../sections/Footer';
 import SEO from '../components/SEO';
 
@@ -46,6 +47,7 @@ const CoworkingPage = () => {
         <CoworkingHero />
         <CoworkingFeatures />
         <CoworkingSpaces onRequestQuote={requestQuote} />
+        <CoworkingTeams onRequestQuote={requestQuote} />
 
         <CoworkingQuoteForm spaceType={spaceType} onSpaceTypeChange={setSpaceType} />
       </main>

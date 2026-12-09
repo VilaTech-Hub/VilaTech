@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "test:seo": "node --experimental-strip-types --test tests/seo.test.mjs",
     "test:quote-analytics": "node --experimental-strip-types --test tests/quote-analytics.test.mjs",
+    "test:lead-analytics": "node --experimental-strip-types --test tests/lead-analytics.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -7,6 +7,7 @@ import { MapPin, Target, Zap, Send, Check, User, Mail, Phone, MessageSquare, Che
 import { contactFormConfig } from '../config';
 import { Link, useLocation } from 'react-router-dom';
 import api from '../services/api';
+import { trackLead } from '../lib/leadAnalytics';
 import Footer from '../sections/Footer';
 import Partners from '../sections/Partners';
 
@@ -211,6 +212,7 @@ export default function InstitutePage() {
 
       await api.post('/leads', payload);
       setIsSubmitted(true);
+      trackLead({ formId: 'contact_form_institute', interesse: formData.interests[0] || 'geral' });
     } catch (error) {
       console.error('Error submitting form:', error);
       alert('Houve um erro ao enviar sua mensagem. Tente novamente.');
@@ -624,9 +626,9 @@ export default function InstitutePage() {
                 <div className="embla h-full" ref={eduEmblaRef}>
                   <div className="embla__container flex h-full">
                     {[
-                      { src: '/images/educacao/tabosa1.webp', alt: 'Cursos de Formação em Tecnologia' },
+                      { src: '/images/educacao/tabosa1-1600.webp', alt: 'Cursos de Formação em Tecnologia' },
                       { src: '/images/educacao/educacao2.webp', alt: 'Cursos de Formação em Tecnologia' },
-                      { src: '/images/educacao/IMG_5947.webp', alt: 'Cursos de Formação em Tecnologia' },
+                      { src: '/images/educacao/IMG_5947-1600.webp', alt: 'Cursos de Formação em Tecnologia' },
                       { src: '/images/educacao/educacao3.webp', alt: 'Projeto Vila Tech Hub' },
                       { src: '/images/educacao/educacao4.webp', alt: 'Capacitação e Inovação' },
                     ].map((img, idx) => (
@@ -823,12 +825,12 @@ export default function InstitutePage() {
                   <div className="embla h-full" ref={arteEmblaRef}>
                     <div className="embla__container flex h-full">
                       {[
-                        { src: '/images/arte/Expo3.png', alt: 'A Casa Galeria - Arte em Movimento' },
-                        { src: '/images/arte/Expo1.png', alt: 'Exposições Itinerantes' },
-                        { src: '/images/arte/IMG_5126.jpg', alt: 'Obras Contemporâneas' },
-                        { src: '/images/arte/IMG_5144.jpg', alt: 'Interação e População' },
-                        { src: '/images/arte/IMG_5145.jpg', alt: 'Arte na Comunidade' },
-                        { src: '/images/arte/IMG_5159.jpg', alt: 'Grafite Colaborativo' },
+                        { src: '/images/arte/Expo3-1600.webp', alt: 'A Casa Galeria - Arte em Movimento' },
+                        { src: '/images/arte/Expo1-1600.webp', alt: 'Exposições Itinerantes' },
+                        { src: '/images/arte/IMG_5126-1600.webp', alt: 'Obras Contemporâneas' },
+                        { src: '/images/arte/IMG_5144-1600.webp', alt: 'Interação e População' },
+                        { src: '/images/arte/IMG_5145-1600.webp', alt: 'Arte na Comunidade' },
+                        { src: '/images/arte/IMG_5159-1600.webp', alt: 'Grafite Colaborativo' },
                       ].map((img, idx) => (
                         <div key={idx} className="embla__slide flex-[0_0_100%] relative group h-full">
                           <img
@@ -1062,7 +1064,7 @@ export default function InstitutePage() {
             <div className="flex flex-col lg:flex-row-reverse gap-12 items-center fade-up">
               <div className="lg:w-1/2 w-full">
                 <div className="aspect-[4/3] w-full rounded-[2rem] overflow-hidden shadow-2xl hover-3d transition-transform duration-500">
-                  <img src="/images/projeto_captacao/cinema.webp" alt="Plano Aberto - Academia de Cinema Comunitário" className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+                  <img src="/images/projeto_captacao/cinema.webp" alt="Plano Sequência - Academia de Cinema Popular Comunitário" className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
                 </div>
               </div>
               <div className="lg:w-1/2 w-full flex flex-col justify-center">
@@ -1085,11 +1087,11 @@ export default function InstitutePage() {
                 </p>
                 <p className="text-lg text-gray-600 font-inter font-light leading-relaxed mb-8">
 
-                  Uma trilha de conhecimento prática de 120 horas onde o aluno se torna autor e protagonista de suas próprias narrativas em vídeo, criando obras desde a pesquisa, roteiro, produção, edição até a exibição pública dos seus trabalhos.
+                  Uma trilha de conhecimento prática de 120 horas (96 h em sete módulos e 24 h de produção final orientada) onde o aluno se torna autor e protagonista de suas próprias narrativas em vídeo, criando obras desde a pesquisa, roteiro, produção, edição até a exibição pública dos seus trabalhos.
                 </p>
 
 
-                <Link to="/plano-aberto" className="self-start px-8 py-4 bg-[#1d1d1b] text-white rounded-full font-bold uppercase tracking-wider text-sm hover:bg-brand-purple transition-colors">
+                <Link to="/plano-sequencia" className="self-start px-8 py-4 bg-[#1d1d1b] text-white rounded-full font-bold uppercase tracking-wider text-sm hover:bg-brand-purple transition-colors">
                   Conheça a academia
                 </Link>
               </div>

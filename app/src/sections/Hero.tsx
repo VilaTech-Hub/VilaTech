@@ -11,7 +11,7 @@ const Hero = () => {
   }
 
   const heroRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleRef = useRef<HTMLParagraphElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const [titleIndex, setTitleIndex] = useState(0);
   const titlePhrases = [
@@ -124,9 +124,14 @@ const Hero = () => {
       {/* Hero content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full pt-16 pb-12 px-6 md:px-12 max-w-7xl mx-auto">
         {/* Main title with typing effect */}
+        {/* Título estável e descritivo (buscadores, anúncios e leitores de tela); o texto animado abaixo é só visual. */}
+        <h1 className="font-sans text-xs md:text-sm text-brand-orange uppercase tracking-[0.3em] text-center mb-4">
+          Coworking, cursos de tecnologia e inovação em Itu
+        </h1>
         <div className="min-h-[45vh] md:min-h-[35vh] lg:min-h-[30vh] w-full flex items-center justify-center mb-12 md:mb-16">
-          <h1
+          <p
             ref={titleRef}
+            aria-hidden="true"
             className={`font-display font-bold text-white leading-[1.1] tracking-tighter text-center transition-all duration-500 ${titleIndex === 0
                 ? 'text-[4vw] sm:text-[4.5vw] md:text-[5vw] lg:text-[4.5vw]'
                 : 'text-[10vw] sm:text-[9vw] md:text-[8.5vw] lg:text-[7vw]'
@@ -149,7 +154,7 @@ const Hero = () => {
                 </span>
               );
             })}
-          </h1>
+          </p>
         </div>
 
         {/* Subtitle */}

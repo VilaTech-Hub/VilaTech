@@ -7,7 +7,11 @@ O Vila Tech Hub é um espaço de coworking moderno e ecossistema de inovação l
 ## Espaços de Coworking & Infraestrutura
 
 - [Coworking & Espaços](https://www.vilatechub.com.br/coworking): 40 estações de trabalho flexíveis e fixas, 4 salas de reunião privativas equipadas, auditório modular para até 70 pessoas, estúdio para gravação e área de café com honest market.
-- [Endereço Fiscal e Comercial](https://www.vilatechub.com.br/coworking#espacos): Registro fiscal para abertura de CNPJ em Itu, endereço comercial de prestígio e gestão de correspondências.
+- [Estações de Trabalho](https://www.vilatechub.com.br/coworking/estacoes-de-trabalho): Hot desk por hora, período ou diária, Mesa Fixa Exclusiva e pacote Flex 40h.
+- [Salas de Reunião](https://www.vilatechub.com.br/coworking/salas-de-reuniao): Salas equipadas com Smart TV, climatização e internet dedicada, por hora ou período.
+- [Auditório](https://www.vilatechub.com.br/coworking/auditorio): Auditório para até 70 pessoas, com projetor, som e área para coffee break.
+- [Endereço Fiscal e Comercial](https://www.vilatechub.com.br/coworking/endereco-fiscal): Registro fiscal para abertura de CNPJ em Itu, endereço comercial de prestígio e gestão de correspondências.
+- [Mesa fixa e equipes](https://www.vilatechub.com.br/coworking#salas-privativas): Posição fixa e cotação para equipes conforme número de pessoas e período.
 - [Solicitação de Cotação](https://www.vilatechub.com.br/coworking#cotacao): Planos por hora avulsa, diária (day pass), pacotes de horas, mensal, semestral e anual.
 
 ## Educação & Formação Prática
@@ -18,11 +22,14 @@ O Vila Tech Hub é um espaço de coworking moderno e ecossistema de inovação l
 ## Instituto & Impacto Social
 
 - [Instituto Vila Tech](https://www.vilatechub.com.br/instituto): Conheça os projetos sociais de inclusão digital, formação tecnológica para jovens e governança do instituto.
-- [Doações](https://www.vilatechub.com.br/doar): Apoio aos projetos educacionais comunitários.
+- [FITI](https://www.vilatechub.com.br/fiti): Festival de Inovação, Criatividade e Tecnologia de Itu, realizado pelo Instituto Vila Tech.
+- [Plano Sequência](https://www.vilatechub.com.br/plano-sequencia): Academia de cinema popular comunitário: formação audiovisual para jovens.
+- [Doações](https://www.vilatechub.com.br/doar): Doação avulsa ou mensal para o Instituto, o FITI ou o Plano Sequência.
+- [Patrocínio e investimento social para empresas](https://www.vilatechub.com.br/doar#empresas): Contato para empresas que querem apoiar o Instituto e seus projetos.
 
 ## Informações de Contato e Localização
 
 - Localização: Itu Novo Centro, Itu - SP, Brasil.
-- WhatsApp: https://wa.me/5511997321522
+- WhatsApp: https://wa.me/5511993710652
 - Site Oficial: https://www.vilatechub.com.br
 
