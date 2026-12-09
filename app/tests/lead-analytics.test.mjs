@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { trackLead, sendEvent, sendEventOnce, parseProjeto, savePendingDonation, readPendingDonation } from '../src/lib/leadAnalytics.ts';
+import { trackLead, sendEvent, sendEventOnce, parseProjeto, savePendingDonation, readPendingDonation, clearPendingDonation } from '../src/lib/leadAnalytics.ts';
 
 const events = [];
 const storage = new Map();
@@ -9,6 +9,7 @@ globalThis.window = { location, gtag: (...args) => events.push(args) };
 globalThis.sessionStorage = {
   getItem: key => storage.get(key) || null,
   setItem: (key, value) => storage.set(key, value),
+  removeItem: key => storage.delete(key),
 };
 
 const reset = () => { events.length = 0; storage.clear(); location.hostname = 'www.vilatechub.com.br'; location.search = ''; };
@@ -56,6 +57,8 @@ test('projeto validado e doação pendente guardada para a página de sucesso', 
   assert.equal(parseProjeto('qualquer'), null);
   savePendingDonation({ value: 100, projeto: 'fiti', recorrente: false });
   assert.deepEqual(readPendingDonation(), { value: 100, projeto: 'fiti', recorrente: false });
+  clearPendingDonation();
+  assert.equal(readPendingDonation(), null, 'limpa depois de contar a doação');
   storage.set('vth.doacao.pendente', JSON.stringify({ value: -1, projeto: 'fiti' }));
   assert.equal(readPendingDonation(), null);
 });

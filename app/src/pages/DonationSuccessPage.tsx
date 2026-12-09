@@ -5,23 +5,27 @@ import { gsap } from 'gsap';
 import SEO from '../components/SEO';
 import TopNavigation from '../components/TopNavigation';
 import Footer from '../sections/Footer';
-import { parseProjeto, readPendingDonation, sendEventOnce } from '../lib/leadAnalytics';
+import { clearPendingDonation, parseProjeto, readPendingDonation, sendEventOnce } from '../lib/leadAnalytics';
 
 export default function DonationSuccessPage() {
   const [searchParams] = useSearchParams();
 
-  // Doação concluída: dispara uma única vez por sessão (recarregar a página não duplica).
+  // Doação concluída: só conta quando a pessoa veio do checkout iniciado neste navegador
+  // (doação pendente guardada no /doar) e o Stripe devolveu um id de sessão válido.
+  // Visita direta à página, sem esses dois sinais, não gera evento. Dispara uma vez por sessão.
   useEffect(() => {
     const pendente = readPendingDonation();
-    const projeto = parseProjeto(searchParams.get('projeto')) ?? pendente?.projeto ?? 'instituto';
     const sessionId = searchParams.get('session_id') || '';
-    const transactionId = /^cs_[A-Za-z0-9_]+$/.test(sessionId) ? sessionId : undefined;
-    sendEventOnce(`doacao_concluida:${transactionId || 'sem-sessao'}`, 'doacao_concluida', {
+    if (!pendente || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) return;
+    const projeto = parseProjeto(searchParams.get('projeto')) ?? pendente.projeto;
+    sendEventOnce(`doacao_concluida:${sessionId}`, 'doacao_concluida', {
       projeto,
       currency: 'BRL',
-      ...(pendente ? { value: pendente.value, recorrente: pendente.recorrente } : {}),
-      ...(transactionId ? { transaction_id: transactionId } : {}),
+      value: pendente.value,
+      recorrente: pendente.recorrente,
+      transaction_id: sessionId,
     });
+    clearPendingDonation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

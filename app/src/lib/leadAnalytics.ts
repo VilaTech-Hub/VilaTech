@@ -94,6 +94,10 @@ export function savePendingDonation(donation: PendingDonation): void {
   try { sessionStorage.setItem(pendingDonationKey, JSON.stringify(donation)); } catch { /* Opcional. */ }
 }
 
+export function clearPendingDonation(): void {
+  try { sessionStorage.removeItem(pendingDonationKey); } catch { /* Opcional. */ }
+}
+
 export function readPendingDonation(): PendingDonation | null {
   try {
     const data: unknown = JSON.parse(sessionStorage.getItem(pendingDonationKey) || 'null');
