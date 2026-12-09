@@ -128,6 +128,18 @@ test('static titles match the titles set by each page in React', () => {
   }
 });
 
+test('JSON-LD da organização lista os perfis oficiais', () => {
+  const base = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const org = JSON.parse(base.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.deepEqual(org.sameAs, [
+    'https://www.instagram.com/instituto_cevt',
+    'https://www.facebook.com/vilatechub',
+    'https://www.youtube.com/@vilatechitu597',
+  ]);
+  const config = fs.readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8');
+  assert.ok(config.includes('{ icon: "facebook", label: "Facebook", href: "https://www.facebook.com/vilatechub" }'));
+});
+
 test('o site usa um único telefone/WhatsApp: (11) 99371-0652', () => {
   const roots = ['../src', '../public', '../scripts', '../index.html'].map((p) => new URL(p, import.meta.url).pathname);
   const textFile = /\.(tsx?|jsx?|cjs|mjs|json|txt|html|md|css)$/;

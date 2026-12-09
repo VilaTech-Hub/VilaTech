@@ -341,6 +341,7 @@ export const footerConfig: FooterConfig = {
   ],
   socialLinks: [
     { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/instituto_cevt?igsi=OG1ocjl0MDBwbWZw" },
+    { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/vilatechub" },
     { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@vilatechitu597" },
   ],
 };
