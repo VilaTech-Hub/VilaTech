@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import WhatsAppButton from '../components/WhatsAppButton';
 import SEO from '../components/SEO';
 import { trackAgendaAction } from '../lib/agendaAnalytics';
 
@@ -99,6 +98,7 @@ export default function CalendarPage() {
         title="Agenda Vila Tech Hub | Outubro e Novembro 2026"
         description="Ideias que movem. Encontros que transformam. Cursos e encontros presenciais no Vila Tech Hub para ampliar repertórios, conectar pessoas e impulsionar negócios."
         image="https://www.vilatechub.com.br/images/agenda/evento-1.jpg"
+        noindex
       />
 
       <main className="max-w-[1080px] mx-auto bg-white shadow-sm">
@@ -252,7 +252,6 @@ export default function CalendarPage() {
       </main>
 
       {/* Botão de contato rápido com suporte */}
-      <WhatsAppButton />
     </div>
   );
 }

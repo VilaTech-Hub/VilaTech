@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo } from 'react';
 import { EVENTOS, MESES_ORDEM, MESES_LABEL, type AgendaEvent } from '../data/agendaData';
 import TopNavigation from '../components/TopNavigation';
 import Footer from '../sections/Footer';
-import WhatsAppButton from '../components/WhatsAppButton';
 import { ExternalLink, Calendar, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import useLenis from '../hooks/useLenis';
@@ -13,6 +12,11 @@ import { trackWhatsAppClick } from '../lib/whatsappAnalytics';
 import { siteConfig } from '../config';
 
 // Helper para verificar se a data do evento é futura (hoje ou posterior)
+// A programação especial de outubro e novembro (/calendario) termina em 18/11/2026.
+// Depois dessa data, o destaque sai da agenda sozinho.
+const fimProgramacaoEspecial = new Date(2026, 10, 18, 23, 59, 59);
+const mostrarProgramacaoEspecial = () => new Date() <= fimProgramacaoEspecial;
+
 const isEventUpcoming = (ev: AgendaEvent): boolean => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -288,7 +292,8 @@ export default function AgendaPage() {
             Inovação, tecnologia e criatividade em Itu — SP. Conecte-se ao ecossistema Vila Tech Hub e acelere seu aprendizado.
           </p>
 
-          {/* Destaque / CTA para /calendario */}
+          {/* Destaque / CTA para /calendario (só enquanto a programação especial estiver valendo) */}
+          {mostrarProgramacaoEspecial() && (
           <div className="mb-10">
             <Link
               to="/calendario"
@@ -302,6 +307,7 @@ export default function AgendaPage() {
               <ArrowRight className="w-4 h-4 ml-0.5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
+          )}
 
           {/* Stats Grid */}
           <div className="flex flex-wrap gap-8 md:gap-12 mt-12 border-t border-white/5 pt-8">
@@ -405,6 +411,7 @@ export default function AgendaPage() {
           ))}
 
           {/* Link para a Programação Especial /calendario */}
+          {mostrarProgramacaoEspecial() && (
           <Link
             to="/calendario"
             className="ml-auto hidden md:inline-flex items-center gap-2 text-xs font-syne font-bold uppercase tracking-wider text-[#9B35AE] hover:text-white px-3.5 py-2 border border-[#9B35AE]/40 hover:border-[#9B35AE] bg-[#9B35AE]/10 hover:bg-[#9B35AE]/20 transition-all rounded-sm"
@@ -413,6 +420,7 @@ export default function AgendaPage() {
             <span>Programação Especial (Out/Nov)</span>
             <ArrowRight className="w-3.5 h-3.5 ml-0.5" />
           </Link>
+          )}
         </div>
       </nav>
 
@@ -618,7 +626,6 @@ export default function AgendaPage() {
       </div>
 
       {/* Float WhatsApp */}
-      <WhatsAppButton />
     </div>
   );
 }
