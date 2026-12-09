@@ -7,6 +7,8 @@ interface SEOProps {
   url?: string;
   image?: string;
   type?: string;
+  /** Páginas que não devem aparecer no Google (confirmações, pesquisa interna, agenda vencida). */
+  noindex?: boolean;
 }
 
 export const SEO = ({ 
@@ -14,7 +16,8 @@ export const SEO = ({
   description, 
   url = window.location.href, 
   image = 'https://www.vilatechub.com.br/images/logo-vila-tech-preview.png', 
-  type = 'website' 
+  type = 'website',
+  noindex = false,
 }: SEOProps) => {
   useEffect(() => {
     document.title = title;
@@ -58,7 +61,20 @@ export const SEO = ({
     // Assegurar que a URL canônica use sempre o domínio principal para evitar duplicidade
     canonical.setAttribute('href', cleanUrl);
 
-  }, [title, description, url, image, type]);
+    // Robots: noindex só nas páginas marcadas; ao navegar para outra página a marca é retirada.
+    let robots = document.querySelector('meta[name="robots"]');
+    if (noindex) {
+      if (!robots) {
+        robots = document.createElement('meta');
+        robots.setAttribute('name', 'robots');
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute('content', 'noindex, follow');
+    } else if (robots) {
+      robots.remove();
+    }
+
+  }, [title, description, url, image, type, noindex]);
 
   return null;
 };

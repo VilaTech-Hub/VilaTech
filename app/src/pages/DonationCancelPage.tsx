@@ -18,7 +18,7 @@ export default function DonationCancelPage() {
 
   return (
     <div className="bg-[#f4f4f4] min-h-screen font-sans selection:bg-brand-orange selection:text-white flex flex-col">
-      <SEO title="Doação Cancelada | Instituto Vila Tech" description="Sua doação não foi concluída." />
+      <SEO title="Doação Cancelada | Instituto Vila Tech" description="Sua doação não foi concluída." noindex />
       <TopNavigation />
 
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 relative overflow-hidden">
