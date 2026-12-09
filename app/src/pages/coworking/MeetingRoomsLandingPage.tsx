@@ -131,7 +131,7 @@ export default function MeetingRoomsLandingPage() {
   const whatsappMsg = encodeURIComponent(
     'Olá! Vi o anúncio no Google e gostaria de consultar a disponibilidade e valores para Sala de Reunião no Vila Tech Hub em Itu.'
   );
-  const whatsappUrl = `https://wa.me/5511997321522?text=${whatsappMsg}`;
+  const whatsappUrl = `https://wa.me/5511993710652?text=${whatsappMsg}`;
 
   const scrollToQuote = () => {
     document.getElementById('cotacao')?.scrollIntoView({ behavior: 'smooth' });

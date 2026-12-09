@@ -545,7 +545,7 @@ export default function AgendaPage() {
                           </div>
 
                           <a
-                            href={ev.linkInscricao || "https://wa.link/2wbzbb"}
+                            href={ev.linkInscricao || "https://wa.me/5511993710652"}
                             onClick={() => trackAgendaAction(ev)}
                             target="_blank"
                             rel="noopener noreferrer"

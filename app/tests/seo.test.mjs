@@ -128,6 +128,25 @@ test('static titles match the titles set by each page in React', () => {
   }
 });
 
+test('o site usa um único telefone/WhatsApp: (11) 99371-0652', () => {
+  const roots = ['../src', '../public', '../scripts', '../index.html'].map((p) => new URL(p, import.meta.url).pathname);
+  const textFile = /\.(tsx?|jsx?|cjs|mjs|json|txt|html|md|css)$/;
+  const files = [];
+  const walk = (p) => {
+    const stat = fs.statSync(p);
+    if (stat.isDirectory()) { for (const name of fs.readdirSync(p)) walk(path.join(p, name)); return; }
+    if (textFile.test(p)) files.push(p);
+  };
+  roots.forEach(walk);
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8');
+    assert.ok(!/99732-?1522|wa\.link\//.test(text), `${file}: número ou link de WhatsApp antigo`);
+    for (const m of text.matchAll(/wa\.me\/(\d+)|tel:\+?(\d+)/g)) {
+      assert.equal(m[1] || m[2], '5511993710652', `${file}: ${m[0]}`);
+    }
+  }
+});
+
 test('FAQPage JSON-LD mirrors the questions shown on the page', () => {
   const data = faqJsonLd([{ q: 'Pergunta?', a: 'Resposta.' }]);
   assert.equal(data['@type'], 'FAQPage');

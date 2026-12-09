@@ -10,9 +10,8 @@ const DIST_DIR = path.resolve(__dirname, '../dist');
 
 const SITE_ORIGIN = 'https://www.vilatechub.com.br';
 const ENDERECO = 'Rua Francisco José Ferreira Sampaio, 90 · Itu Novo Centro · Itu/SP';
-// Números de WhatsApp exatamente como cada página já usa (a unificação é decisão do responsável).
+// Número único de telefone e WhatsApp do site: (11) 99371-0652.
 const WHATSAPP_SITE = 'https://wa.me/5511993710652';
-const WHATSAPP_COWORKING = 'https://wa.me/5511997321522';
 const OG_PADRAO = `${SITE_ORIGIN}/images/imgs_coworking/recepcao-og.jpg`;
 
 const linksCoworking = [
@@ -117,7 +116,7 @@ export const routes = [
       ],
       address: ENDERECO,
       phone: true,
-      ctaHref: WHATSAPP_COWORKING,
+      ctaHref: WHATSAPP_SITE,
       ctaLabel: 'Pedir cotação no WhatsApp'
     },
     image: OG_PADRAO,
@@ -145,7 +144,7 @@ export const routes = [
       ],
       address: ENDERECO,
       phone: true,
-      ctaHref: WHATSAPP_COWORKING,
+      ctaHref: WHATSAPP_SITE,
       ctaLabel: 'Consultar disponibilidade no WhatsApp'
     }
   },
@@ -168,7 +167,7 @@ export const routes = [
       ],
       address: ENDERECO,
       phone: true,
-      ctaHref: WHATSAPP_COWORKING,
+      ctaHref: WHATSAPP_SITE,
       ctaLabel: 'Consultar datas no WhatsApp'
     }
   },
@@ -192,7 +191,7 @@ export const routes = [
       ],
       address: ENDERECO,
       phone: true,
-      ctaHref: WHATSAPP_COWORKING,
+      ctaHref: WHATSAPP_SITE,
       ctaLabel: 'Falar no WhatsApp'
     }
   },
@@ -288,7 +287,7 @@ export const routes = [
       ],
       address: ENDERECO,
       phone: false,
-      ctaHref: 'https://wa.link/2wbzbb',
+      ctaHref: WHATSAPP_SITE,
       ctaLabel: 'Falar com a equipe no WhatsApp'
     }
   },

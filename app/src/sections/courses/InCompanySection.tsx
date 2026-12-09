@@ -5,7 +5,7 @@ import { trackLead } from '../../lib/leadAnalytics';
 import { trackWhatsAppClick } from '../../lib/whatsappAnalytics';
 
 // Mesmo contato de WhatsApp já usado na página de cursos.
-const whatsappCursos = 'https://wa.link/2wbzbb';
+const whatsappCursos = 'https://wa.me/5511993710652';
 
 const trilhas = ['AcademIA (IA para negócios)', 'Escola de Gestão', 'Criatividade + Games', 'Ainda não sei'];
 

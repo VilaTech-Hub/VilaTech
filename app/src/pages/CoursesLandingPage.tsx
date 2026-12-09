@@ -499,10 +499,10 @@ const CoursesLandingPage = () => {
               Ver Agenda de Eventos
             </Link>
             <a
-              href="https://wa.link/2wbzbb"
+              href="https://wa.me/5511993710652"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick({ location: 'courses_page', destinationUrl: 'https://wa.link/2wbzbb' })}
+              onClick={() => trackWhatsAppClick({ location: 'courses_page', destinationUrl: 'https://wa.me/5511993710652' })}
               className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-[#e83a79] text-white hover:text-[#e83a79] font-bold text-sm uppercase tracking-widest px-10 py-5 font-syne transition-all duration-300"
             >
               Falar com a equipe

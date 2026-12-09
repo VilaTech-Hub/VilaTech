@@ -133,7 +133,7 @@ export default function WorkstationsLandingPage() {
   const whatsappMsg = encodeURIComponent(
     'Olá! Vi o anúncio no Google e gostaria de saber mais sobre as Estações de Trabalho e diárias no Vila Tech Hub em Itu.'
   );
-  const whatsappUrl = `https://wa.me/5511997321522?text=${whatsappMsg}`;
+  const whatsappUrl = `https://wa.me/5511993710652?text=${whatsappMsg}`;
 
   const scrollToQuote = () => {
     document.getElementById('cotacao')?.scrollIntoView({ behavior: 'smooth' });
