@@ -456,6 +456,9 @@ export default function DonationPage() {
               <p className="text-white/80 font-light leading-relaxed mb-8">
                 Empresas podem apoiar o Instituto Cultural e Educacional Vila Tech e os projetos em fase de captação. Conte o que sua empresa procura e a equipe do Instituto retorna para conversar sobre as possibilidades.
               </p>
+              <p className="text-white/80 font-light leading-relaxed mb-8">
+                Contrapartidas e visibilidade para empresas são apresentadas em conversa com a equipe. O FITI e o Plano Sequência captam por apoio direto e serão inscritos em mecanismos públicos de incentivo à cultura (Lei Rouanet/PRONAC e ProAC ICMS).
+              </p>
               <ul className="space-y-6 mb-10">
                 <li>
                   <h3 className="font-bold uppercase tracking-tight mb-1">Instituto Vila Tech</h3>
