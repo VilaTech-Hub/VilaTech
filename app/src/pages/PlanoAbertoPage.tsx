@@ -190,9 +190,9 @@ export default function PlanoAbertoPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32 items-center">
-            <div className="fade-up">
-              <h2 className="text-5xl md:text-6xl lg:text-[70px] font-black editorial-title text-[#1A1A1A] mb-2 leading-[0.9]">O aprendizado do Processo</h2>
-              <h2 className="text-5xl md:text-6xl lg:text-[70px] font-black editorial-title text-[#5dbeb5] leading-[0.9]">Cinematográfico<br />impactando vidas<br />e comunidades.</h2>
+            <div className="fade-up min-w-0">
+              <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[70px] font-black editorial-title text-[#1A1A1A] mb-2 leading-[0.9] break-words">O aprendizado do Processo</h2>
+              <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[70px] font-black editorial-title text-[#5dbeb5] leading-[0.9] break-words">Cinematográfico<br />impactando vidas<br />e comunidades.</h2>
             </div>
             <div className="flex flex-col gap-8 fade-up lg:pl-12">
               <p className="text-2xl md:text-3xl font-inter font-light text-[#1A1A1A] leading-snug">
@@ -289,8 +289,8 @@ export default function PlanoAbertoPage() {
 
                 {/* Inner Orbit */}
                 <div className="orbit-circle w-[50%] h-[50%] border-white/20" />
-                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[110px] sm:max-w-none" style={{ top: '50%', left: '16%' }}>CAMERAMAN E FOTÓGRAFO</div>
-                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[110px] sm:max-w-none" style={{ top: '48%', left: '84%' }}>MÍDIAS SOCIAIS E<br />STREAMING</div>
+                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[95px] sm:max-w-none z-20" style={{ top: '36%', left: '14%' }}>CAMERAMAN E FOTÓGRAFO</div>
+                <div className="orbit-label -translate-x-1/2 -translate-y-1/2 text-center max-w-[95px] sm:max-w-none z-20" style={{ top: '62%', left: '84%' }}>MÍDIAS SOCIAIS E<br />STREAMING</div>
 
                 {/* Core */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 bg-[#E83A79] rounded-full flex items-center justify-center text-center shadow-[0_0_60px_rgba(232,58,121,0.4)] z-10">
