@@ -36,6 +36,7 @@ const SettingsPage = React.lazy(() => import('./pages/admin/SettingsPage'));
 const BookingsAdminPage = React.lazy(() => import('./pages/admin/BookingsAdminPage'));
 const SurveyAdminPage = React.lazy(() => import('./pages/admin/SurveyAdminPage'));
 const LoginPage = React.lazy(() => import('./pages/admin/LoginPage'));
+const FinanceiroPage = React.lazy(() => import('./pages/FinanceiroPage'));
 
 
 // Loading Fallback
@@ -70,6 +71,8 @@ function App() {
           <Route path="/pesquisa" element={<SurveyPage />} />
           <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
           <Route path="/termos-de-uso" element={<TermsOfUsePage />} />
+          {/* Área interna: dashboard financeiro, restrito a contas @vilatechub.com.br */}
+          <Route path="/financeiro" element={<FinanceiroPage />} />
 
           <Route element={<AdminAuthLayout />}>
             <Route path="/admin/login" element={<LoginPage />} />

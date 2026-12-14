@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /financeiro
 
 Sitemap: https://www.vilatechub.com.br/sitemap.xml

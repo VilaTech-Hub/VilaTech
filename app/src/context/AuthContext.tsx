@@ -8,6 +8,7 @@ import {
   signInWithPopup
 } from 'firebase/auth';
 import { auth } from '../config/firebase';
+import { DOMINIO_AUTORIZADO, MENSAGEM_DOMINIO, emailAutorizado } from '../lib/dominioAutorizado';
 
 interface AuthContextType {
   user: User | null;
@@ -19,6 +20,14 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/** Encerra a sessão de quem não tem e-mail institucional verificado e avisa quem chamou. */
+async function exigirDominio(user: User | null) {
+  if (user && !emailAutorizado(user)) {
+    if (auth) await signOut(auth);
+    throw new Error(MENSAGEM_DOMINIO);
+  }
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -29,21 +38,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+      if (currentUser && !emailAutorizado(currentUser)) {
+        // Sessão antiga de conta de fora do domínio: não entra nas áreas internas.
+        signOut(auth!).catch(() => {});
+        setUser(null);
+      } else {
+        setUser(currentUser);
+      }
       setLoading(false);
     });
     return () => unsubscribe();
   }, []);
 
-  const login = (email: string, pass: string) => {
-    if (!auth) return Promise.reject(new Error('Auth not initialized'));
-    return signInWithEmailAndPassword(auth, email, pass).then(() => { });
+  const login = async (email: string, pass: string) => {
+    if (!auth) throw new Error('Auth not initialized');
+    if (!email.toLowerCase().trim().endsWith(`@${DOMINIO_AUTORIZADO}`)) throw new Error(MENSAGEM_DOMINIO);
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    await exigirDominio(cred.user);
   };
 
-  const loginWithGoogle = () => {
-    if (!auth) return Promise.reject(new Error('Auth not initialized'));
+  const loginWithGoogle = async () => {
+    if (!auth) throw new Error('Auth not initialized');
     const provider = new GoogleAuthProvider();
-    return signInWithPopup(auth, provider).then(() => { });
+    provider.setCustomParameters({ hd: DOMINIO_AUTORIZADO, prompt: 'select_account' });
+    const cred = await signInWithPopup(auth, provider);
+    await exigirDominio(cred.user);
   };
 
   const logout = () => {

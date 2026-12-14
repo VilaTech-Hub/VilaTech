@@ -83,7 +83,7 @@ const WhatsAppButton = () => {
     };
   }, [isVisible]);
 
-  if (pathname === '/pesquisa' || pathname.startsWith('/coworking/')) {
+  if (pathname === '/pesquisa' || pathname.startsWith('/coworking/') || pathname.startsWith('/financeiro') || pathname.startsWith('/admin')) {
     return null;
   }
 

@@ -23,7 +23,7 @@ const LoginPage = () => {
       await login(email, password);
       navigate(from, { replace: true });
     } catch (err: any) {
-      setError('Falha ao entrar. Verifique seu e-mail e senha.');
+      setError(err?.message?.startsWith('Acesso restrito') ? err.message : 'Falha ao entrar. Verifique seu e-mail e senha.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -35,8 +35,8 @@ const LoginPage = () => {
       setLoading(true);
       await loginWithGoogle();
       navigate(from, { replace: true });
-    } catch (err) {
-      setError('Falha ao entrar com Google.');
+    } catch (err: any) {
+      setError(err?.message?.startsWith('Acesso restrito') ? err.message : 'Falha ao entrar com Google.');
     } finally {
       setLoading(false);
     }
