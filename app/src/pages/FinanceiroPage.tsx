@@ -6,6 +6,7 @@ import { auth } from '../config/firebase';
 import { SEO } from '../components/SEO';
 import { DOMINIO_AUTORIZADO, MENSAGEM_DOMINIO, emailAutorizado } from '../lib/dominioAutorizado';
 import { CENARIOS, ESCOPO_SHEETS, ErroAcesso, carregarDados, projetar } from './financeiro/dados';
+import { GOOGLE_CLIENT_ID, entrarComGoogle, sairDoGoogle } from './financeiro/googleLogin';
 import type { CenarioId, Dados } from './financeiro/dados';
 import './financeiro/financeiro.css';
 
@@ -430,29 +431,37 @@ export default function FinanceiroPage() {
   const token = useRef<string | null>(null);
   const [temToken, setTemToken] = useState(false);
 
-  const carregar = useCallback(async (silencioso = false) => {
+  const carregar = useCallback(async () => {
     if (!token.current) return;
-    if (!silencioso) setFase('carregando');
+    setFase('carregando');
     try {
       setDados(await carregarDados(token.current));
       setFase('pronto');
     } catch (e) {
       const err = e as ErroAcesso;
       if (err.tipo === 'token') { token.current = null; setTemToken(false); setDados(null); setFase('inicio'); setErro({ texto: err.message }); return; }
-      if (err.tipo === 'sem-acesso' && auth) await signOut(auth).catch(() => {});
+      if (err.tipo === 'sem-acesso' && auth && !GOOGLE_CLIENT_ID) await signOut(auth).catch(() => {});
       setErro({ texto: err.message || 'Não foi possível ler a planilha.', link: err.link });
-      setFase(dados && silencioso ? 'pronto' : 'erro');
+      setFase('erro');
     }
-  }, [dados]);
-
-  // Releitura automática a cada 5 minutos enquanto a página estiver aberta.
-  useEffect(() => {
-    if (fase !== 'pronto') return;
-    const t = setInterval(() => carregar(true), 5 * 60 * 1000);
-    return () => clearInterval(t);
-  }, [fase, carregar]);
+  }, []);
 
   const entrar = async () => {
+    if (GOOGLE_CLIENT_ID) {
+      setErro(null);
+      setFase('entrando');
+      try {
+        const r = await entrarComGoogle();
+        token.current = r.token;
+        setTemToken(true);
+        setEmail(r.email);
+        await carregar();
+      } catch (e: any) {
+        setErro({ texto: e?.message || 'Não foi possível entrar com o Google.' });
+        setFase('inicio');
+      }
+      return;
+    }
     if (!auth) { setErro({ texto: 'Login indisponível: configuração do Firebase ausente.' }); setFase('erro'); return; }
     setErro(null);
     setFase('entrando');
@@ -485,6 +494,7 @@ export default function FinanceiroPage() {
   };
 
   const sair = async () => {
+    if (GOOGLE_CLIENT_ID) sairDoGoogle(token.current);
     token.current = null;
     setTemToken(false);
     setDados(null);
@@ -507,7 +517,7 @@ export default function FinanceiroPage() {
                 <Logo />
                 <div className="eyebrow">Instituto Cultural e Educacional Vila Tech</div>
                 <h1>Gestão financeira <span style={{ color: 'var(--pink)' }}>& DRE</span></h1>
-                <p>Área interna. Entre com a sua conta <strong>@{DOMINIO_AUTORIZADO}</strong> que tem acesso à planilha financeira. Os números são lidos ao vivo da planilha.</p>
+                <p>Área interna. Entre com a sua conta <strong>@{DOMINIO_AUTORIZADO}</strong> que tem acesso à planilha financeira. Os números são lidos da planilha a cada acesso.</p>
                 {erro && <div className="data-state" style={{ textAlign: 'left' }}>{erro.texto}{erro.link && <> <a href={erro.link} target="_blank" rel="noreferrer">Abrir no Google Cloud</a></>}</div>}
                 <button className="btn" onClick={entrar}>Entrar com Google</button>
                 {fase === 'erro' && temToken && <div style={{ marginTop: 10 }}><button className="btn ghost" onClick={() => carregar()}>Tentar de novo</button></div>}
@@ -535,7 +545,7 @@ export default function FinanceiroPage() {
           </div>
           <div className="header-meta">
             <div className="period">Dados gerenciais até {dataBR(d.dataAte)}</div>
-            <div className="meta-note">Regime gerencial de caixa · lido ao vivo da planilha-mãe</div>
+            <div className="meta-note">Regime gerencial de caixa · lido da planilha-mãe neste acesso</div>
             <div className="meta-note">{email} · <button onClick={() => carregar()}>Atualizar</button> · <button onClick={sair}>Sair</button></div>
           </div>
         </header>
