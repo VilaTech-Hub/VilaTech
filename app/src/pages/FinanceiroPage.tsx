@@ -472,7 +472,14 @@ export default function FinanceiroPage() {
       setEmail(res.user.email || '');
       await carregar();
     } catch (e: any) {
-      setErro({ texto: e?.code === 'auth/popup-closed-by-user' ? 'Login cancelado.' : 'Não foi possível entrar com o Google.' });
+      const codigo: string = e?.code || '';
+      const textos: Record<string, string> = {
+        'auth/popup-closed-by-user': 'Login cancelado.',
+        'auth/cancelled-popup-request': 'Login cancelado.',
+        'auth/popup-blocked': 'O navegador bloqueou a janela de login do Google. Permita pop-ups para este site e tente de novo.',
+        'auth/unauthorized-domain': `Este endereço (${window.location.hostname}) ainda não está autorizado no Firebase. Inclua-o em Authentication → Settings → Authorized domains.`,
+      };
+      setErro({ texto: textos[codigo] || `Não foi possível entrar com o Google${codigo ? ` (${codigo})` : ''}.` });
       setFase('inicio');
     }
   };
