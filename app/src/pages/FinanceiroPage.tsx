@@ -253,7 +253,7 @@ function CapitalReceitas({ d }: { d: Dados }) {
   }), [d]);
   const cfgPilares = useMemo<ChartConfiguration>(() => ({
     type: 'bar',
-    data: { labels: d.pilares.map((p) => p.nome), datasets: [{ label: 'Receita realizada', data: d.pilares.map((p) => p.valor), backgroundColor: [COR.cyan, COR.lime, COR.orange, COR.pink], borderRadius: 8 }] },
+    data: { labels: d.pilares.map((p) => p.nome), datasets: [{ label: 'Receita realizada', data: d.pilares.map((p) => p.valor), backgroundColor: [COR.cyan, COR.lime, COR.purple, COR.orange, COR.pink], borderRadius: 8 }] },
     options: { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x: any) => m2(x.parsed.x) } } }, scales: eixos(true) as any },
   }), [d]);
   return (
