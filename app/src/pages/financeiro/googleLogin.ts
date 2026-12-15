@@ -8,7 +8,7 @@
 import { DOMINIO_AUTORIZADO, MENSAGEM_DOMINIO } from '../../lib/dominioAutorizado';
 import { ESCOPO_SHEETS } from './dados';
 
-export const GOOGLE_CLIENT_ID = '';
+export const GOOGLE_CLIENT_ID = '287005119644-em5v8bb1iqim9appng8ov61thlqa5bq1.apps.googleusercontent.com';
 
 interface TokenResponse { access_token?: string; error?: string; error_description?: string }
 interface TokenClient { requestAccessToken: (o?: { prompt?: string }) => void }
