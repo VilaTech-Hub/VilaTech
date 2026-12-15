@@ -69,13 +69,12 @@
 .vthfin .status.warn { background: rgb(255,240,210); color: rgb(138,82,0); }
 .vthfin .status.future { background: rgb(236,229,242); color: rgb(105,61,120); }
 .vthfin .status.partial { background: rgb(255,225,235); color: rgb(158,30,78); }
-.vthfin .pillar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.vthfin .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .vthfin .pillar { border: 1px solid var(--line); border-radius: 17px; padding: 14px; background: rgb(255,253,248); }
 .vthfin .pillar:nth-child(1) { border-top: 4px solid var(--cyan); }
 .vthfin .pillar:nth-child(2) { border-top: 4px solid var(--lime); }
 .vthfin .pillar:nth-child(3) { border-top: 4px solid var(--purple, #864896); }
 .vthfin .pillar:nth-child(4) { border-top: 4px solid var(--orange); }
-.vthfin .pillar:nth-child(5) { border-top: 4px solid var(--pink); }
 .vthfin .pillar-name { font: 600 14px Outfit, Inter, sans-serif; }
 .vthfin .pillar-val { font: 700 20px Outfit, Inter, sans-serif; margin-top: 8px; }
 .vthfin .pillar-note { font-size: 10px; color: var(--muted); margin-top: 4px; }

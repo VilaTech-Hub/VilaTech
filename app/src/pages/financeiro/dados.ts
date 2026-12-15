@@ -35,7 +35,6 @@ export const PILARES = [
   { nome: 'Coworking', grupo: 'Receitas de cessão de espaços e coworking' },
   { nome: 'Educação', grupo: 'Receitas de educação e cursos' },
   { nome: 'Eventos corporativos e auditório', grupo: 'Receitas de eventos corporativos e cessão do auditório' },
-  { nome: 'Clube e eventos', grupo: 'Receitas de clube e eventos' },
   { nome: 'Parcerias', grupo: 'Receitas de parcerias e serviços' },
 ];
 
