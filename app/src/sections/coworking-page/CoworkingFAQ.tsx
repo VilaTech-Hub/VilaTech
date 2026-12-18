@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Plus, Minus } from 'lucide-react';
-import { coworkingPageConfig } from '../../config';
+
+import { COWORKING_FAQ } from '../../data/coworkingFaq';
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,13 +63,13 @@ const CoworkingFAQ = () => {
       <div className="max-w-4xl mx-auto px-6">
         <div ref={headerRef} className="text-center mb-16">
           <h2 className="font-display font-bold text-3xl md:text-5xl mb-6">
-            {coworkingPageConfig.faq.title}
+            Perguntas frequentes sobre o coworking
           </h2>
           <div className="w-24 h-1 bg-brand-cyan mx-auto rounded-full"></div>
         </div>
 
         <div ref={faqRef} className="space-y-4">
-          {coworkingPageConfig.faq.questions.map((faq, idx) => (
+          {COWORKING_FAQ.map((faq, idx) => (
             <div 
               key={idx}
               className={`faq-item border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 ${

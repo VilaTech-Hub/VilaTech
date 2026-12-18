@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { faqJsonLd } from '../src/lib/structuredData.ts';
+import { COWORKING_FAQ } from '../src/data/coworkingFaq.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,6 +46,13 @@ const coworkingJsonLd = {
   parentOrganization: { '@id': `${SITE_ORIGIN}/#organizacao` },
 };
 
+// Perguntas frequentes da /coworking: mesma fonte do acordeão da página, para
+// que a resposta vista pelo visitante e a lida pelo Google sejam a mesma.
+const coworkingFaqJsonLd = {
+  ...faqJsonLd(COWORKING_FAQ),
+  '@id': `${SITE_ORIGIN}/coworking#perguntas`,
+};
+
 // Configuração das rotas: título, descrição, imagem, pré-carregamento do herói,
 // conteúdo estático (sem JavaScript), noindex e canônica.
 export const routes = [
@@ -77,21 +86,24 @@ export const routes = [
   },
   {
     path: '/coworking',
-    title: 'Coworking em Itu | Vila Tech Hub',
-    description: 'Coworking, salas de reunião e auditório em Itu. Opções por hora, período, diária, pacote de horas, mês, semestre ou ano. Solicite uma cotação.',
+    title: 'Coworking em Itu a partir de R$ 20/hora | Vila Tech Hub',
+    description: 'Coworking em Itu a partir de R$ 20,00/hora: estações de trabalho, salas de reunião para até 8 pessoas e auditório no Itu Novo Centro. Por hora, dia ou mês, sem fidelidade.',
     image: OG_PADRAO,
     heroPreload: '/images/imgs_coworking/hero-poster.webp',
-    jsonLd: [coworkingJsonLd],
+    jsonLd: [coworkingJsonLd, coworkingFaqJsonLd],
     staticBody: {
-      h1: 'Coworking em Itu para você e sua equipe',
-      intro: 'Estações de trabalho, salas de reunião e auditório no Itu Novo Centro. Escolha o espaço e solicite uma cotação para o período que precisa.',
+      h1: 'Coworking em Itu a partir de R$ 20,00 por hora',
+      intro: 'Estações de trabalho, salas de reunião e auditório no Itu Novo Centro, para você e sua equipe. Por hora, por dia ou por mês, sem fidelidade. Escolha o espaço e solicite uma cotação para o período que precisa.',
       items: [
         'Estações de trabalho flexíveis e fixas, com internet de alta velocidade, armários individuais e acesso às áreas comuns.',
         'Salas de reunião com TV, projeção, internet dedicada e ambiente climatizado, para até 8 pessoas.',
         'Auditório para até 70 pessoas, com projetor profissional, sistema de som e área para coffee break.',
         'Endereço fiscal e comercial: registro de CNPJ, endereço comercial e recebimento de correspondências.',
         'Mesa fixa e equipes: posição exclusiva com gaveteiro privativo e cotação conforme número de pessoas e período.',
-        'Opções por hora, período, diária, pacote de horas, mês, semestre ou ano.'
+        'Opções por hora, período, diária, pacote de horas, mês, semestre ou ano.',
+        'Day pass: um dia inteiro de acesso, sem fidelidade e sem burocracia, para conhecer o espaço antes de assinar.',
+        'Incluso: Wi-Fi de alta velocidade, energia em todas as mesas, café especial à vontade, copa com micro-ondas e lounge.',
+        'No Itu Novo Centro, a cerca de 11 minutos de Salto e 25 minutos de Sorocaba.'
       ],
       links: linksCoworking,
       address: ENDERECO,
