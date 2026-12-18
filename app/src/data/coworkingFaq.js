@@ -5,11 +5,16 @@
  * leem daqui, para que a resposta mostrada ao visitante e a enviada ao Google
  * sejam sempre a mesma.
  *
+ * Em JavaScript de propósito: o postbuild-seo roda com `node` puro, sem
+ * type stripping, e não conseguiria importar um .ts. O arquivo .d.ts ao lado
+ * dá o tipo ao TypeScript.
+ *
  * Regra de conteúdo: só fatos já publicados no site. O único preço aqui é o das
  * estações, R$ 20,00/hora, que já está no ar e foi aprovado. Sala de reunião,
  * auditório e endereço fiscal não têm preço publicado: a resposta leva à cotação.
  */
-export const COWORKING_FAQ: { q: string; a: string }[] = [
+/** @type {{ q: string, a: string }[]} */
+export const COWORKING_FAQ = [
   {
     q: 'Quanto custa o coworking em Itu?',
     a: 'As estações de trabalho começam em R$ 20,00 por hora. Você escolhe por hora, período, diária (day pass), pacote de horas, mês, semestre ou ano. Salas de reunião, auditório e endereço fiscal têm valores próprios: peça uma cotação pelo WhatsApp e respondemos com o preço do que você precisa.',

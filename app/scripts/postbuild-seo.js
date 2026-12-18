@@ -1,8 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { faqJsonLd } from '../src/lib/structuredData.ts';
-import { COWORKING_FAQ } from '../src/data/coworkingFaq.ts';
+import { COWORKING_FAQ } from '../src/data/coworkingFaq.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,9 +47,17 @@ const coworkingJsonLd = {
 
 // Perguntas frequentes da /coworking: mesma fonte do acordeão da página, para
 // que a resposta vista pelo visitante e a lida pelo Google sejam a mesma.
+// Mesma forma que src/lib/structuredData.ts gera para as outras páginas; aqui
+// montada em JavaScript porque este script roda com node puro (ver o .js dos dados).
 const coworkingFaqJsonLd = {
-  ...faqJsonLd(COWORKING_FAQ),
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
   '@id': `${SITE_ORIGIN}/coworking#perguntas`,
+  mainEntity: COWORKING_FAQ.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
 };
 
 // Configuração das rotas: título, descrição, imagem, pré-carregamento do herói,
