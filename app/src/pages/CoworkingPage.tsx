@@ -7,6 +7,8 @@ import CoworkingFeatures from '../sections/coworking-page/CoworkingFeatures';
 import CoworkingSpaces from '../sections/coworking-page/CoworkingSpaces';
 import CoworkingQuoteForm from '../sections/coworking-page/CoworkingQuoteForm';
 import CoworkingTeams from '../sections/coworking-page/CoworkingTeams';
+import CoworkingLocalizacao from '../sections/coworking-page/CoworkingLocalizacao';
+import CoworkingFAQ from '../sections/coworking-page/CoworkingFAQ';
 import Footer from '../sections/Footer';
 import SEO from '../components/SEO';
 
@@ -37,8 +39,8 @@ const CoworkingPage = () => {
   return (
     <div className="bg-void-black min-h-screen">
       <SEO
-        title="Coworking em Itu | Vila Tech Hub"
-        description="Coworking, salas de reunião e auditório em Itu. Opções por hora, período, diária, pacote de horas, mês, semestre ou ano. Solicite uma cotação."
+        title="Coworking em Itu a partir de R$ 20/hora | Vila Tech Hub"
+        description="Coworking em Itu a partir de R$ 20,00/hora: estações de trabalho, salas de reunião para até 8 pessoas e auditório no Itu Novo Centro. Por hora, dia ou mês, sem fidelidade."
       />
       
       <TopNavigation variant="coworking" />
@@ -48,6 +50,8 @@ const CoworkingPage = () => {
         <CoworkingFeatures />
         <CoworkingSpaces onRequestQuote={requestQuote} />
         <CoworkingTeams onRequestQuote={requestQuote} />
+        <CoworkingLocalizacao />
+        <CoworkingFAQ />
 
         <CoworkingQuoteForm spaceType={spaceType} onSpaceTypeChange={setSpaceType} />
       </main>

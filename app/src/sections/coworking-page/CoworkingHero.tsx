@@ -81,10 +81,11 @@ const CoworkingHero = () => {
       <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-end">
         <div className="w-full max-w-7xl mx-auto px-6 md:px-12 pb-28 pt-32">
           <h1 className="max-w-3xl text-3xl md:text-5xl font-syne font-bold text-white leading-tight">
-            Coworking em Itu<br />para você e sua equipe
+            Coworking em Itu<br />a partir de R$ 20,00 por hora
           </h1>
           <p className="max-w-2xl mt-5 text-base md:text-xl font-sans text-white/90 leading-relaxed">
-            Estações de trabalho, salas de reunião e auditório no Itu Novo Centro.
+            Estações de trabalho, salas de reunião e auditório no Itu Novo Centro,
+            para você e sua equipe. Por hora, por dia ou por mês, sem fidelidade.
             Escolha o espaço e solicite uma cotação para o período que precisa.
           </p>
           <div className="flex flex-wrap gap-4 mt-8">
