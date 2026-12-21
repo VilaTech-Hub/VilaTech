@@ -284,25 +284,27 @@ export const routes = [
   },
   {
     path: '/cursos',
-    title: 'Cursos de IA, Gestão e Criatividade em Itu | Vila Tech Educação',
-    description: 'Formação prática em Inteligência Artificial, Gestão Executiva e Criatividade + Games. Presencial, online e In Company. Vila Tech Hub, Itu/SP.',
+    title: 'Cursos de IA, Gestão e Criatividade | Vila Tech Educação',
+    description: 'Formação prática em Inteligência Artificial, Gestão Executiva e Criatividade + Games. Hoje em turmas in company; cursos online com inscrição aberta em 2027. Vila Tech Hub, Itu/SP.',
     image: 'https://www.vilatechub.com.br/images/plataforma_educacional/teclado-neon-og.jpg',
     heroPreload: '/images/plataforma_educacional/teclado-neon-1600.webp',
     staticBody: {
       h1: 'Cursos de aplicação prática de Inteligência Artificial conduzidos com inteligência humana',
-      intro: 'Plataforma de cursos ágeis do Vila Tech Hub com formação prática em três pilares. Presencial, online e In Company.',
+      intro: 'Plataforma de cursos ágeis do Vila Tech Hub com formação prática em três pilares. Hoje a formação acontece em turmas in company, montadas com a empresa; os cursos online com inscrição aberta ao público entram no ar em 2027.',
       items: [
-        'AcademIA: ferramentas de IA para negócios, do nível iniciante à IA avançada agêntica.',
-        'Escola de Gestão: formação executiva.',
+        'Disponível hoje: turmas in company, com os módulos, o formato e a data definidos junto com a empresa.',
+        'Em 2027: cursos online com inscrição aberta ao público. Ainda sem data de abertura e sem inscrição disponível.',
+        'AcademIA: ferramentas de IA para negócios, do nível iniciante à IA avançada agêntica, em 6 módulos.',
+        'Escola de Gestão: formação executiva em estratégia e continuidade, pessoas e cultura, governança e crescimento.',
         'Criatividade + Games: edição de vídeo com IA, animação, games e projetos audiovisuais.',
-        'Para empresas: turmas In Company, com treinamento customizado na sua empresa.'
+        'Formatos: presencial no Vila Tech Hub em Itu, online e na sua empresa.'
       ],
       links: [
+        { label: 'O que está no ar hoje', href: '/cursos#status' },
         { label: 'AcademIA', href: '/cursos#academia-ia' },
         { label: 'Escola de Gestão', href: '/cursos#escola-de-gestao' },
         { label: 'Criatividade + Games', href: '/cursos#criatividade-games' },
-        { label: 'Turmas in company', href: '/cursos#empresas' },
-        { label: 'Agenda de cursos', href: '/agenda' }
+        { label: 'Turmas in company', href: '/cursos#empresas' }
       ],
       address: ENDERECO,
       phone: false,

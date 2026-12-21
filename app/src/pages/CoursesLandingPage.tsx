@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import TopNavigation from '../components/TopNavigation';
@@ -8,7 +7,8 @@ import useLenis from '../hooks/useLenis';
 import SEO from '../components/SEO';
 import { trackWhatsAppClick } from '../lib/whatsappAnalytics';
 import InCompanySection from '../sections/courses/InCompanySection';
-import { ArrowRight, Calendar, Building2, Laptop, Users, ChevronRight } from 'lucide-react';
+import StatusCursos from '../sections/courses/StatusCursos';
+import { ArrowRight, CalendarClock, Building2, Laptop, Users, ChevronRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,15 +117,15 @@ const CoursesLandingPage = () => {
     '@type': 'EducationalOrganization',
     name: 'Vila Tech Educação',
     url: 'https://www.vilatechub.com.br/cursos',
-    description: 'Plataforma de cursos ágeis com formação prática em IA, Gestão Executiva e Criatividade. Presencial, online e In Company.',
+    description: 'Plataforma de cursos ágeis com formação prática em IA, Gestão Executiva e Criatividade. Hoje em turmas in company; cursos online com inscrição aberta em 2027.',
     address: { '@type': 'PostalAddress', addressLocality: 'Itu', addressRegion: 'SP', addressCountry: 'BR' },
   };
 
   return (
     <div className="bg-[#0a0a0a] text-[#F5F0FA] min-h-screen font-sans selection:bg-[#e83a79] selection:text-white">
       <SEO
-        title="Cursos de IA, Gestão e Criatividade em Itu | Vila Tech Educação"
-        description="Formação prática em Inteligência Artificial, Gestão Executiva e Criatividade + Games. Presencial, online e In Company. Vila Tech Hub, Itu/SP."
+        title="Cursos de IA, Gestão e Criatividade | Vila Tech Educação"
+        description="Formação prática em Inteligência Artificial, Gestão Executiva e Criatividade + Games. Hoje em turmas in company; cursos online com inscrição aberta em 2027. Vila Tech Hub, Itu/SP."
         image="https://www.vilatechub.com.br/images/plataforma_educacional/teclado-neon-og.jpg"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -164,6 +164,14 @@ const CoursesLandingPage = () => {
               <strong className="text-white font-bold">Games e Audiovisual</strong>
             </p>
 
+            {/* Status honesto, antes de qualquer promessa de inscrição */}
+            <p className="hero-anim inline-flex items-start gap-3 border-l-2 border-[#e83a79] bg-black/50 backdrop-blur-sm px-5 py-4 text-sm text-gray-300 leading-relaxed max-w-xl mb-10">
+              <span>
+                <strong className="text-white font-bold">Hoje a formação acontece em turmas in company</strong>, montadas
+                com a sua empresa. Os cursos online com inscrição aberta ao público entram no ar em 2027.
+              </span>
+            </p>
+
             {/* Formatos */}
             <div className="hero-anim flex flex-wrap gap-4 mb-12">
               {FORMATOS.map(({ icon: Icon, label, desc }) => (
@@ -182,13 +190,13 @@ const CoursesLandingPage = () => {
 
             {/* CTAs */}
             <div className="hero-anim flex flex-wrap gap-4">
-              <Link
-                to="/agenda"
+              <a
+                href="#status"
                 className="inline-flex items-center gap-2 bg-[#e83a79] hover:bg-[#c42866] text-white font-bold text-sm uppercase tracking-widest px-8 py-4 font-syne transition-all duration-300 hover:shadow-[0_0_30px_rgba(232,58,121,0.4)] hover:-translate-y-0.5"
               >
-                Ver Agenda de Cursos
-                <Calendar className="w-4 h-4" />
-              </Link>
+                Como estudar hoje
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </div>
@@ -235,6 +243,9 @@ const CoursesLandingPage = () => {
         </div>
       </section>
 
+      {/* ── STATUS: HOJE E 2027 ─────────────────────────────────────────── */}
+      <StatusCursos />
+
       {/* ── ACADEMIA IA ─────────────────────────────────────────────────── */}
       <section id="academia-ia" className="border-t border-white/5 scroll-mt-24 overflow-hidden">
         {/* Split layout: image left, text right */}
@@ -262,13 +273,13 @@ const CoursesLandingPage = () => {
               com tecnologia de IA. Do conceito ao uso no dia a dia.
             </p>
             <div>
-              <Link
-                to="/agenda"
+              <a
+                href="#status"
                 className="inline-flex items-center gap-2 bg-[#e83a79] hover:bg-[#c42866] text-white font-bold text-xs uppercase tracking-widest px-6 py-3.5 font-syne transition-all duration-300 hover:shadow-[0_0_25px_rgba(232,58,121,0.4)] hover:-translate-y-0.5"
               >
-                <Calendar className="w-4 h-4" />
-                Veja nossa agenda e inscreva-se
-              </Link>
+                <CalendarClock className="w-4 h-4" />
+                Turma in company ou lista de espera
+              </a>
             </div>
           </div>
         </div>
@@ -346,13 +357,13 @@ const CoursesLandingPage = () => {
               Formação presencial, online e In Company.
             </p>
             <div>
-              <Link
-                to="/agenda"
+              <a
+                href="#status"
                 className="inline-flex items-center gap-2 bg-[#378ADD] hover:bg-[#286eb8] text-white font-bold text-xs uppercase tracking-widest px-6 py-3.5 font-syne transition-all duration-300 hover:shadow-[0_0_25px_rgba(55,138,221,0.4)] hover:-translate-y-0.5"
               >
-                <Calendar className="w-4 h-4" />
-                Veja nossa agenda e inscreva-se
-              </Link>
+                <CalendarClock className="w-4 h-4" />
+                Turma in company ou lista de espera
+              </a>
             </div>
           </div>
           {/* Right: image */}
@@ -430,13 +441,13 @@ const CoursesLandingPage = () => {
               <span>Produzir</span>
             </div>
             <div>
-              <Link
-                to="/agenda"
+              <a
+                href="#status"
                 className="inline-flex items-center gap-2 bg-[#ef7d00] hover:bg-[#cf6b00] text-white font-bold text-xs uppercase tracking-widest px-6 py-3.5 font-syne transition-all duration-300 hover:shadow-[0_0_25px_rgba(239,125,0,0.4)] hover:-translate-y-0.5"
               >
-                <Calendar className="w-4 h-4" />
-                Veja nossa agenda e inscreva-se
-              </Link>
+                <CalendarClock className="w-4 h-4" />
+                Turma in company ou lista de espera
+              </a>
             </div>
           </div>
         </div>
@@ -487,17 +498,17 @@ const CoursesLandingPage = () => {
             <span className="text-[#e83a79]">sua jornada?</span>
           </h2>
           <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto mb-12">
-            Confira nossa agenda de eventos e cursos ou entre em contato com nossa equipe
-            para uma trilha de conhecimento personalizada para você ou sua empresa.
+            Monte agora uma turma fechada para a sua equipe, ou entre na lista de espera dos
+            cursos online que abrem em 2027.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/agenda"
+            <a
+              href="#status"
               className="inline-flex items-center justify-center gap-2 bg-[#e83a79] hover:bg-[#c42866] text-white font-bold text-sm uppercase tracking-widest px-10 py-5 font-syne transition-all duration-300 hover:shadow-[0_0_40px_rgba(232,58,121,0.4)] hover:-translate-y-0.5"
             >
-              <Calendar className="w-4 h-4" />
-              Ver Agenda de Eventos
-            </Link>
+              <CalendarClock className="w-4 h-4" />
+              Turma in company ou lista de espera
+            </a>
             <a
               href="https://wa.me/5511993710652"
               target="_blank"
