@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { siteConfig } from '../config';
+import { sendEventOnce } from '../lib/leadAnalytics';
 import {
   COMMUNITY_GROUPS,
   ECOSYSTEM_GOAL_OPTIONS,
@@ -134,6 +135,13 @@ export default function SurveyPage() {
   }, [onlyNotUsed, selectedServices.length, evaluatedServices]);
 
   const currentStep = steps[Math.min(stepIndex, steps.length - 1)];
+
+  useEffect(() => {
+    if (currentStep.stage >= 1 && currentStep.stage <= 4) {
+      const stageEvent = `survey_stage_${currentStep.stage}`;
+      sendEventOnce(`survey:stage_${currentStep.stage}`, stageEvent, { origin });
+    }
+  }, [currentStep.stage, origin]);
 
   const topBarColor =
     currentStep.stage <= 1
@@ -286,6 +294,13 @@ export default function SurveyPage() {
         submitted_at: new Date().toISOString(),
       });
 
+      sendEventOnce('survey:submit', 'survey_submit', {
+        origin,
+        person_type: personType,
+        nps_score: nps,
+        wants_community: Boolean(wantsCommunity),
+      });
+
       const doneIdx = steps.findIndex((s) => s.id === 'done');
       setStepIndex(doneIdx >= 0 ? doneIdx : steps.length - 1);
     } catch (err) {
@@ -425,7 +440,10 @@ export default function SurveyPage() {
                 </p>
                 <button
                   type="button"
-                  onClick={goNext}
+                  onClick={() => {
+                    sendEventOnce('survey:start', 'survey_start', { origin });
+                    goNext();
+                  }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#3fbdd8] to-[#2ea4be] hover:brightness-105 text-white font-syne font-bold text-base shadow-lg shadow-[#3fbdd8]/25 transition-all hover:scale-[1.02]"
                 >
                   Começar
